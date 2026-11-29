@@ -3,28 +3,44 @@
   "problems": {
     "process-restricted-friend-requests": {
       "folder": "01-process-restricted-friend-requests",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:07",
+      "runtime": "83 ms",
+      "memory": "46.53 MB"
     },
     "move-zeroes": {
       "folder": "02-move-zeroes",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:08",
+      "runtime": "2 ms",
+      "memory": "47.00 MB"
     },
     "find-peak-element": {
       "folder": "03-find-peak-element",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:08",
+      "runtime": "0 ms",
+      "memory": "43.86 MB"
     },
     "word-break": {
       "folder": "04-word-break",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:09",
+      "runtime": "2 ms",
+      "memory": "42.94 MB"
     },
     "count-of-smaller-numbers-after-self": {
       "folder": "05-count-of-smaller-numbers-after-self",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:09",
+      "runtime": "19 ms",
+      "memory": "95.35 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
