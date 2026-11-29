@@ -1166,6 +1166,70 @@
         "Matrix"
       ],
       "date": "2026-11-28"
+    },
+    {
+      "slug": "process-restricted-friend-requests",
+      "id": 2076,
+      "title": "Process Restricted Friend Requests",
+      "difficulty": "Hard",
+      "tags": [
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "slug": "move-zeroes",
+      "id": 283,
+      "title": "Move Zeroes",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "slug": "find-peak-element",
+      "id": 162,
+      "title": "Find Peak Element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "slug": "word-break",
+      "id": 139,
+      "title": "Word Break",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Dynamic Programming",
+        "Trie",
+        "Memoization"
+      ],
+      "date": "2026-11-29"
+    },
+    {
+      "slug": "count-of-smaller-numbers-after-self",
+      "id": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set"
+      ],
+      "date": "2026-11-29"
     }
   ]
 }

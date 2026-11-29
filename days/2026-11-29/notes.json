@@ -1,0 +1,294 @@
+{
+  "date": "2026-11-29",
+  "problems": [
+    {
+      "folder": "01-process-restricted-friend-requests",
+      "id": 2076,
+      "title": "Process Restricted Friend Requests",
+      "slug": "process-restricted-friend-requests",
+      "difficulty": "Hard",
+      "tags": [
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "potd": true,
+      "problem": "There are n people (0 to n-1) and a list of restricted pairs that must never end up in the same friend group, directly or through other people. Friend requests come one by one. Accept a request only if joining the two groups would not put any restricted pair together; accepted requests make the two people friends for all later requests. Return true/false for every request.",
+      "examples": [
+        {
+          "input": "n = 3, restrictions = [[0,1]], requests = [[0,2],[2,1]]",
+          "output": "[true,false]",
+          "explanation": "0 and 2 become friends. Then 2-1 would connect 1 to 0 through 2 (1--2--0), which breaks the restriction."
+        },
+        {
+          "input": "n = 3, restrictions = [[0,1]], requests = [[1,2],[0,2]]",
+          "output": "[true,false]",
+          "explanation": "1 and 2 become friends. Then 0-2 would connect 0 and 1 (0--2--1)."
+        },
+        {
+          "input": "n = 5, restrictions = [[0,1],[1,2],[2,3]], requests = [[0,4],[1,2],[3,1],[3,4]]",
+          "output": "[true,false,true,false]",
+          "explanation": "0-4 ok. 1-2 is directly restricted. 3-1 ok. 3-4 would join groups {3,1} and {0,4}, putting 0 and 1 together."
+        }
+      ],
+      "intuition": "Friend groups are exactly connected components, so Union-Find tracks them. A request between groups a and b is bad only if some restricted pair has one person in a and the other in b. Since n, restrictions and requests are all at most 1000, checking every restriction for every request (about 10^6 find calls) is fast enough, and we only union when the check passes, so the groups always stay valid.",
+      "approach": [
+        "Make parent array p with p[i] = i.",
+        "For each request, find roots a and b of the two people.",
+        "If a == b they are already in the same group, so the request is successful.",
+        "Otherwise loop over all restrictions: find roots x and y. If {x, y} equals {a, b}, merging would join a restricted pair, so mark it failed.",
+        "If no restriction blocks it, set p[a] = b (union) and mark ans[j] = true.",
+        "find uses path halving (p[x] = p[p[x]]) to keep trees flat."
+      ],
+      "dryRun": [
+        "n = 3, p = [0,1,2], restrictions = [[0,1]].",
+        "j = 0, request [0,2]: a = find(0) = 0, b = find(2) = 2, a != b.",
+        "Restriction [0,1]: x = 0, y = 1. Pair {0,1} is not {0,2}, so ok stays true.",
+        "Union: p[0] = 2, so p = [2,1,2], ans[0] = true.",
+        "j = 1, request [2,1]: a = find(2) = 2, b = find(1) = 1.",
+        "Restriction [0,1]: x = find(0) = 2, y = 1. x == a and y == b, so ok = false.",
+        "No union, ans[1] = false. Result [true,false]."
+      ],
+      "complexity": {
+        "time": "O(q * r * alpha(n)), about 10^6 operations",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "No restrictions: every request succeeds.",
+        "Repeated request for already-friends: a == b, return true without checking restrictions.",
+        "A directly restricted pair asks to be friends: x, y equal a, b, so it fails.",
+        "A failed request must not change any group, which is why we union only after the check."
+      ],
+      "takeaway": "Online merge-with-constraints: Union-Find plus checking the forbidden pairs against the two roots before every union.",
+      "link": "https://leetcode.com/problems/process-restricted-friend-requests/"
+    },
+    {
+      "folder": "02-move-zeroes",
+      "id": 283,
+      "title": "Move Zeroes",
+      "slug": "move-zeroes",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers"
+      ],
+      "potd": false,
+      "problem": "Move all zeros in the array to the end, keeping the order of the non-zero numbers the same, and do it in place.",
+      "examples": [
+        {
+          "input": "nums = [0,1,0,3,12]",
+          "output": "[1,3,12,0,0]",
+          "explanation": "Non-zeros 1, 3, 12 keep their order; the two zeros go to the end."
+        },
+        {
+          "input": "nums = [0]",
+          "output": "[0]",
+          "explanation": "Only one element, nothing to move."
+        }
+      ],
+      "intuition": "Keep a pointer j that marks where the next non-zero number should go. Everything before j is the final non-zero prefix. When i finds a non-zero, swap it into position j. Because we swap instead of overwrite, the zeros naturally get pushed back, and the order of non-zeros never changes since they are placed in the order we meet them.",
+      "approach": [
+        "Set j = 0.",
+        "Walk i from 0 to n-1.",
+        "If nums[i] != 0, swap nums[i] and nums[j], then j++.",
+        "At the end all non-zeros are in nums[0..j-1] in original order and the rest are zeros."
+      ],
+      "dryRun": [
+        "nums = [0,1,0,3,12], j = 0.",
+        "i = 0: nums[0] = 0, skip.",
+        "i = 1: nums[1] = 1, swap with nums[0] -> [1,0,0,3,12], j = 1.",
+        "i = 2: zero, skip.",
+        "i = 3: nums[3] = 3, swap with nums[1] -> [1,3,0,0,12], j = 2.",
+        "i = 4: nums[4] = 12, swap with nums[2] -> [1,3,12,0,0], j = 3. Done."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element [0] or [5]: loop does nothing harmful.",
+        "No zeros: each element swaps with itself, array unchanged.",
+        "All zeros: j never moves, array unchanged.",
+        "Negative numbers and int limits: only compared with 0, no arithmetic."
+      ],
+      "takeaway": "Stable in-place partition: a write pointer j plus a read pointer i, swap when the element belongs in the front.",
+      "link": "https://leetcode.com/problems/move-zeroes/"
+    },
+    {
+      "folder": "03-find-peak-element",
+      "id": 162,
+      "title": "Find Peak Element",
+      "slug": "find-peak-element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "Return the index of any element that is strictly bigger than both neighbours. Outside the array counts as minus infinity, adjacent elements are never equal, and the solution must be O(log n).",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,1]",
+          "output": "2",
+          "explanation": "3 at index 2 is bigger than 2 and 1."
+        },
+        {
+          "input": "nums = [1,2,1,3,5,6,4]",
+          "output": "5",
+          "explanation": "Index 1 (value 2) or index 5 (value 6) are both peaks; either is accepted."
+        }
+      ],
+      "intuition": "Look at mid and mid+1. If nums[mid] < nums[mid+1], we are on an uphill slope, and walking right must eventually hit a peak (either it goes down at some point, or we reach the end where the right side is minus infinity). So a peak exists in [mid+1, r]. Otherwise nums[mid] > nums[mid+1], so a peak exists in [l, mid] (mid itself could be it). Each step keeps a half that surely contains a peak.",
+      "approach": [
+        "l = 0, r = n-1.",
+        "While l < r: mid = (l + r) / 2.",
+        "If nums[mid] < nums[mid+1], set l = mid + 1 (go uphill to the right).",
+        "Else set r = mid (mid or something to its left is a peak).",
+        "When l == r, return l."
+      ],
+      "dryRun": [
+        "nums = [1,2,3,1], l = 0, r = 3.",
+        "mid = 1: nums[1] = 2 < nums[2] = 3, so l = 2.",
+        "mid = 2: nums[2] = 3 < nums[3] = 1 is false, so r = 2.",
+        "l == r == 2, return 2."
+      ],
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element: l == r at start, return 0.",
+        "Strictly increasing: peak is the last index.",
+        "Strictly decreasing: peak is index 0.",
+        "Values at int limits: we only compare, never subtract, so no overflow; mid+1 is always valid because mid < r."
+      ],
+      "takeaway": "Binary search does not need a sorted array, only a rule that tells you which half surely holds an answer (here: follow the uphill side).",
+      "link": "https://leetcode.com/problems/find-peak-element/"
+    },
+    {
+      "folder": "04-word-break",
+      "id": 139,
+      "title": "Word Break",
+      "slug": "word-break",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Dynamic Programming",
+        "Trie",
+        "Memoization"
+      ],
+      "potd": false,
+      "problem": "Can the string s be cut into pieces so that every piece is a word from wordDict? Words can be reused any number of times.",
+      "examples": [
+        {
+          "input": "s = \"leetcode\", wordDict = [\"leet\",\"code\"]",
+          "output": "true",
+          "explanation": "\"leet code\"."
+        },
+        {
+          "input": "s = \"applepenapple\", wordDict = [\"apple\",\"pen\"]",
+          "output": "true",
+          "explanation": "\"apple pen apple\", reusing \"apple\"."
+        },
+        {
+          "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+          "output": "false",
+          "explanation": "Every way of cutting leaves an invalid piece like \"og\"."
+        }
+      ],
+      "intuition": "dp[i] means the first i characters can be split into dictionary words. The prefix of length i is splittable if there is some j < i where the prefix of length j is splittable and s[j..i) is a word. Since every word has length at most 20, j only needs to go back 20 positions, which keeps it fast.",
+      "approach": [
+        "Put all words in a HashSet set for O(1) lookup.",
+        "dp[0] = true (empty prefix).",
+        "For i from 1 to n, try j from max(0, i-20) to i-1.",
+        "If dp[j] is true and s.substring(j, i) is in set, set dp[i] = true and break.",
+        "Return dp[n]."
+      ],
+      "dryRun": [
+        "s = \"leetcode\", set = {leet, code}, n = 8, dp[0] = true.",
+        "i = 1..3: only j = 0 has dp true, and \"l\", \"le\", \"lee\" are not words.",
+        "i = 4: j = 0, dp[0] true and \"leet\" is a word, so dp[4] = true.",
+        "i = 5..7: j = 0 gives \"leetc\".., j = 4 gives \"c\", \"co\", \"cod\", none are words.",
+        "i = 8: j = 4, dp[4] true and \"code\" is a word, so dp[8] = true.",
+        "Return dp[8] = true."
+      ],
+      "complexity": {
+        "time": "O(n * 20 * 20) for substring and hashing, about O(n * L^2)",
+        "space": "O(n + total dictionary size)"
+      },
+      "edgeCases": [
+        "Single character that is a word: dp[1] = true.",
+        "Word reuse like \"aaaaaaa\" with {aaaa, aaa}: dp handles reuse naturally.",
+        "Long string with a bad last character: dp[n] stays false, no exponential blowup like plain recursion.",
+        "Words of max length 20: the window j >= i-20 still reaches them."
+      ],
+      "takeaway": "Prefix DP for segmentation: dp[i] = OR over j of (dp[j] and s[j..i) is valid); limit j by the max word length.",
+      "link": "https://leetcode.com/problems/word-break/"
+    },
+    {
+      "folder": "05-count-of-smaller-numbers-after-self",
+      "id": 315,
+      "title": "Count of Smaller Numbers After Self",
+      "slug": "count-of-smaller-numbers-after-self",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set"
+      ],
+      "potd": false,
+      "problem": "For every index i, count how many numbers to the right of nums[i] are strictly smaller than nums[i].",
+      "examples": [
+        {
+          "input": "nums = [5,2,6,1]",
+          "output": "[2,1,1,0]",
+          "explanation": "Right of 5: 2 and 1. Right of 2: 1. Right of 6: 1. Right of 1: nothing."
+        },
+        {
+          "input": "nums = [-1]",
+          "output": "[0]",
+          "explanation": "Nothing to the right."
+        },
+        {
+          "input": "nums = [-1,-1]",
+          "output": "[0,0]",
+          "explanation": "Equal values are not smaller."
+        }
+      ],
+      "intuition": "Walk from right to left and keep a count of every value already seen (those are exactly the numbers to the right). The answer for nums[i] is how many seen values are less than nums[i], which is a prefix sum over values. A Binary Indexed Tree (Fenwick tree) gives prefix sums and point updates in O(log V). Values are in [-10^4, 10^4], so shifting by 10001 maps them to indexes 1..20001.",
+      "approach": [
+        "bit is a Fenwick tree of size 20002 over shifted values.",
+        "Go i from n-1 down to 0.",
+        "v = nums[i] + 10001 (so the smallest value maps to 1).",
+        "res[i] = query(v - 1), the count of seen values strictly less than nums[i].",
+        "add(v) to record nums[i] as seen.",
+        "Return res as a list."
+      ],
+      "dryRun": [
+        "nums = [5,2,6,1], bit all zero.",
+        "i = 3: nums = 1, v = 10002, query(10001) = 0, res[3] = 0, add(10002).",
+        "i = 2: nums = 6, v = 10007, query(10006) = 1 (the 1), res[2] = 1, add(10007).",
+        "i = 1: nums = 2, v = 10003, query(10002) = 1, res[1] = 1, add(10003).",
+        "i = 0: nums = 5, v = 10006, query(10005) = 2 (1 and 2), res[0] = 2.",
+        "Result [2,1,1,0]."
+      ],
+      "complexity": {
+        "time": "O(n log V), V = 20001",
+        "space": "O(V + n)"
+      },
+      "edgeCases": [
+        "Single element: answer [0].",
+        "Duplicates: query(v - 1) excludes equal values, so [-1,-1] gives [0,0].",
+        "Extreme values -10^4 and 10^4 map to 1 and 20001, both inside the tree.",
+        "n = 10^5: n log V is about 1.5 million steps, fine; O(n^2) brute force would time out."
+      ],
+      "takeaway": "\"Count smaller/greater to the right\" = scan right to left with a Fenwick tree over values (or merge sort counting).",
+      "link": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
+    }
+  ]
+}

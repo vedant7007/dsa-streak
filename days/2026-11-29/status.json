@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-29",
+  "problems": {
+    "process-restricted-friend-requests": {
+      "folder": "01-process-restricted-friend-requests",
+      "verdict": null,
+      "attempts": 0
+    },
+    "move-zeroes": {
+      "folder": "02-move-zeroes",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-peak-element": {
+      "folder": "03-find-peak-element",
+      "verdict": null,
+      "attempts": 0
+    },
+    "word-break": {
+      "folder": "04-word-break",
+      "verdict": null,
+      "attempts": 0
+    },
+    "count-of-smaller-numbers-after-self": {
+      "folder": "05-count-of-smaller-numbers-after-self",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
