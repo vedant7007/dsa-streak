@@ -1,0 +1,280 @@
+{
+  "date": "2026-11-30",
+  "problems": [
+    {
+      "folder": "01-apply-discount-every-n-orders",
+      "id": 1357,
+      "title": "Apply Discount Every n Orders",
+      "slug": "apply-discount-every-n-orders",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Design"
+      ],
+      "potd": true,
+      "problem": "Build a Cashier class. It knows the price of every product. Each call to getBill gives the product IDs and quantities a customer bought; return their total. Every nth customer gets discount percent off.",
+      "examples": [
+        {
+          "input": "Cashier(3, 50, [1,2,3,4,5,6,7], [100,200,300,400,300,200,100]); then 7 getBill calls: ([1,2],[1,2]), ([3,7],[10,10]), ([1,2,3,4,5,6,7],[1,1,1,1,1,1,1]), ([4],[10]), ([7,3],[10,10]), ([7,5,3,1,6,4,2],[10,10,10,9,9,9,7]), ([2,3,5],[5,3,2])",
+          "output": "[null, 500.0, 4000.0, 800.0, 4000.0, 4000.0, 7350.0, 2500.0]",
+          "explanation": "Customer 1: 1*100 + 2*200 = 500. Customer 2: 10*300 + 10*100 = 4000. Customer 3 is the 3rd, so 50% off 1600 = 800. Customers 4 and 5 pay full 4000 each. Customer 6 gets 50% off 14700 = 7350. Customer 7 pays 2500."
+        }
+      ],
+      "intuition": "Product IDs are at most 200, so a plain int array of size 201 works as a price lookup, faster and simpler than a HashMap. A counter cnt tracks how many customers have paid; when cnt is a multiple of n, apply the discount.",
+      "approach": [
+        "In the constructor store n, discount (as d) and fill p[products[i]] = prices[i].",
+        "In getBill, increase cnt by 1.",
+        "Add p[product[i]] * amount[i] for every item into sum (a double).",
+        "If cnt % n == 0, set sum = sum * (100 - d) / 100.",
+        "Return sum."
+      ],
+      "dryRun": [
+        "n = 3, d = 50, p[1..7] = 100,200,300,400,300,200,100, cnt = 0.",
+        "Call 1: cnt = 1, sum = 1*100 + 2*200 = 500, 1 % 3 != 0, return 500.0.",
+        "Call 2: cnt = 2, sum = 3000 + 1000 = 4000, return 4000.0.",
+        "Call 3: cnt = 3, sum = 1600, 3 % 3 == 0 so sum = 1600 * 50 / 100 = 800.0.",
+        "Call 4: cnt = 4, sum = 10*400 = 4000.0. Call 5: cnt = 5, sum = 1000 + 3000 = 4000.0.",
+        "Call 6: cnt = 6, sum = 14700, discounted to 7350.0. Call 7: cnt = 7, sum = 1000 + 900 + 600 = 2500.0."
+      ],
+      "complexity": {
+        "time": "O(P) for the constructor, O(k) per getBill where k is the number of items",
+        "space": "O(201) = O(1) for the price array"
+      },
+      "edgeCases": [
+        "n = 1: every customer is discounted.",
+        "discount = 0: price stays the same; discount = 100: bill becomes 0.",
+        "Discount that gives a fraction (33% of 1 = 0.67): sum is a double so no rounding loss.",
+        "Largest bill 200 * 1000 * 1000 = 2e8 fits easily in a double."
+      ],
+      "takeaway": "Small bounded IDs means an array beats a HashMap; for every nth event just keep a counter and check cnt % n.",
+      "link": "https://leetcode.com/problems/apply-discount-every-n-orders/"
+    },
+    {
+      "folder": "02-maximum-depth-of-binary-tree",
+      "id": 104,
+      "title": "Maximum Depth of Binary Tree",
+      "slug": "maximum-depth-of-binary-tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Return the number of nodes on the longest path from the root down to any leaf.",
+      "examples": [
+        {
+          "input": "root = [3,9,20,null,null,15,7]",
+          "output": "3",
+          "explanation": "Longest path is 3 -> 20 -> 15 (or 7), which has 3 nodes."
+        },
+        {
+          "input": "root = [1,null,2]",
+          "output": "2",
+          "explanation": "Path 1 -> 2 has 2 nodes."
+        }
+      ],
+      "intuition": "The depth of a tree is 1 (the root itself) plus the deeper of its two subtrees. An empty tree has depth 0. That definition is already a recursive function.",
+      "approach": [
+        "If root is null, return 0.",
+        "Recursively get the depth of the left and right subtrees.",
+        "Return 1 + the larger one."
+      ],
+      "dryRun": [
+        "maxDepth(3) calls maxDepth(9) and maxDepth(20).",
+        "maxDepth(9): both children null, returns 1 + max(0, 0) = 1.",
+        "maxDepth(20): maxDepth(15) = 1 and maxDepth(7) = 1, so returns 1 + 1 = 2.",
+        "maxDepth(3) returns 1 + max(1, 2) = 3."
+      ],
+      "complexity": {
+        "time": "O(n), each node visited once",
+        "space": "O(h) recursion stack, h = height (O(n) worst case for a skewed tree)"
+      },
+      "edgeCases": [
+        "Empty tree: returns 0.",
+        "Single node: returns 1.",
+        "Skewed tree (like a linked list): depth equals n, recursion depth n (fine for n up to 10^4).",
+        "Negative node values do not matter, only structure."
+      ],
+      "takeaway": "Tree height = 1 + max(left, right); the base for most tree recursion problems (diameter, balanced tree).",
+      "link": "https://leetcode.com/problems/maximum-depth-of-binary-tree/"
+    },
+    {
+      "folder": "03-asteroid-collision",
+      "id": 735,
+      "title": "Asteroid Collision",
+      "slug": "asteroid-collision",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack",
+        "Simulation"
+      ],
+      "potd": false,
+      "problem": "Each number is an asteroid: size is the absolute value, sign is direction (positive right, negative left). When a right mover meets a left mover the smaller one explodes, equal sizes both explode. Return what is left.",
+      "examples": [
+        {
+          "input": "asteroids = [5,10,-5]",
+          "output": "[5,10]",
+          "explanation": "10 and -5 collide, 10 survives. 5 and 10 never meet."
+        },
+        {
+          "input": "asteroids = [8,-8]",
+          "output": "[]",
+          "explanation": "Same size, both explode."
+        },
+        {
+          "input": "asteroids = [10,2,-5]",
+          "output": "[10]",
+          "explanation": "2 and -5 collide, -5 survives. Then 10 and -5 collide, 10 survives."
+        },
+        {
+          "input": "asteroids = [3,5,-6,2,-1,4]",
+          "output": "[-6,2,4]",
+          "explanation": "-6 destroys 5 and 3 and keeps going left. 2 destroys -1. 2 and 4 both go right so they never meet."
+        }
+      ],
+      "intuition": "A collision only happens when a left mover (negative) comes after a right mover (positive). Keep the survivors so far in a stack. A new negative asteroid fights the top of the stack while the top is positive. That is exactly the nearest earlier asteroid it would hit first.",
+      "approach": [
+        "Use a stack st of survivors.",
+        "For each asteroid a, set alive = true.",
+        "While alive, a < 0, the stack is not empty and st.peek() > 0: if top is smaller than -a pop it and continue; if equal pop it and set alive = false; if bigger set alive = false.",
+        "If a is still alive push it.",
+        "Pop the stack into res from the back to keep the original left to right order."
+      ],
+      "dryRun": [
+        "asteroids = [5,10,-5], st = [].",
+        "a = 5: not negative, push. st = [5].",
+        "a = 10: push. st = [5,10] (top is 10).",
+        "a = -5: top 10 > 0 and 10 > 5, so alive = false, -5 is destroyed.",
+        "Stack holds 10 on top, 5 below. Fill res from the back: res[1] = 10, res[0] = 5. Return [5,10]."
+      ],
+      "complexity": {
+        "time": "O(n), each asteroid is pushed and popped at most once",
+        "space": "O(n) for the stack"
+      },
+      "edgeCases": [
+        "All left movers then all right movers like [-2,-1,1,2]: nothing collides.",
+        "Equal sizes [8,-8]: both gone, return empty array.",
+        "One negative that destroys a whole run of positives.",
+        "Several negatives in a row after a small positive like [1,-2,-2,-2]."
+      ],
+      "takeaway": "When a new element cancels earlier elements in reverse order of arrival, think stack (same family as valid parentheses and daily temperatures).",
+      "link": "https://leetcode.com/problems/asteroid-collision/"
+    },
+    {
+      "folder": "04-letter-combinations-of-a-phone-number",
+      "id": 17,
+      "title": "Letter Combinations of a Phone Number",
+      "slug": "letter-combinations-of-a-phone-number",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Given digits 2 to 9, return every string you can type using the old phone keypad letters for those digits, in any order.",
+      "examples": [
+        {
+          "input": "digits = \"23\"",
+          "output": "[\"ad\",\"ae\",\"af\",\"bd\",\"be\",\"bf\",\"cd\",\"ce\",\"cf\"]",
+          "explanation": "2 maps to abc and 3 maps to def; pick one letter from each."
+        },
+        {
+          "input": "digits = \"2\"",
+          "output": "[\"a\",\"b\",\"c\"]",
+          "explanation": "Just the three letters of 2."
+        }
+      ],
+      "intuition": "Every answer is built one position at a time: for position i we try each letter of digit i, then move to i + 1. That is a tree of choices, and DFS with a StringBuilder (append, recurse, remove) walks every leaf exactly once.",
+      "approach": [
+        "Store the keypad in map, indexed by digit.",
+        "If digits is empty return the empty list.",
+        "dfs(s, i, cur): if i == s.length(), add cur to res and return.",
+        "Otherwise for each char c in map[s.charAt(i) - '0']: append c, call dfs(s, i + 1, cur), then delete the last char (backtrack)."
+      ],
+      "dryRun": [
+        "s = \"23\", i = 0, cur = \"\". map[2] = \"abc\".",
+        "c = 'a': cur = \"a\", go to i = 1, map[3] = \"def\".",
+        "  cur = \"ad\", i = 2 == length, add \"ad\"; remove 'd'. Same for \"ae\", \"af\".",
+        "Back at i = 0, remove 'a', try 'b': adds \"bd\", \"be\", \"bf\".",
+        "Then 'c': adds \"cd\", \"ce\", \"cf\". res has 9 strings."
+      ],
+      "complexity": {
+        "time": "O(4^n * n), up to 4 choices per digit and each result costs n to copy",
+        "space": "O(n) recursion and builder, plus the output"
+      },
+      "edgeCases": [
+        "Empty string: return [] (not [\"\"]).",
+        "Digits 7 and 9 have 4 letters, so \"7999\" gives 4^4 = 256 results.",
+        "Repeated digits like \"22\" still give all 9 pairs including \"aa\".",
+        "Single digit: just its letters."
+      ],
+      "takeaway": "Build answers position by position with append, recurse, undo: the standard backtracking template for combinations and permutations.",
+      "link": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/"
+    },
+    {
+      "folder": "05-minimum-number-of-refueling-stops",
+      "id": 871,
+      "title": "Minimum Number of Refueling Stops",
+      "slug": "minimum-number-of-refueling-stops",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "A car starts with startFuel and burns 1 liter per mile. Stations along the road each have some fuel. Find the fewest stops needed to reach target, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "target = 1, startFuel = 1, stations = []",
+          "output": "0",
+          "explanation": "We can reach the target without refueling."
+        },
+        {
+          "input": "target = 100, startFuel = 1, stations = [[10,100]]",
+          "output": "-1",
+          "explanation": "We cannot even reach the first station."
+        },
+        {
+          "input": "target = 100, startFuel = 10, stations = [[10,60],[20,30],[30,30],[60,40]]",
+          "output": "2",
+          "explanation": "Drive to 10 and refuel to 60 liters. Drive to 60 (10 left) and refuel to 50. That is enough to reach 100. Two stops."
+        }
+      ],
+      "intuition": "Think of cur as the farthest position we can reach. Every station with position <= cur is one we could have stopped at. We do not decide right away; we drop its fuel into a max heap. Only when we run out (cur < target and nothing new is reachable) do we pretend we stopped at the best passed station, the one with the most fuel. Picking the biggest fuel each time gives the most extra reach per stop, so the number of stops is minimum.",
+      "approach": [
+        "pq is a max heap of fuel from stations we have passed. cur = startFuel (long), i = 0, ans = 0.",
+        "While cur < target: push every station with stations[i][0] <= cur into pq.",
+        "If pq is empty, we are stuck, return -1.",
+        "Otherwise cur += pq.poll() and ans++.",
+        "When cur >= target, return ans."
+      ],
+      "dryRun": [
+        "target = 100, cur = 10, i = 0, ans = 0.",
+        "cur 10 < 100: station at 10 is <= 10, push 60. pq = [60]. Next station 20 > 10, stop.",
+        "Poll 60: cur = 70, ans = 1.",
+        "cur 70 < 100: push 30 (pos 20), 30 (pos 30), 40 (pos 60). pq = [40,30,30].",
+        "Poll 40: cur = 110, ans = 2.",
+        "cur 110 >= 100, return 2."
+      ],
+      "complexity": {
+        "time": "O(n log n), each station is pushed and popped at most once",
+        "space": "O(n) for the heap"
+      },
+      "edgeCases": [
+        "No stations and startFuel >= target: answer 0.",
+        "Cannot reach the first station: pq is empty, return -1.",
+        "Fuel values up to 10^9 and many stops: cur is a long so it never overflows.",
+        "Arriving with exactly 0 fuel at a station or the target still counts (we use <=)."
+      ],
+      "takeaway": "Lazy greedy with a max heap: collect options as you pass them, and only spend one (the best) when you are forced to.",
+      "link": "https://leetcode.com/problems/minimum-number-of-refueling-stops/"
+    }
+  ]
+}

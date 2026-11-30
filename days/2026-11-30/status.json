@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-30",
+  "problems": {
+    "apply-discount-every-n-orders": {
+      "folder": "01-apply-discount-every-n-orders",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximum-depth-of-binary-tree": {
+      "folder": "02-maximum-depth-of-binary-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "asteroid-collision": {
+      "folder": "03-asteroid-collision",
+      "verdict": null,
+      "attempts": 0
+    },
+    "letter-combinations-of-a-phone-number": {
+      "folder": "04-letter-combinations-of-a-phone-number",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-number-of-refueling-stops": {
+      "folder": "05-minimum-number-of-refueling-stops",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
