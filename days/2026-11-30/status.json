@@ -3,28 +3,44 @@
   "problems": {
     "apply-discount-every-n-orders": {
       "folder": "01-apply-discount-every-n-orders",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:07",
+      "runtime": "119 ms",
+      "memory": "85.67 MB"
     },
     "maximum-depth-of-binary-tree": {
       "folder": "02-maximum-depth-of-binary-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:08",
+      "runtime": "1 ms",
+      "memory": "47.00 MB"
     },
     "asteroid-collision": {
       "folder": "03-asteroid-collision",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:08",
+      "runtime": "2 ms",
+      "memory": "46.26 MB"
     },
     "letter-combinations-of-a-phone-number": {
       "folder": "04-letter-combinations-of-a-phone-number",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:09",
+      "runtime": "0 ms",
+      "memory": "43.04 MB"
     },
     "minimum-number-of-refueling-stops": {
       "folder": "05-minimum-number-of-refueling-stops",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:09",
+      "runtime": "3 ms",
+      "memory": "46.45 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
