@@ -1,0 +1,303 @@
+{
+  "date": "2026-12-01",
+  "problems": [
+    {
+      "folder": "01-ugly-number-iii",
+      "id": 1201,
+      "title": "Ugly Number III",
+      "slug": "ugly-number-iii",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Binary Search",
+        "Combinatorics",
+        "Number Theory",
+        "Least Common Multiple",
+        "Inclusion-Exclusion Principle"
+      ],
+      "potd": true,
+      "problem": "A number is called ugly here if it is divisible by a, b or c. Given n, a, b and c, return the n-th smallest such number.",
+      "examples": [
+        {
+          "input": "n = 3, a = 2, b = 3, c = 5",
+          "output": "4",
+          "explanation": "Ugly numbers are 2, 3, 4, 5, 6, 8, ... and the 3rd one is 4."
+        },
+        {
+          "input": "n = 4, a = 2, b = 3, c = 4",
+          "output": "6",
+          "explanation": "Ugly numbers are 2, 3, 4, 6, 8, ... and the 4th one is 6."
+        },
+        {
+          "input": "n = 5, a = 2, b = 11, c = 13",
+          "output": "10",
+          "explanation": "Ugly numbers are 2, 4, 6, 8, 10, 11, ... and the 5th one is 10."
+        }
+      ],
+      "intuition": "Listing ugly numbers one by one is far too slow (n can be 1e9). But for any value mid we can count how many ugly numbers are <= mid in O(1) using inclusion-exclusion: mid/a + mid/b + mid/c counts multiples, then subtract the ones counted twice (multiples of lcm of each pair) and add back the ones removed too many times (multiples of lcm(a,b,c)). This count only grows as mid grows, so we can binary search for the smallest mid whose count is at least n. That smallest mid must itself be ugly.",
+      "approach": [
+        "Compute ab = lcm(a,b), bc = lcm(b,c), ac = lcm(a,c) and abc = lcm(ab,c) as longs using lcm(x,y) = x / gcd(x,y) * y.",
+        "Binary search on the answer with l = 1 and r = 2e9 (the answer is guaranteed to be within this).",
+        "For each mid compute cnt = mid/a + mid/b + mid/c - mid/ab - mid/bc - mid/ac + mid/abc.",
+        "If cnt >= n the answer is mid or smaller, so set r = mid. Otherwise set l = mid + 1.",
+        "When l == r, return l."
+      ],
+      "dryRun": [
+        "n=3, a=2, b=3, c=5: ab=6, bc=15, ac=10, abc=30.",
+        "Start l=1, r=2000000000. Every early mid has a huge cnt (>= 3), so r keeps halving: ... r=120, then r=60, 30, 15, 8.",
+        "l=1, r=8: mid=4, cnt = 2+1+0-0-0-0+0 = 3 >= 3, so r=4.",
+        "l=1, r=4: mid=2, cnt = 1+0+0 = 1 < 3, so l=3.",
+        "l=3, r=4: mid=3, cnt = 1+1+0 = 2 < 3, so l=4.",
+        "l == r == 4, return 4. (Ugly numbers up to 4 are 2, 3, 4.)"
+      ],
+      "complexity": {
+        "time": "O(log(2e9)) which is about 31 iterations, plus O(log) for gcd",
+        "space": "O(1) (gcd recursion depth is logarithmic)"
+      },
+      "edgeCases": [
+        "a, b or c equal to 1: every number is ugly, answer is n.",
+        "a == b == c: lcms equal the value itself and inclusion-exclusion still counts each multiple once.",
+        "Large values (lcm up to 1e18): use long everywhere so mid/ab does not overflow.",
+        "Use l + (r - l) / 2 to keep mid safe."
+      ],
+      "takeaway": "When asked for the k-th number with some property, binary search on the value and count how many are <= mid (here with inclusion-exclusion).",
+      "link": "https://leetcode.com/problems/ugly-number-iii/"
+    },
+    {
+      "folder": "02-intersection-of-two-linked-lists",
+      "id": 160,
+      "title": "Intersection of Two Linked Lists",
+      "slug": "intersection-of-two-linked-lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Two Pointers"
+      ],
+      "potd": false,
+      "problem": "Two singly linked lists may merge at some node and share the same tail after it. Return the first shared node (same object in memory, not just same value), or null if they never meet.",
+      "examples": [
+        {
+          "input": "intersectVal = 8, listA = [4,1,8,4,5], listB = [5,6,1,8,4,5], skipA = 2, skipB = 3",
+          "output": "Intersected at '8'",
+          "explanation": "A has 2 nodes before the shared node, B has 3. The 1s in both lists are different nodes, the 8 is the same node."
+        },
+        {
+          "input": "intersectVal = 2, listA = [1,9,1,2,4], listB = [3,2,4], skipA = 3, skipB = 1",
+          "output": "Intersected at '2'",
+          "explanation": "A has 3 nodes before the shared node 2, B has 1."
+        },
+        {
+          "input": "intersectVal = 0, listA = [2,6,4], listB = [1,5], skipA = 3, skipB = 2",
+          "output": "No intersection",
+          "explanation": "The lists never share a node, so return null."
+        }
+      ],
+      "intuition": "If A has x nodes before the meeting point, B has y, and the shared tail has z nodes, then walking A then B covers x + z + y nodes, and walking B then A covers y + z + x nodes. Both totals are equal, so two pointers that switch lists when they fall off the end will reach the meeting node at the same step. If there is no intersection, both reach null at the same step (after x + y moves), which also ends the loop.",
+      "approach": [
+        "Set a = headA and b = headB.",
+        "While a != b: move a to a.next, or to headB if a is null. Do the same for b with headA.",
+        "When the loop stops, a == b. It is either the intersection node or null. Return a."
+      ],
+      "dryRun": [
+        "A: 4 -> 1 -> 8 -> 4 -> 5, B: 5 -> 6 -> 1 -> 8 -> 4 -> 5 (8,4,5 shared).",
+        "Start a=4(A), b=5(B).",
+        "Steps: a=1, b=6 | a=8, b=1(B) | a=4, b=8 | a=5, b=4 | a=null, b=5.",
+        "a was null so a=headB=5(B), b=null. Next b was null so b=headA=4(A), a=6.",
+        "a=1(B), b=1(A): same value but different nodes, keep going.",
+        "a=8, b=8: same node, loop ends, return the node with value 8."
+      ],
+      "complexity": {
+        "time": "O(m + n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "No intersection: both pointers become null together and null is returned.",
+        "Lists of very different lengths: the switch evens out the lengths.",
+        "Intersection at the very first node of both lists: loop never runs.",
+        "One list entirely inside the other (B is a suffix of A)."
+      ],
+      "takeaway": "To line up two lists of different lengths, let each pointer walk its own list then the other list; equal total distance makes them meet.",
+      "link": "https://leetcode.com/problems/intersection-of-two-linked-lists/"
+    },
+    {
+      "folder": "03-minimum-size-subarray-sum",
+      "id": 209,
+      "title": "Minimum Size Subarray Sum",
+      "slug": "minimum-size-subarray-sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sliding Window",
+        "Prefix Sum"
+      ],
+      "potd": false,
+      "problem": "Given an array of positive numbers and a target, find the length of the shortest contiguous subarray whose sum is at least target. Return 0 if none exists.",
+      "examples": [
+        {
+          "input": "target = 7, nums = [2,3,1,2,4,3]",
+          "output": "2",
+          "explanation": "The subarray [4,3] has sum 7 and is the shortest."
+        },
+        {
+          "input": "target = 4, nums = [1,4,4]",
+          "output": "1",
+          "explanation": "[4] alone reaches the target."
+        },
+        {
+          "input": "target = 11, nums = [1,1,1,1,1,1,1,1]",
+          "output": "0",
+          "explanation": "The whole array sums to 8 < 11, so no subarray works."
+        }
+      ],
+      "intuition": "All numbers are positive, so growing a window only increases its sum and shrinking only decreases it. Expand the right end until the sum reaches target, then shrink from the left as long as it still reaches target, recording the length each time. Each index enters and leaves the window at most once.",
+      "approach": [
+        "l = 0, sum = 0, ans = Integer.MAX_VALUE.",
+        "For r from 0 to n-1, add nums[r] to sum.",
+        "While sum >= target: update ans with r - l + 1, subtract nums[l] and move l right.",
+        "Return 0 if ans was never updated, else ans."
+      ],
+      "dryRun": [
+        "target=7, nums=[2,3,1,2,4,3].",
+        "r=0 sum=2, r=1 sum=5, r=2 sum=6 (all < 7).",
+        "r=3 sum=8 >= 7: ans=4, drop nums[0]=2, sum=6, l=1.",
+        "r=4 sum=10: ans stays 4 (len 4), drop 3, sum=7, l=2; still >= 7: ans=3, drop 1, sum=6, l=3.",
+        "r=5 sum=9: ans stays 3 (len 3), drop 2, sum=7, l=4; still >= 7: ans=2, drop 4, sum=3, l=5.",
+        "Loop ends, return ans=2."
+      ],
+      "complexity": {
+        "time": "O(n), each element is added and removed once",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Total sum below target: return 0.",
+        "A single element >= target: answer 1.",
+        "Whole array needed: answer n.",
+        "Large n with large values: sum stays within int (1e5 * 1e4 = 1e9)."
+      ],
+      "takeaway": "Positive numbers + shortest/longest subarray with a sum condition = variable size sliding window.",
+      "link": "https://leetcode.com/problems/minimum-size-subarray-sum/"
+    },
+    {
+      "folder": "04-longest-common-subsequence",
+      "id": 1143,
+      "title": "Longest Common Subsequence",
+      "slug": "longest-common-subsequence",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "potd": false,
+      "problem": "Given two strings, return the length of the longest sequence of characters that appears in both in the same order (not necessarily next to each other).",
+      "examples": [
+        {
+          "input": "text1 = \"abcde\", text2 = \"ace\"",
+          "output": "3",
+          "explanation": "The longest common subsequence is \"ace\"."
+        },
+        {
+          "input": "text1 = \"abc\", text2 = \"abc\"",
+          "output": "3",
+          "explanation": "The longest common subsequence is \"abc\"."
+        },
+        {
+          "input": "text1 = \"abc\", text2 = \"def\"",
+          "output": "0",
+          "explanation": "No character is shared."
+        }
+      ],
+      "intuition": "Let dp[i][j] be the LCS of the first i characters of text1 and the first j characters of text2. If the last characters match, they can both be used, giving dp[i-1][j-1] + 1. If not, at least one of them is not in the LCS, so take the better of dropping the last char of text1 (dp[i-1][j]) or of text2 (dp[i][j-1]).",
+      "approach": [
+        "Create dp of size (n+1) x (m+1), row 0 and column 0 are 0 (empty prefix).",
+        "For i from 1 to n and j from 1 to m: if text1[i-1] == text2[j-1] then dp[i][j] = dp[i-1][j-1] + 1, else dp[i][j] = max(dp[i-1][j], dp[i][j-1]).",
+        "Return dp[n][m]."
+      ],
+      "dryRun": [
+        "text1=\"abcde\" (i), text2=\"ace\" (j). Each row below is dp[i][1..3].",
+        "i=1 'a': j=1 'a' match -> 1, then 1, 1. Row: [1,1,1].",
+        "i=2 'b': no matches -> [1,1,1].",
+        "i=3 'c': j=1 -> 1, j=2 'c' match -> dp[2][1]+1 = 2, j=3 -> 2. Row: [1,2,2].",
+        "i=4 'd': no matches -> [1,2,2].",
+        "i=5 'e': j=1 -> 1, j=2 -> 2, j=3 'e' match -> dp[4][2]+1 = 3. Row: [1,2,3].",
+        "Return dp[5][3] = 3."
+      ],
+      "complexity": {
+        "time": "O(n * m)",
+        "space": "O(n * m) (can be cut to O(m) with two rows)"
+      },
+      "edgeCases": [
+        "No common characters: answer 0.",
+        "Identical strings: answer is the length.",
+        "Repeated characters like \"aaaa\" vs \"aa\": answer 2.",
+        "Max size 1000 x 1000 = 1e6 cells, fine."
+      ],
+      "takeaway": "Two-string DP: dp[i][j] over prefixes, match -> diagonal + 1, mismatch -> max of top and left.",
+      "link": "https://leetcode.com/problems/longest-common-subsequence/"
+    },
+    {
+      "folder": "05-minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+      "id": 1368,
+      "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+      "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Breadth-First Search",
+        "Graph",
+        "Heap (Priority Queue)",
+        "Matrix",
+        "Shortest Path"
+      ],
+      "potd": false,
+      "problem": "Each cell has an arrow (1 right, 2 left, 3 down, 4 up). Starting at the top-left, you follow arrows. Changing a cell's arrow costs 1. Find the minimum total cost so that following arrows takes you from (0,0) to (m-1,n-1).",
+      "examples": [
+        {
+          "input": "grid = [[1,1,1,1],[2,2,2,2],[1,1,1,1],[2,2,2,2]]",
+          "output": "3",
+          "explanation": "Go right along row 0, change (0,3) to down, go left along row 1, change (1,0) to down, go right along row 2, change (2,3) to down. Total cost 3."
+        },
+        {
+          "input": "grid = [[1,1,3],[3,2,2],[1,1,4]]",
+          "output": "0",
+          "explanation": "The arrows already lead from (0,0) to (2,2)."
+        },
+        {
+          "input": "grid = [[1,2],[4,3]]",
+          "output": "1",
+          "explanation": "Change one arrow, for example (0,1) to down."
+        }
+      ],
+      "intuition": "Think of each cell as a graph node with 4 edges to its neighbours. Moving in the direction the arrow already points costs 0, moving any other way costs 1 (we change the arrow). Now it is a shortest path problem with edge weights 0 or 1. 0-1 BFS solves it: use a deque, push 0-cost neighbours to the front and 1-cost neighbours to the back, so cells come out in order of distance like Dijkstra but without a heap.",
+      "approach": [
+        "dirs = right, left, down, up so that dirs[d] matches arrow value d + 1.",
+        "dist[][] filled with MAX, dist[0][0] = 0, push (0,0) to the deque.",
+        "Pop from the front. For each of the 4 directions compute neighbour (x,y), skip if outside.",
+        "Weight w = 0 if grid[i][j] == d + 1 else 1.",
+        "If dist[i][j] + w improves dist[x][y], update it and push to the front if w == 0, else to the back.",
+        "Return dist[m-1][n-1]."
+      ],
+      "dryRun": [
+        "grid = 4x4, rows alternate right arrows (1) and left arrows (2).",
+        "Pop (0,0) dist 0: right is free, so (0,1)=0 goes to the front; down (1,0)=1 to the back.",
+        "Following free right moves: (0,1)=0, (0,2)=0, (0,3)=0. From (0,3) down to (1,3) costs 1, so (1,3)=1.",
+        "Row 1 arrows point left, so from (1,3): (1,2)=1, (1,1)=1, (1,0)=1 for free.",
+        "From row 1 going down costs 1: (2,0)=2, then free right moves give (2,1)=2, (2,2)=2, (2,3)=2.",
+        "From (2,3) down costs 1: (3,3)=3. Row 3 can not do better, so return dist[3][3]=3."
+      ],
+      "complexity": {
+        "time": "O(m * n), each cell is relaxed a constant number of times",
+        "space": "O(m * n) for dist and the deque"
+      },
+      "edgeCases": [
+        "1x1 grid: already at the target, cost 0.",
+        "Single row with arrows pointing left: each step costs 1.",
+        "All arrows pointing up on a 100x100 grid: 198 changes.",
+        "Arrows pointing outside the grid are just treated as cost-1 moves elsewhere."
+      ],
+      "takeaway": "Shortest path with only 0 and 1 edge weights: use 0-1 BFS with a deque (front for 0, back for 1).",
+      "link": "https://leetcode.com/problems/minimum-cost-to-make-at-least-one-valid-path-in-a-grid/"
+    }
+  ]
+}

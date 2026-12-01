@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-01",
+  "problems": {
+    "ugly-number-iii": {
+      "folder": "01-ugly-number-iii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "intersection-of-two-linked-lists": {
+      "folder": "02-intersection-of-two-linked-lists",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-size-subarray-sum": {
+      "folder": "03-minimum-size-subarray-sum",
+      "verdict": null,
+      "attempts": 0
+    },
+    "longest-common-subsequence": {
+      "folder": "04-longest-common-subsequence",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-cost-to-make-at-least-one-valid-path-in-a-grid": {
+      "folder": "05-minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

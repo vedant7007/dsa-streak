@@ -1292,6 +1292,72 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-11-30"
+    },
+    {
+      "slug": "ugly-number-iii",
+      "id": 1201,
+      "title": "Ugly Number III",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Binary Search",
+        "Combinatorics",
+        "Number Theory",
+        "Least Common Multiple",
+        "Inclusion-Exclusion Principle"
+      ],
+      "date": "2026-12-01"
+    },
+    {
+      "slug": "intersection-of-two-linked-lists",
+      "id": 160,
+      "title": "Intersection of Two Linked Lists",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Linked List",
+        "Two Pointers"
+      ],
+      "date": "2026-12-01"
+    },
+    {
+      "slug": "minimum-size-subarray-sum",
+      "id": 209,
+      "title": "Minimum Size Subarray Sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sliding Window",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-01"
+    },
+    {
+      "slug": "longest-common-subsequence",
+      "id": 1143,
+      "title": "Longest Common Subsequence",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-01"
+    },
+    {
+      "slug": "minimum-cost-to-make-at-least-one-valid-path-in-a-grid",
+      "id": 1368,
+      "title": "Minimum Cost to Make at Least One Valid Path in a Grid",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Breadth-First Search",
+        "Graph",
+        "Heap (Priority Queue)",
+        "Matrix",
+        "Shortest Path"
+      ],
+      "date": "2026-12-01"
     }
   ]
 }
