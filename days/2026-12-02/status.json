@@ -3,28 +3,44 @@
   "problems": {
     "smallest-string-with-swaps": {
       "folder": "01-smallest-string-with-swaps",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:07",
+      "runtime": "15 ms",
+      "memory": "85.64 MB"
     },
     "symmetric-tree": {
       "folder": "02-symmetric-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:08",
+      "runtime": "1 ms",
+      "memory": "43.27 MB"
     },
     "sort-colors": {
       "folder": "03-sort-colors",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:08",
+      "runtime": "0 ms",
+      "memory": "43.08 MB"
     },
     "combination-sum-ii": {
       "folder": "04-combination-sum-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:09",
+      "runtime": "6 ms",
+      "memory": "44.37 MB"
     },
     "ipo": {
       "folder": "05-ipo",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:09",
+      "runtime": "110 ms",
+      "memory": "132.46 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
