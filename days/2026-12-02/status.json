@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-02",
+  "problems": {
+    "smallest-string-with-swaps": {
+      "folder": "01-smallest-string-with-swaps",
+      "verdict": null,
+      "attempts": 0
+    },
+    "symmetric-tree": {
+      "folder": "02-symmetric-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sort-colors": {
+      "folder": "03-sort-colors",
+      "verdict": null,
+      "attempts": 0
+    },
+    "combination-sum-ii": {
+      "folder": "04-combination-sum-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "ipo": {
+      "folder": "05-ipo",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

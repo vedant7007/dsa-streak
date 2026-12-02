@@ -1358,6 +1358,71 @@
         "Shortest Path"
       ],
       "date": "2026-12-01"
+    },
+    {
+      "slug": "smallest-string-with-swaps",
+      "id": 1202,
+      "title": "Smallest String With Swaps",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Sorting"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "symmetric-tree",
+      "id": 101,
+      "title": "Symmetric Tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "sort-colors",
+      "id": 75,
+      "title": "Sort Colors",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "combination-sum-ii",
+      "id": 40,
+      "title": "Combination Sum II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "date": "2026-12-02"
+    },
+    {
+      "slug": "ipo",
+      "id": 502,
+      "title": "IPO",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-02"
     }
   ]
 }

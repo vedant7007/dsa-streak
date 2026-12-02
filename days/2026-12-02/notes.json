@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-02",
+  "problems": [
+    {
+      "folder": "01-smallest-string-with-swaps",
+      "id": 1202,
+      "title": "Smallest String With Swaps",
+      "slug": "smallest-string-with-swaps",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Sorting"
+      ],
+      "potd": true,
+      "problem": "You get a lowercase string s and a list of index pairs. You may swap the characters at any given pair as many times as you like. Return the lexicographically smallest string you can reach.",
+      "examples": [
+        {
+          "input": "s = \"dcab\", pairs = [[0,3],[1,2]]",
+          "output": "\"bacd\"",
+          "explanation": "Swap s[0] and s[3] to get \"bcad\", then swap s[1] and s[2] to get \"bacd\"."
+        },
+        {
+          "input": "s = \"dcab\", pairs = [[0,3],[1,2],[0,2]]",
+          "output": "\"abcd\"",
+          "explanation": "Swap s[0],s[3] to get \"bcad\", swap s[0],s[2] to get \"acbd\", swap s[1],s[2] to get \"abcd\"."
+        },
+        {
+          "input": "s = \"cba\", pairs = [[0,1],[1,2]]",
+          "output": "\"abc\"",
+          "explanation": "Swap s[0],s[1] to get \"bca\", swap s[1],s[2] to get \"bac\", swap s[0],s[1] to get \"abc\"."
+        }
+      ],
+      "intuition": "Think of indices as nodes and pairs as edges. Swaps are transitive: if 0 can swap with 1 and 1 with 2, then any arrangement of the characters on {0,1,2} is reachable. So every connected component is a bag of characters that can be rearranged freely. To get the smallest string, inside each component put its letters in sorted order onto its indices from left to right.",
+      "approach": [
+        "Build a Union-Find p over the n indices and union every pair.",
+        "For every index i, find its root r and count the letter s[i] in cnt[r] (26 counts per component).",
+        "Walk i from 0 to n-1. Take root r, move ptr[r] forward until cnt[r][ptr[r]] is non zero, write that letter into res[i] and decrement the count.",
+        "Because indices are visited left to right and each component hands out its letters smallest first, every component ends up sorted on its own positions."
+      ],
+      "dryRun": [
+        "n = 4, p = [0,1,2,3].",
+        "Pair (0,3): a = find(0) = 0, b = find(3) = 3, set p[0] = 3. Pair (1,2): set p[1] = 2.",
+        "Roots: index 0 -> 3, 1 -> 2, 2 -> 2, 3 -> 3. cnt[3] = {b:1, d:1} (from s[0]='d', s[3]='b'), cnt[2] = {a:1, c:1}.",
+        "i = 0, r = 3: ptr[3] moves to 'b', res[0] = 'b', cnt[3][b] = 0.",
+        "i = 1, r = 2: ptr[2] moves to 'a', res[1] = 'a'.",
+        "i = 2, r = 2: 'a' is used up, ptr[2] moves to 'c', res[2] = 'c'.",
+        "i = 3, r = 3: 'b' used up, ptr[3] moves to 'd', res[3] = 'd'. Answer \"bacd\"."
+      ],
+      "complexity": {
+        "time": "O((n + m) * alpha(n) + 26 * n) where m = number of pairs, almost linear",
+        "space": "O(26 * n) in the worst case for the count arrays, plus O(n) for p, ptr and res"
+      },
+      "edgeCases": [
+        "No pairs: every index is its own component, the string is returned unchanged.",
+        "Duplicate pairs or a pair like [i,i]: find returns the same root, nothing changes.",
+        "Repeated letters inside a component: counts handle duplicates naturally.",
+        "n = 100000 with a long chain: path halving in find keeps it fast and iterative, no recursion depth issue."
+      ],
+      "takeaway": "When swaps or equalities are transitive, group positions with Union-Find and then solve each group independently (here: sort each group's letters)."
+    },
+    {
+      "folder": "02-symmetric-tree",
+      "id": 101,
+      "title": "Symmetric Tree",
+      "slug": "symmetric-tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Given the root of a binary tree, check whether the tree is a mirror image of itself around its center.",
+      "examples": [
+        {
+          "input": "root = [1,2,2,3,4,4,3]",
+          "output": "true",
+          "explanation": "The left subtree 2(3,4) is the mirror of the right subtree 2(4,3)."
+        },
+        {
+          "input": "root = [1,2,2,null,3,null,3]",
+          "output": "false",
+          "explanation": "Both 3s hang on the right side, so the two halves are not mirrors."
+        }
+      ],
+      "intuition": "Two subtrees a and b are mirrors when their roots have the same value, a.left mirrors b.right, and a.right mirrors b.left. Instead of recursion, put nodes into a queue in pairs that must match and check pair by pair.",
+      "approach": [
+        "Push root.left and root.right into a queue.",
+        "Poll two nodes a and b. If both are null, this pair is fine, continue.",
+        "If only one is null or a.val != b.val, return false.",
+        "Push the outer pair (a.left, b.right) and the inner pair (a.right, b.left).",
+        "If the queue empties without a mismatch, return true."
+      ],
+      "dryRun": [
+        "q = [2(left), 2(right)].",
+        "Poll a = 2, b = 2: same value. Push a.left = 3, b.right = 3, a.right = 4, b.left = 4.",
+        "Poll a = 3, b = 3: same value. Push four nulls (leaves).",
+        "Poll a = 4, b = 4: same value. Push four nulls.",
+        "Remaining polls are (null, null) pairs, skipped with continue.",
+        "Queue empty, return true."
+      ],
+      "complexity": {
+        "time": "O(n), each node enters the queue once",
+        "space": "O(n) for the queue in the worst case (O(w) where w is max width)"
+      },
+      "edgeCases": [
+        "Single node: both children null, first pair is (null, null), returns true.",
+        "Only one child: pair (node, null) returns false.",
+        "Same shape but different values: caught by a.val != b.val.",
+        "Negative values: plain value comparison, no special case."
+      ],
+      "takeaway": "For mirror checks compare two pointers moving in opposite directions: (left.left vs right.right) and (left.right vs right.left). Works with recursion or a queue of pairs."
+    },
+    {
+      "folder": "03-sort-colors",
+      "id": 75,
+      "title": "Sort Colors",
+      "slug": "sort-colors",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "An array holds only 0s, 1s and 2s (red, white, blue). Sort it in place so all 0s come first, then 1s, then 2s, without using the library sort. Try for one pass and O(1) extra space.",
+      "examples": [
+        {
+          "input": "nums = [2,0,2,1,1,0]",
+          "output": "[0,0,1,1,2,2]",
+          "explanation": "Two of each value, placed in order 0, 1, 2."
+        },
+        {
+          "input": "nums = [2,0,1]",
+          "output": "[0,1,2]",
+          "explanation": "One of each value, placed in order."
+        }
+      ],
+      "intuition": "Dutch National Flag. Keep three regions: [0, l) is all 0s, [l, i) is all 1s, (r, end] is all 2s, and [i, r] is still unknown. Look at nums[i]: a 0 goes to the 0 region, a 2 goes to the 2 region, a 1 is already in place. Each step shrinks the unknown region by one.",
+      "approach": [
+        "Set l = 0, i = 0, r = n - 1.",
+        "While i <= r: if nums[i] == 0, swap nums[i] with nums[l], then l++ and i++.",
+        "If nums[i] == 2, swap nums[i] with nums[r] and r--. Do not move i, because the value that came from r is still unchecked.",
+        "Otherwise (value 1) just i++."
+      ],
+      "dryRun": [
+        "Start nums = [2,0,2,1,1,0], l = 0, i = 0, r = 5.",
+        "i = 0, nums[0] = 2: swap with r = 5 -> [0,0,2,1,1,2], r = 4.",
+        "i = 0, nums[0] = 0: swap with l = 0 (itself), l = 1, i = 1.",
+        "i = 1, nums[1] = 0: swap with l = 1 (itself), l = 2, i = 2.",
+        "i = 2, nums[2] = 2: swap with r = 4 -> [0,0,1,1,2,2], r = 3.",
+        "i = 2, nums[2] = 1: i = 3. i = 3, nums[3] = 1: i = 4.",
+        "i = 4 > r = 3, stop. Result [0,0,1,1,2,2]."
+      ],
+      "complexity": {
+        "time": "O(n), one pass",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element: loop runs once and nothing breaks.",
+        "All same value (all 2s): r walks down, i never moves, still terminates.",
+        "Already sorted input: only i moves and l tracks it.",
+        "Two elements like [2,0]: the swap brings 0 to i which is then handled."
+      ],
+      "takeaway": "Three-way partition with pointers l, i, r: whenever you swap with the right side, re-check the current index before moving on."
+    },
+    {
+      "folder": "04-combination-sum-ii",
+      "id": 40,
+      "title": "Combination Sum II",
+      "slug": "combination-sum-ii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Given candidate numbers (with possible duplicates) and a target, return all unique combinations whose sum equals the target. Each number can be used at most once, and the answer must not repeat a combination.",
+      "examples": [
+        {
+          "input": "candidates = [10,1,2,7,6,1,5], target = 8",
+          "output": "[[1,1,6],[1,2,5],[1,7],[2,6]]",
+          "explanation": "These are the only distinct groups of elements that add to 8."
+        },
+        {
+          "input": "candidates = [2,5,2,1,2], target = 5",
+          "output": "[[1,2,2],[5]]",
+          "explanation": "1+2+2 = 5 and 5 alone. The three 2s do not create repeated answers."
+        }
+      ],
+      "intuition": "Sort first. Then build combinations with backtracking, always choosing the next element from the right of the last one used (each element used once). Duplicates create repeated answers only when, at the same depth, we start a branch with the same value twice. So at one level skip a[i] if it equals a[i-1] and i > start. Since the array is sorted, once a[i] > rem every later value is too big, so we can break.",
+      "approach": [
+        "Sort candidates.",
+        "dfs(a, start, rem, cur): if rem == 0, save a copy of cur.",
+        "Loop i from start: skip if i > start and a[i] == a[i-1]; break if a[i] > rem.",
+        "Add a[i] to cur, recurse with dfs(a, i + 1, rem - a[i], cur), then remove it (backtrack)."
+      ],
+      "dryRun": [
+        "a = [1,1,2,5,6,7,10], dfs(start 0, rem 8).",
+        "i = 0 take 1, rem 7 -> i = 1 take 1, rem 6 -> try 2 (rem 4, next 5 > 4 break), try 5 (rem 1, break), take 6 -> rem 0, save [1,1,6].",
+        "Back at rem 7 (cur [1]): take 2 -> rem 5 -> take 5 -> save [1,2,5]. Take 5 -> rem 2, break. Take 6 -> rem 1, break. Take 7 -> save [1,7]. 10 > 7 break.",
+        "Top level i = 1: a[1] == a[0] and 1 > start 0, skip (this would repeat answers starting with 1).",
+        "Top level take 2, rem 6 -> 5 (rem 1, break), 6 -> save [2,6], 7 > 6 break.",
+        "Top level 5, 6, 7 lead nowhere, 10 > 8 break. res = [[1,1,6],[1,2,5],[1,7],[2,6]]."
+      ],
+      "complexity": {
+        "time": "O(2^n * n) in the worst case, much smaller in practice because of pruning (target <= 30)",
+        "space": "O(n) recursion depth and cur list, not counting the output"
+      },
+      "edgeCases": [
+        "No combination possible (candidates [3], target 2): returns empty list.",
+        "All values bigger than target: first loop breaks immediately.",
+        "Many duplicates like 100 ones with target 30: the skip rule keeps exactly one answer.",
+        "Single element equal to target: one answer."
+      ],
+      "takeaway": "Sort + 'if (i > start && a[i] == a[i-1]) continue' is the standard trick to avoid duplicate combinations in backtracking."
+    },
+    {
+      "folder": "05-ipo",
+      "id": 502,
+      "title": "IPO",
+      "slug": "ipo",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "You start with capital w and can do at most k distinct projects. Project i needs capital[i] to start and adds profits[i] to your capital when done (you never lose capital). Return the maximum capital you can end with.",
+      "examples": [
+        {
+          "input": "k = 2, w = 0, profits = [1,2,3], capital = [0,1,1]",
+          "output": "4",
+          "explanation": "Only project 0 is affordable at first, capital becomes 1. Now projects 1 and 2 are affordable, pick project 2 (profit 3). Final capital 0 + 1 + 3 = 4."
+        },
+        {
+          "input": "k = 3, w = 0, profits = [1,2,3], capital = [0,1,2]",
+          "output": "6",
+          "explanation": "Do projects 0, 1, 2 in order: 0 -> 1 -> 3 -> 6."
+        }
+      ],
+      "intuition": "Capital only grows, so a project that is affordable now stays affordable forever. At each step the best move is to take the most profitable project among the ones you can afford: it gives the biggest capital, which can only unlock more projects. Sort projects by capital requirement and keep a max heap of profits for all unlocked projects.",
+      "approach": [
+        "Make pairs a[i] = {capital[i], profits[i]} and sort by capital.",
+        "Max heap pq of profits, pointer j into the sorted list.",
+        "Repeat k times: push profits of all projects with a[j][0] <= w into pq.",
+        "If pq is empty, no project is affordable, stop early. Otherwise w += pq.poll().",
+        "Return w."
+      ],
+      "dryRun": [
+        "a sorted by capital = [[0,1],[1,2],[1,3]], j = 0, w = 0, k = 2.",
+        "Round 1: a[0][0] = 0 <= 0, push 1, j = 1. a[1][0] = 1 > 0 stop. Poll 1, w = 1.",
+        "Round 2: a[1][0] = 1 <= 1 push 2, a[2][0] = 1 <= 1 push 3, j = 3. pq = {3,2}. Poll 3, w = 4.",
+        "k is used up, return 4."
+      ],
+      "complexity": {
+        "time": "O(n log n + k log n)",
+        "space": "O(n) for the pairs and the heap"
+      },
+      "edgeCases": [
+        "Nothing affordable at the start: pq empty, return w unchanged.",
+        "k larger than n: loop breaks once pq runs out.",
+        "Zero profit projects: adding 0 is harmless.",
+        "Large values (w up to 1e9): the comparator x[0] - y[0] is safe because capital is between 0 and 1e9, and the answer fits in int as promised."
+      ],
+      "takeaway": "When choices unlock over time and never lock again, sort by unlock condition and keep a heap of currently available options, always taking the best one (greedy + heap)."
+    }
+  ]
+}
