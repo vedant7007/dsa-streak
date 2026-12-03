@@ -1423,6 +1423,73 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-12-02"
+    },
+    {
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "id": 1203,
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort",
+        "Directed Acyclic Graph"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "slug": "reverse-bits",
+      "id": 190,
+      "title": "Reverse Bits",
+      "difficulty": "Easy",
+      "tags": [
+        "Divide and Conquer",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "slug": "permutation-in-string",
+      "id": 567,
+      "title": "Permutation in String",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Two Pointers",
+        "String",
+        "Sliding Window"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "slug": "partition-equal-subset-sum",
+      "id": 416,
+      "title": "Partition Equal Subset Sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Knapsack Problem",
+        "0-1 Knapsack"
+      ],
+      "date": "2026-12-03"
+    },
+    {
+      "slug": "shortest-palindrome",
+      "id": 214,
+      "title": "Shortest Palindrome",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Rolling Hash",
+        "String Matching",
+        "Hash Function",
+        "Manacher",
+        "Z Algorithm",
+        "Knuth-Morris-Pratt Algorithm"
+      ],
+      "date": "2026-12-03"
     }
   ]
 }

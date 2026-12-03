@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-03",
+  "problems": {
+    "sort-items-by-groups-respecting-dependencies": {
+      "folder": "01-sort-items-by-groups-respecting-dependencies",
+      "verdict": null,
+      "attempts": 0
+    },
+    "reverse-bits": {
+      "folder": "02-reverse-bits",
+      "verdict": null,
+      "attempts": 0
+    },
+    "permutation-in-string": {
+      "folder": "03-permutation-in-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "partition-equal-subset-sum": {
+      "folder": "04-partition-equal-subset-sum",
+      "verdict": null,
+      "attempts": 0
+    },
+    "shortest-palindrome": {
+      "folder": "05-shortest-palindrome",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

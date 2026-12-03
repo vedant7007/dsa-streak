@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-03",
+  "problems": [
+    {
+      "folder": "01-sort-items-by-groups-respecting-dependencies",
+      "id": 1203,
+      "title": "Sort Items by Groups Respecting Dependencies",
+      "slug": "sort-items-by-groups-respecting-dependencies",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort",
+        "Directed Acyclic Graph"
+      ],
+      "potd": true,
+      "problem": "You have n items. Each item is in one of m groups, or in no group (group[i] = -1). beforeItems[i] lists items that must appear before item i. Return an ordering of all items where every dependency is respected and items of the same group sit next to each other. If no such ordering exists, return an empty array. Any valid answer is accepted.",
+      "examples": [
+        {
+          "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3,6],[],[],[]]",
+          "output": "[6,3,4,1,5,2,0,7]",
+          "explanation": "Group 0 items (3,4,6) are together, group 1 items (2,5) are together, and every item comes after the items it depends on. Other valid orders are also accepted."
+        },
+        {
+          "input": "n = 8, m = 2, group = [-1,-1,1,0,0,1,0,-1], beforeItems = [[],[6],[5],[6],[3],[],[4],[]]",
+          "output": "[]",
+          "explanation": "Same as Example 1 but now 4 must come before 6 while 6 must come before 3 and 3 before 4. That is a cycle, so no order exists."
+        }
+      ],
+      "intuition": "There are two levels of ordering. Inside the answer, whole groups appear as blocks, so the groups themselves must be topologically sorted. Inside each block, items must also follow their dependencies. So we do two topological sorts: one on items, one on groups. A dependency p -> i between different groups becomes an edge group[p] -> group[i]. Items with no group are given their own new group so they behave like a block of size one. If either graph has a cycle, the answer is empty. Otherwise we walk the groups in topo order and, for each group, output its items in the item topo order.",
+      "approach": [
+        "Give every item with group -1 a fresh group id m, m+1, ... (m grows).",
+        "Build the item graph: for each p in beforeItems[i], add edge p -> i and in[i]++.",
+        "If group[p] != group[i], also add edge group[p] -> group[i] in the group graph and gin[group[i]]++.",
+        "Run Kahn's algorithm (queue of in-degree 0 nodes) on both graphs with the helper topo().",
+        "If items.size() < n or groups.size() < m, there is a cycle, return an empty array.",
+        "Bucket items by group, keeping the item topo order inside each bucket (b.get(group[x]).add(x)).",
+        "Walk groups in topo order and copy each bucket into res."
+      ],
+      "dryRun": [
+        "Ungrouped items 0, 1, 7 get new groups 2, 3, 4, so m = 5 and group = [2,3,1,0,0,1,0,4].",
+        "Item edges: 6->1, 5->2, 6->3, 3->4, 6->4. in = [0,1,1,1,2,0,0,0].",
+        "Only 6->1 crosses groups (group 0 -> group 3), so gin[3] = 1.",
+        "Item topo: q starts [0,5,6,7]. Pop 0. Pop 5, in[2] = 0, push 2. Pop 6, push 1 and 3, in[4] = 1. Pop 7, 2, 1. Pop 3, in[4] = 0, push 4. Pop 4.",
+        "items = [0,5,6,7,2,1,3,4] (size 8, no cycle).",
+        "Group topo: q starts [0,1,2,4]. Pop 0, gin[3] = 0, push 3. groups = [0,1,2,4,3].",
+        "Buckets: b[0] = [6,3,4], b[1] = [5,2], b[2] = [0], b[3] = [1], b[4] = [7].",
+        "res = [6,3,4,5,2,0,7,1], a valid answer (differs from the sample output, which is fine)."
+      ],
+      "complexity": {
+        "time": "O(n + m + E) where E is the total length of beforeItems",
+        "space": "O(n + m + E)"
+      },
+      "edgeCases": [
+        "All items ungrouped: every item becomes its own group, so it is just one topological sort.",
+        "A cycle inside one group or across groups: the matching topo list is short, return [].",
+        "Groups with no items: they still appear in the group topo order but add nothing to res.",
+        "Dependency inside the same group adds no group edge, avoiding a fake self loop."
+      ],
+      "takeaway": "Two-level ordering = two topological sorts: sort the groups, sort the items, then stitch items into their group blocks."
+    },
+    {
+      "folder": "02-reverse-bits",
+      "id": 190,
+      "title": "Reverse Bits",
+      "slug": "reverse-bits",
+      "difficulty": "Easy",
+      "tags": [
+        "Divide and Conquer",
+        "Bit Manipulation"
+      ],
+      "potd": false,
+      "problem": "Take the 32-bit binary form of n and reverse the order of the bits (bit 0 becomes bit 31, bit 1 becomes bit 30, and so on). Return the resulting integer.",
+      "examples": [
+        {
+          "input": "n = 43261596",
+          "output": "964176192",
+          "explanation": "00000010100101000001111010011100 reversed is 00111001011110000010100101000000, which is 964176192."
+        },
+        {
+          "input": "n = 2147483644",
+          "output": "1073741822",
+          "explanation": "01111111111111111111111111111100 reversed is 00111111111111111111111111111110, which is 1073741822."
+        }
+      ],
+      "intuition": "Read the bits of n from the right one at a time and push them into res from the right. The first bit read ends up shifted left 31 times, so it lands at the top. After 32 steps every bit has moved to its mirrored position.",
+      "approach": [
+        "Start res = 0.",
+        "Repeat 32 times: shift res left by 1 and OR in the last bit of n (n & 1).",
+        "Unsigned shift n right by 1 (n >>>= 1) so the next bit becomes the last bit.",
+        "Return res."
+      ],
+      "dryRun": [
+        "n = 43261596, the low 8 bits are 10011100.",
+        "i = 0: n & 1 = 0, res = 0. i = 1: bit 0, res = 0.",
+        "i = 2: bit 1, res = 1. i = 3: bit 1, res = 3. i = 4: bit 1, res = 7.",
+        "i = 5: bit 0, res = 14. i = 6: bit 0, res = 28. i = 7: bit 1, res = 57 (00111001, the low byte reversed).",
+        "The loop continues for all 32 bits and res ends as 964176192."
+      ],
+      "complexity": {
+        "time": "O(32) = O(1)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 0: every bit is 0, answer 0.",
+        "Highest bit set in the result: res can become negative in Java, which is the correct 32-bit pattern.",
+        "Use >>> not >> so a sign bit never copies in (matters if n were negative)."
+      ],
+      "takeaway": "Build a number bit by bit with res = (res << 1) | (n & 1) and n >>>= 1; for many calls, cache reversed bytes in a 256-size table."
+    },
+    {
+      "folder": "03-permutation-in-string",
+      "id": 567,
+      "title": "Permutation in String",
+      "slug": "permutation-in-string",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Two Pointers",
+        "String",
+        "Sliding Window"
+      ],
+      "potd": false,
+      "problem": "Return true if some substring of s2 is a rearrangement (permutation) of s1, meaning it has exactly the same letters with the same counts.",
+      "examples": [
+        {
+          "input": "s1 = \"ab\", s2 = \"eidbaooo\"",
+          "output": "true",
+          "explanation": "s2 contains \"ba\", which is a permutation of \"ab\"."
+        },
+        {
+          "input": "s1 = \"ab\", s2 = \"eidboaoo\"",
+          "output": "false",
+          "explanation": "No window of length 2 in s2 has one a and one b."
+        }
+      ],
+      "intuition": "A permutation of s1 is any window of length n in s2 with the same letter counts. Slide a fixed window of size n over s2. Keep cnt = counts of s1 minus counts of the window, and diff = how many letters have a non-zero cnt. When diff hits 0 the window matches. Each slide changes only two letters, so diff is updated in O(1).",
+      "approach": [
+        "If s1 is longer than s2, return false.",
+        "For the first n characters: cnt[s1 char]++ and cnt[s2 char]--.",
+        "Set diff = number of letters with cnt != 0. If diff == 0 return true.",
+        "For r from n to m - 1: add s2[r] (cnt[a]--) and remove s2[r - n] (cnt[b]++).",
+        "Before each change, if cnt was 0 then diff++; after the change, if cnt is 0 then diff--.",
+        "If diff == 0 return true. After the loop return false."
+      ],
+      "dryRun": [
+        "s1 = \"ab\", s2 = \"eidbaooo\", n = 2, m = 8.",
+        "Init: cnt a = 1, b = 1, e = -1, i = -1, so diff = 4.",
+        "r = 2: add 'd' (0 -> -1, diff = 5), remove 'e' (-1 -> 0, diff = 4). Window \"id\".",
+        "r = 3: add 'b' (1 -> 0, diff = 3), remove 'i' (-1 -> 0, diff = 2). Window \"db\".",
+        "r = 4: add 'a' (1 -> 0, diff = 1), remove 'd' (-1 -> 0, diff = 0). Window \"ba\".",
+        "diff == 0, return true."
+      ],
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(26) = O(1)"
+      },
+      "edgeCases": [
+        "s1 longer than s2: return false right away.",
+        "s1 and s2 the same length: only the initial window is checked.",
+        "Repeated letters in s1 like \"aab\": counts handle duplicates naturally.",
+        "Match in the very first window: caught by the diff == 0 check before the loop."
+      ],
+      "takeaway": "Fixed-size anagram window: keep a count difference array plus a counter of mismatched letters so each slide is O(1)."
+    },
+    {
+      "folder": "04-partition-equal-subset-sum",
+      "id": 416,
+      "title": "Partition Equal Subset Sum",
+      "slug": "partition-equal-subset-sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Knapsack Problem",
+        "0-1 Knapsack"
+      ],
+      "potd": false,
+      "problem": "Can the array be split into two groups whose sums are equal? Every element must go into exactly one group.",
+      "examples": [
+        {
+          "input": "nums = [1,5,11,5]",
+          "output": "true",
+          "explanation": "The array can be partitioned as [1, 5, 5] and [11]."
+        },
+        {
+          "input": "nums = [1,2,3,5]",
+          "output": "false",
+          "explanation": "The array cannot be partitioned into equal sum subsets."
+        }
+      ],
+      "intuition": "If the total is odd it is impossible. Otherwise we only need one subset with sum t = total / 2, because the rest automatically sums to t too. That is a 0/1 knapsack: dp[j] means some subset of the numbers seen so far sums to j. For each number x, any reachable j - x makes j reachable. Looping j downwards makes sure each number is used at most once.",
+      "approach": [
+        "Compute sum. If it is odd, return false.",
+        "t = sum / 2, dp = boolean[t + 1], dp[0] = true.",
+        "For each x in nums, for j from t down to x: dp[j] = dp[j] || dp[j - x].",
+        "If dp[t] becomes true early, return true.",
+        "Return dp[t]."
+      ],
+      "dryRun": [
+        "nums = [1,5,11,5], sum = 22, t = 11, reachable = {0}.",
+        "x = 1: dp[1] = true. reachable = {0,1}.",
+        "x = 5: dp[6] from dp[1], dp[5] from dp[0]. reachable = {0,1,5,6}.",
+        "x = 11: dp[11] from dp[0] is true, so return true."
+      ],
+      "complexity": {
+        "time": "O(n * t), at most 200 * 10000",
+        "space": "O(t)"
+      },
+      "edgeCases": [
+        "Single element: sum is either odd or t = x/2 is not reachable, so false.",
+        "Odd total: return false without any DP.",
+        "Two equal numbers like [100,100]: true.",
+        "Large input of 200 elements of 100: t = 10000, still fast."
+      ],
+      "takeaway": "Equal split = subset sum to total/2; 1D 0/1 knapsack with j going downwards so each item is used once."
+    },
+    {
+      "folder": "05-shortest-palindrome",
+      "id": 214,
+      "title": "Shortest Palindrome",
+      "slug": "shortest-palindrome",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Rolling Hash",
+        "String Matching",
+        "Hash Function",
+        "Manacher",
+        "Z Algorithm",
+        "Knuth-Morris-Pratt Algorithm"
+      ],
+      "potd": false,
+      "problem": "You may only add characters to the front of s. Return the shortest palindrome you can make this way.",
+      "examples": [
+        {
+          "input": "s = \"aacecaaa\"",
+          "output": "\"aaacecaaa\"",
+          "explanation": "The longest palindrome starting at index 0 is \"aacecaa\", so only the last \"a\" needs to be mirrored in front."
+        },
+        {
+          "input": "s = \"abcd\"",
+          "output": "\"dcbabcd\"",
+          "explanation": "Only \"a\" is a palindromic prefix, so \"dcb\" is added in front."
+        }
+      ],
+      "intuition": "Whatever we add in front must mirror the part of s after its longest palindromic prefix. So the problem becomes: find the longest prefix of s that is a palindrome. A prefix of s is a palindrome exactly when it equals a suffix of reverse(s). KMP's lps (longest proper prefix which is also a suffix) on t = s + \"#\" + rev gives that length at the last index. The # stops matches from crossing the middle.",
+      "approach": [
+        "rev = reverse of s, t = s + \"#\" + rev.",
+        "Build lps for t: for each i, start j = lps[i - 1], fall back with j = lps[j - 1] while chars differ, extend j if they match, store lps[i] = j.",
+        "len = lps[last] is the length of the longest palindromic prefix of s.",
+        "Answer = first (n - len) chars of rev, followed by s."
+      ],
+      "dryRun": [
+        "s = \"aacecaaa\", rev = \"aaacecaa\", t = \"aacecaaa#aaacecaa\" (length 17).",
+        "lps = [0,1,0,0,0,1,2,2,0,1,2,2,3,4,5,6,7].",
+        "At i = 9 (first char after #) j restarts from 0 and matches 'a', then grows while rev's tail matches s's head.",
+        "len = lps[16] = 7, so \"aacecaa\" is the longest palindromic prefix.",
+        "rev.substring(0, 8 - 7) = \"a\", answer = \"a\" + \"aacecaaa\" = \"aaacecaaa\"."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Empty string: t = \"#\", len = 0, returns \"\".",
+        "Already a palindrome: len = n, nothing is added.",
+        "All same chars like \"aaaa\": len = n.",
+        "No palindromic prefix beyond the first char like \"abcd\": add n - 1 chars."
+      ],
+      "takeaway": "Longest palindromic prefix = KMP lps of s + \"#\" + reverse(s); then prepend the reversed leftover."
+    }
+  ]
+}
