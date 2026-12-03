@@ -3,28 +3,44 @@
   "problems": {
     "sort-items-by-groups-respecting-dependencies": {
       "folder": "01-sort-items-by-groups-respecting-dependencies",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:07",
+      "runtime": "32 ms",
+      "memory": "69.70 MB"
     },
     "reverse-bits": {
       "folder": "02-reverse-bits",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:07",
+      "runtime": "1 ms",
+      "memory": "41.92 MB"
     },
     "permutation-in-string": {
       "folder": "03-permutation-in-string",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:08",
+      "runtime": "8 ms",
+      "memory": "43.46 MB"
     },
     "partition-equal-subset-sum": {
       "folder": "04-partition-equal-subset-sum",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:08",
+      "runtime": "20 ms",
+      "memory": "43.72 MB"
     },
     "shortest-palindrome": {
       "folder": "05-shortest-palindrome",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:09",
+      "runtime": "10 ms",
+      "memory": "46.44 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
