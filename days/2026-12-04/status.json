@@ -3,28 +3,44 @@
   "problems": {
     "first-matching-character-from-both-ends": {
       "folder": "01-first-matching-character-from-both-ends",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "1 ms",
+      "memory": "42.62 MB",
+      "submittedAt": "19:06"
     },
     "balanced-binary-tree": {
       "folder": "02-balanced-binary-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "1 ms",
+      "memory": "45.22 MB",
+      "submittedAt": "19:07"
     },
     "add-two-numbers": {
       "folder": "03-add-two-numbers",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "3 ms",
+      "memory": "46.15 MB",
+      "submittedAt": "19:07"
     },
     "find-the-duplicate-number": {
       "folder": "04-find-the-duplicate-number",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "4 ms",
+      "memory": "82.27 MB",
+      "submittedAt": "19:07"
     },
     "maximal-rectangle": {
       "folder": "05-maximal-rectangle",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "6 ms",
+      "memory": "51.06 MB",
+      "submittedAt": "19:08"
     }
-  }
+  },
+  "loginNeeded": false
 }
