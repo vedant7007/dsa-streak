@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-04",
+  "problems": [
+    {
+      "folder": "01-first-matching-character-from-both-ends",
+      "id": 3884,
+      "title": "First Matching Character From Both Ends",
+      "slug": "first-matching-character-from-both-ends",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String"
+      ],
+      "potd": true,
+      "problem": "Given a lowercase string s of length n, find the smallest index i where the character at i equals its mirror character at n - i - 1. If no such index exists, return -1.",
+      "examples": [
+        {
+          "input": "s = \"abcacbd\"",
+          "output": "1",
+          "explanation": "At i = 1, s[1] and s[5] are both 'b'. i = 0 compares 'a' with 'd', so 1 is the smallest."
+        },
+        {
+          "input": "s = \"abc\"",
+          "output": "1",
+          "explanation": "At i = 1 both positions are the same middle index, so the characters are equal."
+        },
+        {
+          "input": "s = \"abcdab\"",
+          "output": "-1",
+          "explanation": "For every i, s[i] and s[n - i - 1] are different."
+        }
+      ],
+      "intuition": "Index i and index n - i - 1 form a mirrored pair. Pair i and pair n - i - 1 are the same pair, so we only need to check the first half (up to the middle). The first match we see going left to right is the smallest answer. If we reach the middle without a match, any later index would just repeat a pair already checked, so the answer is -1.",
+      "approach": [
+        "Let n = s.length().",
+        "Loop i from 0 to (n - 1) / 2 (this includes the middle when n is odd).",
+        "If s.charAt(i) == s.charAt(n - i - 1), return i right away.",
+        "If the loop finishes, return -1."
+      ],
+      "dryRun": [
+        "s = \"abcacbd\", n = 7, loop runs i = 0..3.",
+        "i = 0: s[0] = 'a', s[6] = 'd', not equal.",
+        "i = 1: s[1] = 'b', s[5] = 'b', equal, return 1."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 1: i = 0 compares the character with itself, answer 0.",
+        "Odd n: the middle index always matches, so the answer is never -1.",
+        "Even n with no matching pair (\"ab\"): answer -1."
+      ],
+      "takeaway": "Mirror pairs (i, n - i - 1) only need the first half; this is the same loop used for palindrome checks.",
+      "link": "https://leetcode.com/problems/first-matching-character-from-both-ends/"
+    },
+    {
+      "folder": "02-balanced-binary-tree",
+      "id": 110,
+      "title": "Balanced Binary Tree",
+      "slug": "balanced-binary-tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "A binary tree is height-balanced if, at every node, the heights of the left and right subtrees differ by at most 1. Return true if the given tree is height-balanced.",
+      "examples": [
+        {
+          "input": "root = [3,9,20,null,null,15,7]",
+          "output": "true",
+          "explanation": "At every node the two subtree heights differ by at most 1 (root: 1 vs 2)."
+        },
+        {
+          "input": "root = [1,2,2,3,3,null,null,4,4]",
+          "output": "false",
+          "explanation": "At the root the left subtree has height 3 and the right has height 1."
+        },
+        {
+          "input": "root = []",
+          "output": "true",
+          "explanation": "An empty tree is balanced."
+        }
+      ],
+      "intuition": "Checking balance at each node separately and recomputing heights every time costs O(n^2). Instead compute height bottom-up once, and use -1 as a signal meaning \"this subtree is already unbalanced\". As soon as any node sees -1 from a child, or a height gap above 1, it passes -1 straight up, so the whole tree is decided in one traversal.",
+      "approach": [
+        "Write h(node): return 0 for null.",
+        "Get l = h(node.left); if l == -1 return -1 early.",
+        "Get r = h(node.right); if r == -1 or |l - r| > 1 return -1.",
+        "Otherwise return max(l, r) + 1.",
+        "isBalanced returns h(root) != -1."
+      ],
+      "dryRun": [
+        "Tree [3,9,20,null,null,15,7].",
+        "h(9): l = 0, r = 0, returns 1.",
+        "h(15): returns 1. h(7): returns 1. h(20): l = 1, r = 1, returns 2.",
+        "h(3): l = 1, r = 2, |1 - 2| = 1 is fine, returns 3.",
+        "3 != -1, so the answer is true."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) recursion stack, O(n) for a skewed tree"
+      },
+      "edgeCases": [
+        "Empty tree: h returns 0, answer true.",
+        "Single node: heights 0 and 0, true.",
+        "A chain of 3 nodes on one side: gap 2 at the root, false.",
+        "Both subtrees balanced but heights differ by 2: still false, the root check catches it."
+      ],
+      "takeaway": "Bottom-up DFS that returns a height or a sentinel (-1) lets you check a tree property and compute heights in one pass.",
+      "link": "https://leetcode.com/problems/balanced-binary-tree/"
+    },
+    {
+      "folder": "03-add-two-numbers",
+      "id": 2,
+      "title": "Add Two Numbers",
+      "slug": "add-two-numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "Two non-negative numbers are stored as linked lists with digits in reverse order (ones digit first). Add them and return the sum as a linked list in the same reverse format.",
+      "examples": [
+        {
+          "input": "l1 = [2,4,3], l2 = [5,6,4]",
+          "output": "[7,0,8]",
+          "explanation": "342 + 465 = 807."
+        },
+        {
+          "input": "l1 = [0], l2 = [0]",
+          "output": "[0]",
+          "explanation": "0 + 0 = 0."
+        },
+        {
+          "input": "l1 = [9,9,9,9,9,9,9], l2 = [9,9,9,9]",
+          "output": "[8,9,9,9,0,0,0,1]",
+          "explanation": "9999999 + 9999 = 10009998."
+        }
+      ],
+      "intuition": "Reverse order is exactly how we add on paper: start from the ones digit and move left, carrying 1 when a column goes past 9. So walk both lists together, add the digits plus carry, write sum % 10 and carry sum / 10 to the next step.",
+      "approach": [
+        "Create a dummy node and a pointer cur at it; carry = 0.",
+        "Loop while l1 or l2 is not null or carry is not 0.",
+        "sum = carry, plus l1.val and l2.val if they exist (and move them forward).",
+        "carry = sum / 10, append a new node with sum % 10, move cur.",
+        "Return dummy.next."
+      ],
+      "dryRun": [
+        "l1 = 2 -> 4 -> 3, l2 = 5 -> 6 -> 4, carry = 0.",
+        "Step 1: sum = 0 + 2 + 5 = 7, carry = 0, append 7.",
+        "Step 2: sum = 0 + 4 + 6 = 10, carry = 1, append 0.",
+        "Step 3: sum = 1 + 3 + 4 = 8, carry = 0, append 8.",
+        "Both lists null and carry 0, stop. Result 7 -> 0 -> 8."
+      ],
+      "complexity": {
+        "time": "O(max(m, n))",
+        "space": "O(1) extra (output list not counted)"
+      },
+      "edgeCases": [
+        "Different lengths: the shorter list just stops contributing.",
+        "Final carry ([5] + [5]): the carry != 0 condition adds a last node 1, giving [0,1].",
+        "Both lists are [0]: result [0].",
+        "Up to 100 digits: never convert to int or long, it would overflow."
+      ],
+      "takeaway": "Dummy head + carry loop with condition (l1 != null || l2 != null || carry != 0) handles all digit-by-digit list arithmetic.",
+      "link": "https://leetcode.com/problems/add-two-numbers/"
+    },
+    {
+      "folder": "04-find-the-duplicate-number",
+      "id": 287,
+      "title": "Find the Duplicate Number",
+      "slug": "find-the-duplicate-number",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Binary Search",
+        "Bit Manipulation",
+        "Pigeonhole Principle",
+        "Floyd's Cycle Finding Algorithm"
+      ],
+      "potd": false,
+      "problem": "An array of n + 1 integers has every value in the range [1, n], and exactly one value is repeated (it can appear more than twice). Find that value without modifying the array and using only O(1) extra space.",
+      "examples": [
+        {
+          "input": "nums = [1,3,4,2,2]",
+          "output": "2",
+          "explanation": "2 appears twice."
+        },
+        {
+          "input": "nums = [3,1,3,4,2]",
+          "output": "3",
+          "explanation": "3 appears twice."
+        },
+        {
+          "input": "nums = [3,3,3,3,3]",
+          "output": "3",
+          "explanation": "3 appears five times."
+        }
+      ],
+      "intuition": "Treat each index i as a node with an edge to nums[i]. Starting from index 0, following i -> nums[i] must eventually loop, because values stay in [1, n]. The duplicate value is the node that two different indices point to, which is exactly the entrance of the cycle. Floyd's tortoise and hare finds a cycle entrance with O(1) space, same as Linked List Cycle II.",
+      "approach": [
+        "Phase 1: slow = fast = nums[0]. Move slow one step (slow = nums[slow]) and fast two steps (fast = nums[nums[fast]]) until they meet.",
+        "Phase 2: reset slow = nums[0]. Move both one step at a time until they meet.",
+        "The meeting point in phase 2 is the cycle entrance, which is the duplicate. Return slow."
+      ],
+      "dryRun": [
+        "nums = [1,3,4,2,2], slow = fast = 1.",
+        "Phase 1: slow = nums[1] = 3, fast = nums[nums[1]] = nums[3] = 2.",
+        "slow = nums[3] = 2, fast = nums[nums[2]] = nums[4] = 2. They meet at 2.",
+        "Phase 2: slow = nums[0] = 1, fast = 2.",
+        "slow = nums[1] = 3, fast = nums[2] = 4.",
+        "slow = nums[3] = 2, fast = nums[4] = 2. Equal, return 2."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Smallest case n = 1: [1,1] returns 1.",
+        "Duplicate repeated many times ([3,3,3,3,3]): still one cycle entrance.",
+        "Large n (1e5): linear time, no sorting, array untouched.",
+        "Do not sort or mark with negatives: the problem forbids changing nums."
+      ],
+      "takeaway": "When values are valid indices, think of the array as a linked list i -> nums[i] and use Floyd's cycle detection to find the repeated value.",
+      "link": "https://leetcode.com/problems/find-the-duplicate-number/"
+    },
+    {
+      "folder": "05-maximal-rectangle",
+      "id": 85,
+      "title": "Maximal Rectangle",
+      "slug": "maximal-rectangle",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Stack",
+        "Matrix",
+        "Monotonic Stack"
+      ],
+      "potd": false,
+      "problem": "Given a binary matrix of '0' and '1' characters, find the area of the largest rectangle made only of '1's.",
+      "examples": [
+        {
+          "input": "matrix = [[\"1\",\"0\",\"1\",\"0\",\"0\"],[\"1\",\"0\",\"1\",\"1\",\"1\"],[\"1\",\"1\",\"1\",\"1\",\"1\"],[\"1\",\"0\",\"0\",\"1\",\"0\"]]",
+          "output": "6",
+          "explanation": "The 2 x 3 block of 1s in rows 1-2, columns 2-4."
+        },
+        {
+          "input": "matrix = [[\"0\"]]",
+          "output": "0",
+          "explanation": "No 1s at all."
+        },
+        {
+          "input": "matrix = [[\"1\"]]",
+          "output": "1",
+          "explanation": "A single 1 cell."
+        }
+      ],
+      "intuition": "Fix the bottom row of the rectangle. For each column, count how many consecutive 1s go upward from that row: that gives a histogram. The best rectangle with this bottom row is the largest rectangle in that histogram, which a monotonic stack solves in O(n). Doing this for every row covers every possible rectangle.",
+      "approach": [
+        "Keep h[j] = number of consecutive 1s ending at the current row in column j.",
+        "For each row i: h[j] = matrix[i][j] == '1' ? h[j] + 1 : 0.",
+        "Run largest(h) and update ans.",
+        "largest(h): go i = 0..n, using cur = 0 at i = n to flush the stack.",
+        "While the top bar is >= cur, pop it as height ht; its width runs from the new top + 1 to i - 1, so width = i - l - 1 (l = -1 if the stack is empty). Update res with ht * width.",
+        "Push i and continue. Return res."
+      ],
+      "dryRun": [
+        "Row 0: h = [1,0,1,0,0], largest = 1, ans = 1.",
+        "Row 1: h = [2,0,2,1,1], largest = 3 (height 1 across columns 2-4), ans = 3.",
+        "Row 2: h = [3,1,3,2,2]. In largest: at i = 5 (cur = 0) pop index 4 (ht 2, l = 3, width 1, area 2), pop index 3 (ht 2, l = 1, width 3, area 6), then pop index 1 (ht 1, width 5, area 5). res = 6, ans = 6.",
+        "Row 3: h = [4,0,0,3,0], largest = 4, ans stays 6.",
+        "Return 6."
+      ],
+      "complexity": {
+        "time": "O(m * n)",
+        "space": "O(n) for h and the stack"
+      },
+      "edgeCases": [
+        "Single cell \"0\" or \"1\": answer 0 or 1.",
+        "All 0s: every histogram is zero, answer 0.",
+        "All 1s (200 x 200): answer m * n = 40000, fits in int.",
+        "Single row or single column: works as a plain 1D histogram."
+      ],
+      "takeaway": "2D max rectangle = for each row, build a heights histogram and run Largest Rectangle in Histogram with a monotonic stack.",
+      "link": "https://leetcode.com/problems/maximal-rectangle/"
+    }
+  ]
+}

@@ -1490,6 +1490,70 @@
         "Knuth-Morris-Pratt Algorithm"
       ],
       "date": "2026-12-03"
+    },
+    {
+      "slug": "first-matching-character-from-both-ends",
+      "id": 3884,
+      "title": "First Matching Character From Both Ends",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "slug": "balanced-binary-tree",
+      "id": 110,
+      "title": "Balanced Binary Tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "slug": "add-two-numbers",
+      "id": 2,
+      "title": "Add Two Numbers",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Math",
+        "Recursion"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "slug": "find-the-duplicate-number",
+      "id": 287,
+      "title": "Find the Duplicate Number",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Binary Search",
+        "Bit Manipulation",
+        "Pigeonhole Principle",
+        "Floyd's Cycle Finding Algorithm"
+      ],
+      "date": "2026-12-04"
+    },
+    {
+      "slug": "maximal-rectangle",
+      "id": 85,
+      "title": "Maximal Rectangle",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Stack",
+        "Matrix",
+        "Monotonic Stack"
+      ],
+      "date": "2026-12-04"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-04",
+  "problems": {
+    "first-matching-character-from-both-ends": {
+      "folder": "01-first-matching-character-from-both-ends",
+      "verdict": null,
+      "attempts": 0
+    },
+    "balanced-binary-tree": {
+      "folder": "02-balanced-binary-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "add-two-numbers": {
+      "folder": "03-add-two-numbers",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-the-duplicate-number": {
+      "folder": "04-find-the-duplicate-number",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximal-rectangle": {
+      "folder": "05-maximal-rectangle",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
