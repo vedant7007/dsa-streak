@@ -3,28 +3,44 @@
   "problems": {
     "resulting-string-after-adjacent-removals": {
       "folder": "01-resulting-string-after-adjacent-removals",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:56",
+      "runtime": "81 ms",
+      "memory": "47.50 MB"
     },
     "last-stone-weight": {
       "folder": "02-last-stone-weight",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:56",
+      "runtime": "1 ms",
+      "memory": "42.30 MB"
     },
     "minimum-number-of-arrows-to-burst-balloons": {
       "folder": "03-minimum-number-of-arrows-to-burst-balloons",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:57",
+      "runtime": "51 ms",
+      "memory": "95.08 MB"
     },
     "palindrome-partitioning": {
       "folder": "04-palindrome-partitioning",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:57",
+      "runtime": "7 ms",
+      "memory": "64.91 MB"
     },
     "bus-routes": {
       "folder": "05-bus-routes",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:58",
+      "runtime": "31 ms",
+      "memory": "98.25 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
