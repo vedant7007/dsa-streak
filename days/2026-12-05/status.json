@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-05",
+  "problems": {
+    "resulting-string-after-adjacent-removals": {
+      "folder": "01-resulting-string-after-adjacent-removals",
+      "verdict": null,
+      "attempts": 0
+    },
+    "last-stone-weight": {
+      "folder": "02-last-stone-weight",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-number-of-arrows-to-burst-balloons": {
+      "folder": "03-minimum-number-of-arrows-to-burst-balloons",
+      "verdict": null,
+      "attempts": 0
+    },
+    "palindrome-partitioning": {
+      "folder": "04-palindrome-partitioning",
+      "verdict": null,
+      "attempts": 0
+    },
+    "bus-routes": {
+      "folder": "05-bus-routes",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

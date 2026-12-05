@@ -1,0 +1,281 @@
+{
+  "date": "2026-12-05",
+  "problems": [
+    {
+      "folder": "01-resulting-string-after-adjacent-removals",
+      "id": 3561,
+      "title": "Resulting String After Adjacent Removals",
+      "slug": "resulting-string-after-adjacent-removals",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack",
+        "Simulation"
+      ],
+      "potd": true,
+      "problem": "Keep deleting the leftmost pair of neighbouring letters that are next to each other in the alphabet (like 'a' and 'b', in either order). The alphabet wraps, so 'a' and 'z' also count. Return what is left when no such pair exists.",
+      "examples": [
+        {
+          "input": "s = \"abc\"",
+          "output": "\"c\"",
+          "explanation": "Remove \"ab\", leaving \"c\". Nothing more can be removed."
+        },
+        {
+          "input": "s = \"adcb\"",
+          "output": "\"\"",
+          "explanation": "Remove \"dc\", leaving \"ab\". Then remove \"ab\", leaving an empty string."
+        },
+        {
+          "input": "s = \"zadb\"",
+          "output": "\"db\"",
+          "explanation": "Remove \"za\" (circular neighbours), leaving \"db\". 'd' and 'b' are not consecutive, so we stop."
+        }
+      ],
+      "intuition": "This is the same shape as matching brackets. Read the string left to right and keep the letters that have survived so far on a stack. A new letter can only pair with the letter right before it, which is the top of the stack. If they are consecutive, both vanish (pop and skip). Because we always cancel as soon as a pair appears, we are always removing the leftmost removable pair, so the stack ends up equal to the final string, in one pass instead of repeated rescans.",
+      "approach": [
+        "Use a StringBuilder st as the stack.",
+        "For each character c, let n = st.length().",
+        "If n > 0, compute d = |last char - c|. If d is 1 or 25 (25 handles the a/z wrap), delete the last char and move on.",
+        "Otherwise append c.",
+        "Return st.toString()."
+      ],
+      "dryRun": [
+        "s = \"abc\", st = \"\"",
+        "c = 'a': n = 0, so append. st = \"a\"",
+        "c = 'b': n = 1, d = |'a' - 'b'| = 1, so deleteCharAt(0). st = \"\"",
+        "c = 'c': n = 0, so append. st = \"c\"",
+        "Return \"c\""
+      ],
+      "complexity": {
+        "time": "O(n), each character is pushed and popped at most once",
+        "space": "O(n) for the stack"
+      },
+      "edgeCases": [
+        "Single character: nothing to pair, return it.",
+        "\"az\": the circular rule gives d = 25, result is empty.",
+        "Repeated same letter like \"aaaa\": d = 0, nothing removed.",
+        "A chain that keeps cancelling, e.g. \"abab...\" of length 1e5, ends empty."
+      ],
+      "takeaway": "\"Remove adjacent pairs repeatedly\" means a stack: compare each new item with the top and cancel.",
+      "link": "https://leetcode.com/problems/resulting-string-after-adjacent-removals/"
+    },
+    {
+      "folder": "02-last-stone-weight",
+      "id": 1046,
+      "title": "Last Stone Weight",
+      "slug": "last-stone-weight",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "Each turn, smash the two heaviest stones. Equal stones both disappear; otherwise the bigger one survives with weight y - x. Return the weight of the last stone, or 0 if none are left.",
+      "examples": [
+        {
+          "input": "stones = [2,7,4,1,8,1]",
+          "output": "1",
+          "explanation": "8 and 7 give 1 -> [2,4,1,1,1]; 4 and 2 give 2 -> [2,1,1,1]; 2 and 1 give 1 -> [1,1,1]; 1 and 1 cancel -> [1]."
+        },
+        {
+          "input": "stones = [1]",
+          "output": "1",
+          "explanation": "Only one stone, nothing to smash."
+        }
+      ],
+      "intuition": "Every turn we need the two largest values, and we keep adding new values. A max-heap gives the largest in O(log n) and lets us push the leftover back, so we never re-sort the whole array.",
+      "approach": [
+        "Build a max-heap pq using Collections.reverseOrder() and add all stones.",
+        "While pq has more than one stone, poll y (heaviest) and x (second heaviest).",
+        "If y != x, push y - x back.",
+        "Return pq.peek() if one stone remains, else 0."
+      ],
+      "dryRun": [
+        "pq = {8,7,4,2,1,1}",
+        "y = 8, x = 7, differ, push 1. pq = {4,2,1,1,1}",
+        "y = 4, x = 2, push 2. pq = {2,1,1,1}",
+        "y = 2, x = 1, push 1. pq = {1,1,1}",
+        "y = 1, x = 1, equal, push nothing. pq = {1}",
+        "size is 1, return pq.peek() = 1"
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for the heap"
+      },
+      "edgeCases": [
+        "Single stone: loop never runs, return it.",
+        "Two equal stones: both destroyed, return 0.",
+        "All equal with odd count, e.g. [3,3,3]: answer 3."
+      ],
+      "takeaway": "\"Repeatedly take the largest/smallest and push something back\" is a heap problem.",
+      "link": "https://leetcode.com/problems/last-stone-weight/"
+    },
+    {
+      "folder": "03-minimum-number-of-arrows-to-burst-balloons",
+      "id": 452,
+      "title": "Minimum Number of Arrows to Burst Balloons",
+      "slug": "minimum-number-of-arrows-to-burst-balloons",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Each balloon is an interval [start, end] on the x-axis. A vertical arrow at x bursts every balloon with start <= x <= end. Find the fewest arrows to burst all balloons.",
+      "examples": [
+        {
+          "input": "points = [[10,16],[2,8],[1,6],[7,12]]",
+          "output": "2",
+          "explanation": "Shoot at x = 6 (bursts [2,8] and [1,6]) and at x = 11 (bursts [10,16] and [7,12])."
+        },
+        {
+          "input": "points = [[1,2],[3,4],[5,6],[7,8]]",
+          "output": "4",
+          "explanation": "No two balloons overlap, so each needs its own arrow."
+        },
+        {
+          "input": "points = [[1,2],[2,3],[3,4],[4,5]]",
+          "output": "2",
+          "explanation": "Shoot at x = 2 (bursts [1,2] and [2,3]) and at x = 4 (bursts [3,4] and [4,5])."
+        }
+      ],
+      "intuition": "Look at the balloon that ends first. Some arrow must hit it, and shooting at its end is the best spot because it reaches as far right as possible while still hitting it. Every balloon that starts at or before that end is burst for free. The first balloon that starts after it needs a new arrow, at its own end. Sorting by end makes this a single sweep.",
+      "approach": [
+        "Sort points by end using Integer.compare (plain subtraction can overflow with values near 2^31).",
+        "Shoot the first arrow at end = points[0][1], ans = 1.",
+        "For each next balloon, if its start > end, it is not hit: ans++ and end = its end.",
+        "Otherwise it is already burst, skip it.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "Sorted by end: [1,6], [2,8], [7,12], [10,16]",
+        "ans = 1, end = 6",
+        "i = 1, [2,8]: 2 > 6? no, already burst",
+        "i = 2, [7,12]: 7 > 6? yes, ans = 2, end = 12",
+        "i = 3, [10,16]: 10 > 12? no, already burst",
+        "Return ans = 2"
+      ],
+      "complexity": {
+        "time": "O(n log n) for sorting",
+        "space": "O(log n) for the sort"
+      },
+      "edgeCases": [
+        "Single balloon: answer 1.",
+        "Touching intervals like [1,2],[2,3]: start == end counts as hit, so use > not >=.",
+        "Coordinates at Integer.MIN_VALUE / MAX_VALUE: comparator must not use a[1] - b[1].",
+        "Identical balloons: one arrow."
+      ],
+      "takeaway": "Interval covering / max non-overlapping: sort by end and greedily keep the earliest end.",
+      "link": "https://leetcode.com/problems/minimum-number-of-arrows-to-burst-balloons/"
+    },
+    {
+      "folder": "04-palindrome-partitioning",
+      "id": 131,
+      "title": "Palindrome Partitioning",
+      "slug": "palindrome-partitioning",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Split the string into pieces so that every piece is a palindrome. Return every possible way of doing this.",
+      "examples": [
+        {
+          "input": "s = \"aab\"",
+          "output": "[[\"a\",\"a\",\"b\"],[\"aa\",\"b\"]]",
+          "explanation": "\"a|a|b\" and \"aa|b\" are the only splits where every piece reads the same both ways."
+        },
+        {
+          "input": "s = \"a\"",
+          "output": "[[\"a\"]]",
+          "explanation": "A single character is a palindrome."
+        }
+      ],
+      "intuition": "We need all answers, so this is backtracking: at position i, try every end j such that s[i..j] is a palindrome, take it, and recurse from j + 1. Checking palindromes again and again is wasteful, so precompute dp[i][j] = whether s[i..j] is a palindrome: ends must match and the inside dp[i+1][j-1] must be a palindrome.",
+      "approach": [
+        "Fill dp from i = n-1 down to 0 and j = i up to n-1: dp[i][j] = s[i] == s[j] && (j - i < 2 || dp[i+1][j-1]).",
+        "dfs(s, i, cur): if i == n, add a copy of cur to res.",
+        "Otherwise for j from i to n-1, if dp[i][j], add s.substring(i, j+1) to cur, recurse with j + 1, then remove it (backtrack).",
+        "Start with dfs(s, 0, empty list) and return res."
+      ],
+      "dryRun": [
+        "s = \"aab\", n = 3",
+        "dp true for: [0][0], [1][1], [2][2], [0][1] (\"aa\"). False for [1][2] (\"ab\") and [0][2] (\"aab\").",
+        "dfs(0, []): j = 0, take \"a\" -> dfs(1, [a])",
+        "  dfs(1, [a]): j = 1, take \"a\" -> dfs(2, [a,a])",
+        "    dfs(2, [a,a]): j = 2, take \"b\" -> dfs(3) adds [a,a,b]",
+        "  dfs(1): j = 2, dp[1][2] false, skip",
+        "dfs(0): j = 1, dp[0][1] true, take \"aa\" -> dfs(2, [aa]) -> take \"b\" -> adds [aa,b]",
+        "dfs(0): j = 2, dp[0][2] false, skip",
+        "res = [[a,a,b],[aa,b]]"
+      ],
+      "complexity": {
+        "time": "O(n * 2^n): up to 2^(n-1) partitions, each copied in O(n)",
+        "space": "O(n^2) for dp plus O(n) recursion depth (output not counted)"
+      },
+      "edgeCases": [
+        "Single character: one partition.",
+        "No multi-letter palindromes, e.g. \"ab\": only single letters.",
+        "All same letters (n = 16): every split is valid, 2^15 = 32768 partitions."
+      ],
+      "takeaway": "\"Return all ways to split\" is backtracking; precompute a palindrome table so each check is O(1).",
+      "link": "https://leetcode.com/problems/palindrome-partitioning/"
+    },
+    {
+      "folder": "05-bus-routes",
+      "id": 815,
+      "title": "Bus Routes",
+      "slug": "bus-routes",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Breadth-First Search"
+      ],
+      "potd": false,
+      "problem": "Each bus loops over a fixed list of stops. Starting at stop source (not on a bus), find the fewest buses you must board to reach stop target, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "routes = [[1,2,7],[3,6,7]], source = 1, target = 6",
+          "output": "2",
+          "explanation": "Take bus 0 to stop 7, then bus 1 to stop 6."
+        },
+        {
+          "input": "routes = [[7,12],[4,5,15],[6],[15,19],[9,12,13]], source = 15, target = 12",
+          "output": "-1",
+          "explanation": "Buses through 15 reach 4, 5, 19, none of which connect to a bus that visits 12."
+        }
+      ],
+      "intuition": "We count buses, not stops, so BFS should grow one bus at a time. Map each stop to the buses passing through it. From the current stops, board every unused bus and add all its stops to the next level. Marking a bus visited after boarding it once is the key trick: each bus's stop list is scanned only once, which keeps it fast even with 1e5 stops.",
+      "approach": [
+        "If source == target return 0.",
+        "Build map: stop -> list of bus indexes.",
+        "If source or target is not on any bus, return -1.",
+        "BFS over stops: q starts with source, seen holds visited stops, vis[] marks used buses.",
+        "Each level: ans++. For each stop cur in this level, for each bus b at cur that is not vis, mark it and walk its stops: if a stop is target return ans, else add unseen stops to q.",
+        "If the queue empties, return -1."
+      ],
+      "dryRun": [
+        "map: 1->[0], 2->[0], 7->[0,1], 3->[1], 6->[1]",
+        "q = [1], seen = {1}, ans = 0",
+        "Level 1: ans = 1. cur = 1, bus 0 not vis, vis[0] = true. Stops 1 (seen), 2 (add), 7 (add). q = [2,7]",
+        "Level 2: ans = 2. cur = 2: bus 0 already vis. cur = 7: bus 0 vis, bus 1 not vis, vis[1] = true. Stop 3 (add), stop 6 == target, return ans = 2"
+      ],
+      "complexity": {
+        "time": "O(S) where S = total stops across routes; each bus list is scanned once",
+        "space": "O(S) for the map, seen set and queue"
+      },
+      "edgeCases": [
+        "source == target: 0 buses, even if the stop is on no route.",
+        "source or target not on any route: -1.",
+        "Target on the same bus as source: 1.",
+        "Disconnected routes: BFS empties, -1."
+      ],
+      "takeaway": "When the cost is \"number of rides\", BFS over the vehicles (routes) and mark each route visited once.",
+      "link": "https://leetcode.com/problems/bus-routes/"
+    }
+  ]
+}

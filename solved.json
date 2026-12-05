@@ -1554,6 +1554,65 @@
         "Monotonic Stack"
       ],
       "date": "2026-12-04"
+    },
+    {
+      "slug": "resulting-string-after-adjacent-removals",
+      "id": 3561,
+      "title": "Resulting String After Adjacent Removals",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack",
+        "Simulation"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "slug": "last-stone-weight",
+      "id": 1046,
+      "title": "Last Stone Weight",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "slug": "minimum-number-of-arrows-to-burst-balloons",
+      "id": 452,
+      "title": "Minimum Number of Arrows to Burst Balloons",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "slug": "palindrome-partitioning",
+      "id": 131,
+      "title": "Palindrome Partitioning",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "date": "2026-12-05"
+    },
+    {
+      "slug": "bus-routes",
+      "id": 815,
+      "title": "Bus Routes",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Breadth-First Search"
+      ],
+      "date": "2026-12-05"
     }
   ]
 }
