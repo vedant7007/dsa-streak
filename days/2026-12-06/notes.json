@@ -1,0 +1,297 @@
+{
+  "date": "2026-12-06",
+  "problems": [
+    {
+      "folder": "01-valid-arrangement-of-pairs",
+      "id": 2097,
+      "title": "Valid Arrangement of Pairs",
+      "slug": "valid-arrangement-of-pairs",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Graph Theory",
+        "Eulerian Circuit",
+        "Eulerian Path"
+      ],
+      "potd": true,
+      "problem": "Each pair [start, end] is a directed edge from start to end. Reorder all the pairs so that each pair's end equals the next pair's start. A valid order is guaranteed to exist; return any one.",
+      "examples": [
+        {
+          "input": "pairs = [[5,1],[4,5],[11,9],[9,4]]",
+          "output": "[[11,9],[9,4],[4,5],[5,1]]",
+          "explanation": "end0 = 9 == 9 = start1, end1 = 4 == 4 = start2, end2 = 5 == 5 = start3."
+        },
+        {
+          "input": "pairs = [[1,3],[3,2],[2,1]]",
+          "output": "[[1,3],[3,2],[2,1]]",
+          "explanation": "end0 = 3 == 3 = start1, end1 = 2 == 2 = start2. [[2,1],[1,3],[3,2]] and [[3,2],[2,1],[1,3]] are also valid."
+        },
+        {
+          "input": "pairs = [[1,2],[1,3],[2,1]]",
+          "output": "[[1,2],[2,1],[1,3]]",
+          "explanation": "end0 = 2 == 2 = start1, end1 = 1 == 1 = start2."
+        }
+      ],
+      "intuition": "Using every pair exactly once in a chain means walking every edge of a directed graph exactly once: an Eulerian path. Such a path must start at the node whose out-degree is one more than its in-degree (or anywhere, if all degrees balance, since then it is a circuit). Hierholzer's algorithm finds it: keep walking unused edges; when you get stuck at a node, that node is finished and goes to the path. Getting stuck only happens at the true end of the remaining walk, so adding nodes on backtrack builds the path in reverse.",
+      "approach": [
+        "Build adj: for each pair push end into adj[start] (an ArrayDeque used as a stack of unused edges).",
+        "Track deg[x] = outDegree - inDegree: +1 for start, -1 for end.",
+        "start = node with deg == 1, otherwise pairs[0][0] (balanced graph means a circuit, any node with an edge works).",
+        "Iterative DFS with stack st: look at cur = st.peek(). If cur still has an unused edge, pop it from adj[cur] and push the neighbour. Otherwise pop cur and append it to path.",
+        "path now holds the n + 1 nodes of the walk in reverse order.",
+        "Build answer: res[i] = [path[n - i], path[n - i - 1]] for i = 0..n-1."
+      ],
+      "dryRun": [
+        "adj: 5->[1], 4->[5], 11->[9], 9->[4]",
+        "deg: 11 = +1, 1 = -1, 5 = 0, 4 = 0, 9 = 0, so start = 11",
+        "st = [11]: 11 has edge to 9, push. st = [11,9]",
+        "9 -> 4 push, 4 -> 5 push, 5 -> 1 push. st = [11,9,4,5,1]",
+        "1 has no edges: pop to path. path = [1]",
+        "5, 4, 9, 11 have no edges left: pop each. path = [1,5,4,9,11]",
+        "n = 4: res[0] = [path[4], path[3]] = [11,9], res[1] = [9,4], res[2] = [4,5], res[3] = [5,1]",
+        "Answer [[11,9],[9,4],[4,5],[5,1]]"
+      ],
+      "complexity": {
+        "time": "O(n): every edge is pushed and popped once (HashMap operations are O(1) on average)",
+        "space": "O(n) for adj, deg, the stack and path"
+      },
+      "edgeCases": [
+        "Single pair: start is its start node, answer is the pair itself.",
+        "All degrees balanced (a cycle like [[1,2],[2,1]]): no deg == 1 node, so start from pairs[0][0].",
+        "Node values up to 1e9: use HashMap instead of an array for nodes.",
+        "1e5 pairs in one long chain: iterative stack avoids recursion depth problems."
+      ],
+      "takeaway": "\"Use every edge exactly once\" means Eulerian path: start at out - in == 1, run Hierholzer, reverse the post-order.",
+      "link": "https://leetcode.com/problems/valid-arrangement-of-pairs/"
+    },
+    {
+      "folder": "02-path-sum",
+      "id": 112,
+      "title": "Path Sum",
+      "slug": "path-sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Given a binary tree and targetSum, return true if some path from the root down to a leaf has node values that add up to targetSum.",
+      "examples": [
+        {
+          "input": "root = [5,4,8,11,null,13,4,7,2,null,null,null,1], targetSum = 22",
+          "output": "true",
+          "explanation": "The path 5 -> 4 -> 11 -> 2 sums to 22."
+        },
+        {
+          "input": "root = [1,2,3], targetSum = 5",
+          "output": "false",
+          "explanation": "Root-to-leaf paths are 1 -> 2 (sum 3) and 1 -> 3 (sum 4). None is 5."
+        },
+        {
+          "input": "root = [], targetSum = 0",
+          "output": "false",
+          "explanation": "Empty tree has no root-to-leaf paths."
+        }
+      ],
+      "intuition": "Instead of carrying the running sum, subtract each node's value from the target as you go down. At a leaf, the path works exactly when what is left equals the leaf's value. A path exists if it exists through the left child or the right child.",
+      "approach": [
+        "If root is null return false (empty tree or missing child has no path).",
+        "If root is a leaf, return root.val == targetSum.",
+        "Otherwise rem = targetSum - root.val and recurse: hasPathSum(left, rem) || hasPathSum(right, rem)."
+      ],
+      "dryRun": [
+        "node 5, targetSum 22, not a leaf, rem = 17",
+        "go left: node 4, targetSum 17, rem = 13",
+        "go left: node 11, targetSum 13, rem = 2",
+        "go left: node 7 is a leaf, 7 == 2? false",
+        "go right: node 2 is a leaf, 2 == 2? true",
+        "true bubbles up through || so the right side of 5 is never explored. Answer true"
+      ],
+      "complexity": {
+        "time": "O(n), each node visited at most once",
+        "space": "O(h) recursion stack, h = tree height (O(n) for a skewed tree)"
+      },
+      "edgeCases": [
+        "Empty tree: false even when targetSum = 0.",
+        "Node with one child is not a leaf: [1,2] with target 1 is false.",
+        "Negative values: cannot stop early when the sum passes the target.",
+        "Skewed tree of 5000 nodes: recursion depth 5000 is fine in Java."
+      ],
+      "takeaway": "Root-to-leaf tree questions: pass the remaining target down and check the condition only at leaves.",
+      "link": "https://leetcode.com/problems/path-sum/"
+    },
+    {
+      "folder": "03-find-first-and-last-position-of-element-in-sorted-array",
+      "id": 34,
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "slug": "find-first-and-last-position-of-element-in-sorted-array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "In a sorted array (duplicates allowed), return the first and last index of target, or [-1, -1] if it is missing. Must run in O(log n).",
+      "examples": [
+        {
+          "input": "nums = [5,7,7,8,8,10], target = 8",
+          "output": "[3,4]",
+          "explanation": "8 appears at indices 3 and 4."
+        },
+        {
+          "input": "nums = [5,7,7,8,8,10], target = 6",
+          "output": "[-1,-1]",
+          "explanation": "6 is not in the array."
+        },
+        {
+          "input": "nums = [], target = 0",
+          "output": "[-1,-1]",
+          "explanation": "Empty array."
+        }
+      ],
+      "intuition": "One lower-bound binary search finds the first index with value >= x. The first position of target is lower(target). The last position is just before the first value bigger than target, which is lower(target + 1) - 1. Same helper, called twice.",
+      "approach": [
+        "lower(nums, x): l = 0, r = n (half-open). While l < r: mid = l + (r - l) / 2; if nums[mid] < x then l = mid + 1 else r = mid. Return l.",
+        "l = lower(nums, target). If l == n or nums[l] != target, return [-1, -1].",
+        "r = lower(nums, target + 1) - 1.",
+        "Return [l, r]."
+      ],
+      "dryRun": [
+        "lower(8): l=0, r=6. mid=3, nums[3]=8 not < 8, r=3",
+        "mid=1, 7 < 8, l=2. mid=2, 7 < 8, l=3. l == r, return 3",
+        "nums[3] = 8 == target, so l = 3",
+        "lower(9): l=0, r=6. mid=3, 8 < 9, l=4. mid=5, 10 not < 9, r=5. mid=4, 8 < 9, l=5. return 5",
+        "r = 5 - 1 = 4. Answer [3,4]"
+      ],
+      "complexity": {
+        "time": "O(log n), two binary searches",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Empty array: lower returns 0 == n, answer [-1,-1].",
+        "Target bigger than everything: lower returns n.",
+        "All elements equal to target: [0, n-1].",
+        "target + 1 cannot overflow here since target <= 1e9."
+      ],
+      "takeaway": "First/last occurrence = lower_bound(x) and lower_bound(x + 1) - 1. Learn one clean half-open binary search template.",
+      "link": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/"
+    },
+    {
+      "folder": "04-coin-change-ii",
+      "id": 518,
+      "title": "Coin Change II",
+      "slug": "coin-change-ii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Knapsack Problem",
+        "Complete Knapsack"
+      ],
+      "potd": false,
+      "problem": "Given coin values (unlimited supply of each) and an amount, count how many different combinations of coins add up to the amount. Order does not matter: 2+1 and 1+2 are the same combination.",
+      "examples": [
+        {
+          "input": "amount = 5, coins = [1,2,5]",
+          "output": "4",
+          "explanation": "5 = 5, 5 = 2+2+1, 5 = 2+1+1+1, 5 = 1+1+1+1+1."
+        },
+        {
+          "input": "amount = 3, coins = [2]",
+          "output": "0",
+          "explanation": "3 cannot be made using only 2s."
+        },
+        {
+          "input": "amount = 10, coins = [10]",
+          "output": "1",
+          "explanation": "Just one 10."
+        }
+      ],
+      "intuition": "dp[i] = number of ways to make i using the coins processed so far. Putting the coin loop outside means each combination is built in a fixed coin order (all 1s, then 2s, then 5s), so it is counted once, not once per ordering. Looping i upward lets the same coin be reused (unbounded knapsack).",
+      "approach": [
+        "dp = new int[amount + 1], dp[0] = 1 (one way to make 0: take nothing).",
+        "For each coin c: for i from c to amount, dp[i] += dp[i - c].",
+        "Return dp[amount]."
+      ],
+      "dryRun": [
+        "dp = [1,0,0,0,0,0]",
+        "c = 1: every dp[i] += dp[i-1], dp = [1,1,1,1,1,1]",
+        "c = 2: dp[2] = 1+1 = 2, dp[3] = 1+1 = 2, dp[4] = 1+2 = 3, dp[5] = 1+2 = 3. dp = [1,1,2,2,3,3]",
+        "c = 5: dp[5] = 3 + dp[0] = 4",
+        "Answer dp[5] = 4"
+      ],
+      "complexity": {
+        "time": "O(n * amount), n = number of coins",
+        "space": "O(amount)"
+      },
+      "edgeCases": [
+        "amount = 0: answer 1 (empty combination).",
+        "Coin larger than amount: inner loop never runs.",
+        "No way to make amount: dp stays 0.",
+        "Swapping the loops (amount outside) counts permutations instead, a common bug."
+      ],
+      "takeaway": "Count combinations: coins outer loop, amount inner loop. Count orderings: amount outer, coins inner.",
+      "link": "https://leetcode.com/problems/coin-change-ii/"
+    },
+    {
+      "folder": "05-max-points-on-a-line",
+      "id": 149,
+      "title": "Max Points on a Line",
+      "slug": "max-points-on-a-line",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Math",
+        "Geometry",
+        "Greatest Common Divisor"
+      ],
+      "potd": false,
+      "problem": "Given distinct points on a 2D plane, return the largest number of them that lie on one straight line.",
+      "examples": [
+        {
+          "input": "points = [[1,1],[2,2],[3,3]]",
+          "output": "3",
+          "explanation": "All three lie on y = x."
+        },
+        {
+          "input": "points = [[1,1],[3,2],[5,3],[4,1],[2,3],[1,4]]",
+          "output": "4",
+          "explanation": "[1,4], [2,3], [3,2], [4,1] lie on x + y = 5."
+        }
+      ],
+      "intuition": "Fix one point i as an anchor. Every other point j defines a line through i, identified only by its slope. Points with the same slope from i are on the same line. To avoid floating point errors, store the slope as a reduced fraction dy/dx (divide by gcd, make dx non-negative, and give vertical and horizontal lines a fixed form). The best line through i is the most common slope + 1 for i itself.",
+      "approach": [
+        "ans = 1 (a single point is always on a line).",
+        "For each i, make an empty map from slope key to count.",
+        "For each j > i: dx = xj - xi, dy = yj - yi.",
+        "Normalize: if dx == 0 set dy = 1 (vertical); else if dy == 0 set dx = 1 (horizontal); else make dx positive (flip both signs) and divide both by gcd(dx, |dy|).",
+        "key = dx * 40001 + dy (dx in [0, 20000], dy in [-20000, 20000], so this is unique and fits in int).",
+        "cnt = map[key] + 1, store it, ans = max(ans, cnt + 1).",
+        "Only j > i is needed: the best line is found when i is its first point."
+      ],
+      "dryRun": [
+        "points = [[1,1],[2,2],[3,3]], ans = 1",
+        "i = 0: j = 1, dx = 1, dy = 1, g = 1, key = 40002, cnt = 1, ans = 2",
+        "i = 0: j = 2, dx = 2, dy = 2, g = 2, so dx = 1, dy = 1, same key, cnt = 2, ans = 3",
+        "i = 1: j = 2, dx = 1, dy = 1, cnt = 1, ans stays 3",
+        "i = 2: no j. Answer 3"
+      ],
+      "complexity": {
+        "time": "O(n^2 log C), C = coordinate range (gcd cost), n <= 300",
+        "space": "O(n) for the map per anchor"
+      },
+      "edgeCases": [
+        "Only one point: answer 1.",
+        "Vertical line (same x): dx = 0 handled separately, no division by zero.",
+        "Opposite directions like (2,-2) and (-2,2) must map to the same key: making dx positive does this.",
+        "Never use double slopes: 1/3 style values can collide or differ by rounding."
+      ],
+      "takeaway": "Group by slope from an anchor point, store slope as a reduced (dx, dy) pair with gcd, never as a double.",
+      "link": "https://leetcode.com/problems/max-points-on-a-line/"
+    }
+  ]
+}

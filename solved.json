@@ -1613,6 +1613,71 @@
         "Breadth-First Search"
       ],
       "date": "2026-12-05"
+    },
+    {
+      "slug": "valid-arrangement-of-pairs",
+      "id": 2097,
+      "title": "Valid Arrangement of Pairs",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Graph Theory",
+        "Eulerian Circuit",
+        "Eulerian Path"
+      ],
+      "date": "2026-12-06"
+    },
+    {
+      "slug": "path-sum",
+      "id": 112,
+      "title": "Path Sum",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-06"
+    },
+    {
+      "slug": "find-first-and-last-position-of-element-in-sorted-array",
+      "id": 34,
+      "title": "Find First and Last Position of Element in Sorted Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-12-06"
+    },
+    {
+      "slug": "coin-change-ii",
+      "id": 518,
+      "title": "Coin Change II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Knapsack Problem",
+        "Complete Knapsack"
+      ],
+      "date": "2026-12-06"
+    },
+    {
+      "slug": "max-points-on-a-line",
+      "id": 149,
+      "title": "Max Points on a Line",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Math",
+        "Geometry",
+        "Greatest Common Divisor"
+      ],
+      "date": "2026-12-06"
     }
   ]
 }

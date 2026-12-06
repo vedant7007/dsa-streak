@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-06",
+  "problems": {
+    "valid-arrangement-of-pairs": {
+      "folder": "01-valid-arrangement-of-pairs",
+      "verdict": null,
+      "attempts": 0
+    },
+    "path-sum": {
+      "folder": "02-path-sum",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-first-and-last-position-of-element-in-sorted-array": {
+      "folder": "03-find-first-and-last-position-of-element-in-sorted-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "coin-change-ii": {
+      "folder": "04-coin-change-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "max-points-on-a-line": {
+      "folder": "05-max-points-on-a-line",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
