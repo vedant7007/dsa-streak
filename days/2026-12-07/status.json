@@ -3,28 +3,44 @@
   "problems": {
     "minimum-number-of-food-buckets-to-feed-the-hamsters": {
       "folder": "01-minimum-number-of-food-buckets-to-feed-the-hamsters",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "4 ms",
+      "memory": "46.32 MB",
+      "submittedAt": "10:32"
     },
     "roman-to-integer": {
       "folder": "02-roman-to-integer",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "9 ms",
+      "memory": "45.90 MB",
+      "submittedAt": "10:33"
     },
     "spiral-matrix": {
       "folder": "03-spiral-matrix",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "0 ms",
+      "memory": "42.52 MB",
+      "submittedAt": "10:33"
     },
     "copy-list-with-random-pointer": {
       "folder": "04-copy-list-with-random-pointer",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "0 ms",
+      "memory": "45.91 MB",
+      "submittedAt": "10:34"
     },
     "sudoku-solver": {
       "folder": "05-sudoku-solver",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "57 ms",
+      "memory": "42.48 MB",
+      "submittedAt": "10:34"
     }
-  }
+  },
+  "loginNeeded": false
 }
