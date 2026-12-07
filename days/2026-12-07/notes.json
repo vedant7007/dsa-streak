@@ -1,0 +1,289 @@
+{
+  "date": "2026-12-07",
+  "problems": [
+    {
+      "folder": "01-minimum-number-of-food-buckets-to-feed-the-hamsters",
+      "id": 2086,
+      "title": "Minimum Number of Food Buckets to Feed the Hamsters",
+      "slug": "minimum-number-of-food-buckets-to-feed-the-hamsters",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "potd": true,
+      "problem": "A string has 'H' for a hamster and '.' for an empty spot. You can put food buckets only on empty spots. A hamster is fed if a bucket sits right next to it (left or right). Find the fewest buckets needed to feed every hamster, or -1 if some hamster can never be fed.",
+      "examples": [
+        {
+          "input": "hamsters = \"H..H\"",
+          "output": "2",
+          "explanation": "Buckets at indices 1 and 2. One bucket cannot reach both hamsters."
+        },
+        {
+          "input": "hamsters = \".H.H.\"",
+          "output": "1",
+          "explanation": "One bucket at index 2 feeds both hamsters."
+        },
+        {
+          "input": "hamsters = \".HHH.\"",
+          "output": "-1",
+          "explanation": "The middle hamster at index 2 has hamsters on both sides, so no bucket can ever be next to it."
+        }
+      ],
+      "intuition": "Scan left to right. When a hamster is still hungry, putting the bucket on its RIGHT is always at least as good as the left, because the right spot can also feed the next hamster (as in H.H). The left spot is useful only to this hamster, since everything to its left is already handled. So prefer right, fall back to left, and if neither is empty the answer is -1.",
+      "approach": [
+        "Copy the string into a char array s so we can mark buckets with 'B'.",
+        "Loop i from 0 to n-1 and skip anything that is not 'H'.",
+        "If s[i-1] is already 'B', this hamster is fed, continue.",
+        "Else if s[i+1] is '.', place a bucket there (s[i+1] = 'B') and ans++.",
+        "Else if s[i-1] is '.', place a bucket there and ans++.",
+        "Else both neighbours are hamsters or walls, return -1.",
+        "Return ans after the loop."
+      ],
+      "dryRun": [
+        "s = [H, ., ., H], n = 4, ans = 0.",
+        "i = 0: s[0] = 'H'. No left side. s[1] = '.', so s[1] = 'B', ans = 1.",
+        "i = 1 and i = 2: not 'H', skip.",
+        "i = 3: s[3] = 'H'. s[2] = '.' (not 'B'). i + 1 = 4 is out of range. s[2] = '.', so s[2] = 'B', ans = 2.",
+        "Loop ends, return 2."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for the char array (O(1) extra apart from it)"
+      },
+      "edgeCases": [
+        "Single \"H\": no neighbour, return -1.",
+        "No hamsters at all: return 0.",
+        "\"HH\": both hamsters are blocked on one side by a wall, return -1.",
+        "\"H.H\": one bucket in the middle feeds both, the right-first greedy finds it."
+      ],
+      "takeaway": "Greedy placement: when a resource can help the current item and possibly the next one, place it on the side that faces the future.",
+      "link": "https://leetcode.com/problems/minimum-number-of-food-buckets-to-feed-the-hamsters/"
+    },
+    {
+      "folder": "02-roman-to-integer",
+      "id": 13,
+      "title": "Roman to Integer",
+      "slug": "roman-to-integer",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "String"
+      ],
+      "potd": false,
+      "problem": "Convert a valid Roman numeral string (I, V, X, L, C, D, M) into its integer value. A smaller symbol written before a bigger one is subtracted (IV = 4, CM = 900).",
+      "examples": [
+        {
+          "input": "s = \"III\"",
+          "output": "3",
+          "explanation": "III = 1 + 1 + 1."
+        },
+        {
+          "input": "s = \"LVIII\"",
+          "output": "58",
+          "explanation": "L = 50, V = 5, III = 3."
+        },
+        {
+          "input": "s = \"MCMXCIV\"",
+          "output": "1994",
+          "explanation": "M = 1000, CM = 900, XC = 90 and IV = 4."
+        }
+      ],
+      "intuition": "Look at each symbol and its right neighbour. If the current value is smaller than the next one, it is part of a subtraction pair, so subtract it. Otherwise add it. This handles all six special cases without listing them.",
+      "approach": [
+        "Store symbol values in a HashMap.",
+        "Loop i over the string; cur = value of s[i].",
+        "If there is a next symbol and cur < value of next, do ans -= cur.",
+        "Otherwise ans += cur.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "s = \"III\", n = 3, ans = 0.",
+        "i = 0: cur = 1, next is 1 (not bigger), ans = 1.",
+        "i = 1: cur = 1, next is 1, ans = 2.",
+        "i = 2: cur = 1, no next, ans = 3.",
+        "Return 3.",
+        "Bonus \"MCMXCIV\": +1000, -100 (C before M), +1000, -10, +100, -1, +5 = 1994."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single symbol like \"I\" or \"M\".",
+        "Subtraction at the very end like \"IV\" or \"IX\".",
+        "Largest value \"MMMCMXCIX\" = 3999."
+      ],
+      "takeaway": "Compare with the next element to decide add or subtract; a one-pass look-ahead often removes special cases.",
+      "link": "https://leetcode.com/problems/roman-to-integer/"
+    },
+    {
+      "folder": "03-spiral-matrix",
+      "id": 54,
+      "title": "Spiral Matrix",
+      "slug": "spiral-matrix",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Matrix",
+        "Simulation"
+      ],
+      "potd": false,
+      "problem": "Given an m x n matrix, return its elements in spiral order: go right along the top, down the right side, left along the bottom, up the left side, then repeat inward.",
+      "examples": [
+        {
+          "input": "matrix = [[1,2,3],[4,5,6],[7,8,9]]",
+          "output": "[1,2,3,6,9,8,7,4,5]",
+          "explanation": "Outer ring clockwise, then the centre 5."
+        },
+        {
+          "input": "matrix = [[1,2,3,4],[5,6,7,8],[9,10,11,12]]",
+          "output": "[1,2,3,4,8,12,11,10,9,5,6,7]",
+          "explanation": "Outer ring, then the inner row 6, 7."
+        }
+      ],
+      "intuition": "Keep four walls: top, bot, l, r. Each lap walks one side and then pulls that wall inward. The extra checks before the bottom and left walks stop us from reading the same row or column twice when only one row or column is left.",
+      "approach": [
+        "top = 0, bot = m-1, l = 0, r = n-1.",
+        "While top <= bot and l <= r:",
+        "Walk the top row from l to r, then top++.",
+        "Walk the right column from top to bot, then r--.",
+        "If top <= bot, walk the bottom row from r down to l, then bot--.",
+        "If l <= r, walk the left column from bot up to top, then l++.",
+        "Return res."
+      ],
+      "dryRun": [
+        "top = 0, bot = 2, l = 0, r = 2.",
+        "Top row j = 0..2: add 1, 2, 3. top = 1.",
+        "Right col i = 1..2: add 6, 9. r = 1.",
+        "top <= bot: bottom row j = 1..0: add 8, 7. bot = 1.",
+        "l <= r: left col i = 1..1: add 4. l = 1.",
+        "Lap 2: top = 1, bot = 1, l = 1, r = 1. Top row adds 5, top = 2. Right col loop is empty, r = 0.",
+        "top <= bot is false and l <= r is false, skip both. Loop ends.",
+        "res = [1,2,3,6,9,8,7,4,5]."
+      ],
+      "complexity": {
+        "time": "O(m * n)",
+        "space": "O(1) extra (output list not counted)"
+      },
+      "edgeCases": [
+        "1 x 1 matrix.",
+        "Single row: only the top walk runs.",
+        "Single column: top walk adds one, right walk adds the rest, the guards stop duplicates.",
+        "Non-square matrices like 3 x 4."
+      ],
+      "takeaway": "Boundary shrinking (top, bot, l, r) is the go-to for spiral or layer-by-layer matrix traversal; always re-check walls before the return trips.",
+      "link": "https://leetcode.com/problems/spiral-matrix/"
+    },
+    {
+      "folder": "04-copy-list-with-random-pointer",
+      "id": 138,
+      "title": "Copy List with Random Pointer",
+      "slug": "copy-list-with-random-pointer",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "Linked List"
+      ],
+      "potd": false,
+      "problem": "Each node of a linked list has next and an extra random pointer that can point to any node or null. Build a deep copy: brand new nodes with the same values and the same next/random structure, with no pointer going back into the original list.",
+      "examples": [
+        {
+          "input": "head = [[7,null],[13,0],[11,4],[10,2],[1,0]]",
+          "output": "[[7,null],[13,0],[11,4],[10,2],[1,0]]",
+          "explanation": "The copy has the same values and random links, using new nodes."
+        },
+        {
+          "input": "head = [[1,1],[2,1]]",
+          "output": "[[1,1],[2,1]]",
+          "explanation": "Both random pointers point to the second node."
+        },
+        {
+          "input": "head = [[3,null],[3,0],[3,null]]",
+          "output": "[[3,null],[3,0],[3,null]]",
+          "explanation": "Duplicate values are fine; structure is copied by position."
+        }
+      ],
+      "intuition": "The hard part is finding the copy of cur.random. Instead of a HashMap from old node to new node, weave each copy right after its original (A -> A' -> B -> B'). Then the copy of any node X is simply X.next, so cur.next.random = cur.random.next. Finally unweave the two lists. This gives O(1) extra space.",
+      "approach": [
+        "Pass 1: for every cur, create nxt = new Node(cur.val), insert it right after cur.",
+        "Pass 2: for every original cur, if cur.random != null set cur.next.random = cur.random.next.",
+        "Pass 3: res = head.next. Walk and split: cur.next = cp.next, cp.next = cp.next.next (if it exists).",
+        "Return res. The original list is restored exactly."
+      ],
+      "dryRun": [
+        "Original: 7 -> 13 -> 11 -> 10 -> 1.",
+        "Pass 1: 7 -> 7' -> 13 -> 13' -> 11 -> 11' -> 10 -> 10' -> 1 -> 1'.",
+        "Pass 2: 7.random is null, skip. 13.random = 7, so 13'.random = 7.next = 7'.",
+        "11.random = 1, so 11'.random = 1'. 10.random = 11, so 10'.random = 11'. 1.random = 7, so 1'.random = 7'.",
+        "Pass 3: res = 7'. Split gives 7 -> 13 -> 11 -> 10 -> 1 and 7' -> 13' -> 11' -> 10' -> 1'.",
+        "Return 7', which prints as [[7,null],[13,0],[11,4],[10,2],[1,0]]."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1) extra (besides the n new nodes)"
+      },
+      "edgeCases": [
+        "head == null: return null.",
+        "Single node whose random points to itself.",
+        "Random pointers that are all null.",
+        "Original list must be left unchanged after the call."
+      ],
+      "takeaway": "Interleaving copies next to originals turns an old-to-new map into a simple .next lookup; the HashMap version is the easier fallback in interviews.",
+      "link": "https://leetcode.com/problems/copy-list-with-random-pointer/"
+    },
+    {
+      "folder": "05-sudoku-solver",
+      "id": 37,
+      "title": "Sudoku Solver",
+      "slug": "sudoku-solver",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Backtracking",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "Fill the empty cells ('.') of a 9 x 9 Sudoku board in place so every row, every column and every 3 x 3 box contains digits 1 to 9 exactly once. The puzzle has exactly one solution.",
+      "examples": [
+        {
+          "input": "board = [[\"5\",\"3\",\".\",\".\",\"7\",\".\",\".\",\".\",\".\"],[\"6\",\".\",\".\",\"1\",\"9\",\"5\",\".\",\".\",\".\"],[\".\",\"9\",\"8\",\".\",\".\",\".\",\".\",\"6\",\".\"],[\"8\",\".\",\".\",\".\",\"6\",\".\",\".\",\".\",\"3\"],[\"4\",\".\",\".\",\"8\",\".\",\"3\",\".\",\".\",\"1\"],[\"7\",\".\",\".\",\".\",\"2\",\".\",\".\",\".\",\"6\"],[\".\",\"6\",\".\",\".\",\".\",\".\",\"2\",\"8\",\".\"],[\".\",\".\",\".\",\"4\",\"1\",\"9\",\".\",\".\",\"5\"],[\".\",\".\",\".\",\".\",\"8\",\".\",\".\",\"7\",\"9\"]]",
+          "output": "[[\"5\",\"3\",\"4\",\"6\",\"7\",\"8\",\"9\",\"1\",\"2\"],[\"6\",\"7\",\"2\",\"1\",\"9\",\"5\",\"3\",\"4\",\"8\"],[\"1\",\"9\",\"8\",\"3\",\"4\",\"2\",\"5\",\"6\",\"7\"],[\"8\",\"5\",\"9\",\"7\",\"6\",\"1\",\"4\",\"2\",\"3\"],[\"4\",\"2\",\"6\",\"8\",\"5\",\"3\",\"7\",\"9\",\"1\"],[\"7\",\"1\",\"3\",\"9\",\"2\",\"4\",\"8\",\"5\",\"6\"],[\"9\",\"6\",\"1\",\"5\",\"3\",\"7\",\"2\",\"8\",\"4\"],[\"2\",\"8\",\"7\",\"4\",\"1\",\"9\",\"6\",\"3\",\"5\"],[\"3\",\"4\",\"5\",\"2\",\"8\",\"6\",\"1\",\"7\",\"9\"]]",
+          "explanation": "The only valid completion of the given board."
+        }
+      ],
+      "intuition": "Try digits cell by cell. Before placing a digit, check it is not already used in that row, column or box. Three boolean tables row[i][d], col[j][d] and box[b][d] make that check O(1). If a later cell has no legal digit, undo the last choice and try the next digit (backtracking). Because the puzzle has a unique solution, the first full fill we reach is the answer.",
+      "approach": [
+        "Build row, col, box tables from the given digits; box index b = i / 3 * 3 + j / 3.",
+        "solve(board, pos) walks cells 0..80 in row-major order (i = pos / 9, j = pos % 9).",
+        "If pos == 81, every cell is filled: return true.",
+        "If the cell is already a digit, return solve(pos + 1).",
+        "Otherwise try d = 1..9 that is free in row, col and box: write it, mark the tables, recurse.",
+        "If recursion returns true, stop. If not, unmark the tables and reset the cell to '.'.",
+        "If no digit works, return false so the caller backtracks."
+      ],
+      "dryRun": [
+        "Tables are filled from the clues, e.g. row[0] has 5, 3, 7 and box[0] has 5, 3, 6, 9, 8.",
+        "pos = 0 is '5' and pos = 1 is '3', both skipped.",
+        "pos = 2 is (0,2), b = 0. Digits 3, 5, 6, 7, 8, 9 are blocked by row 0, column 2 or box 0, so only 1, 2 and 4 are tried.",
+        "d = 1 and d = 2 are placed first, but deeper calls reach a cell with no legal digit, so they return false and are undone.",
+        "d = 4 is placed, and the recursion keeps finding legal digits all the way to pos = 81, returning true.",
+        "The board now holds the unique solution, first row 5 3 4 6 7 8 9 1 2."
+      ],
+      "complexity": {
+        "time": "O(9^k) worst case for k empty cells, very fast in practice thanks to O(1) checks",
+        "space": "O(81) for the tables and recursion depth"
+      },
+      "edgeCases": [
+        "Board that is already full: recursion just walks to pos = 81.",
+        "Only one empty cell.",
+        "Very sparse puzzles (17 clues) still solve, just with more backtracking."
+      ],
+      "takeaway": "Backtracking template: choose, mark, recurse, unmark. Keep constraint lookups O(1) with boolean tables so pruning is cheap.",
+      "link": "https://leetcode.com/problems/sudoku-solver/"
+    }
+  ]
+}

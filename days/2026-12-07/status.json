@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-07",
+  "problems": {
+    "minimum-number-of-food-buckets-to-feed-the-hamsters": {
+      "folder": "01-minimum-number-of-food-buckets-to-feed-the-hamsters",
+      "verdict": null,
+      "attempts": 0
+    },
+    "roman-to-integer": {
+      "folder": "02-roman-to-integer",
+      "verdict": null,
+      "attempts": 0
+    },
+    "spiral-matrix": {
+      "folder": "03-spiral-matrix",
+      "verdict": null,
+      "attempts": 0
+    },
+    "copy-list-with-random-pointer": {
+      "folder": "04-copy-list-with-random-pointer",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sudoku-solver": {
+      "folder": "05-sudoku-solver",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
