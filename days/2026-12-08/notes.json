@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-08",
+  "problems": [
+    {
+      "folder": "01-minimum-average-difference",
+      "id": 2256,
+      "title": "Minimum Average Difference",
+      "slug": "minimum-average-difference",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "potd": true,
+      "problem": "For every index i, take the average of the first i+1 elements and the average of the remaining n-i-1 elements (both rounded down, and an empty side counts as 0). The average difference is the absolute gap between the two. Return the index with the smallest average difference; on a tie return the smallest index.",
+      "examples": [
+        {
+          "input": "nums = [2,5,3,9,5,3]",
+          "output": "3",
+          "explanation": "Differences per index are 3, 2, 2, 0, 1, 4. Index 3 gives |19/4 - 8/2| = |4 - 4| = 0, the smallest."
+        },
+        {
+          "input": "nums = [0]",
+          "output": "0",
+          "explanation": "Only one index: |0/1 - 0| = 0."
+        }
+      ],
+      "intuition": "Recomputing both sums for every index is O(n^2). But if we know the total sum and keep a running prefix sum, the right side sum is just total - prefix. So each index costs O(1). Sums can reach 10^5 * 10^5 = 10^10, so we use long.",
+      "approach": [
+        "Compute total = sum of all nums (as long).",
+        "Walk i from 0 to n-1, adding nums[i] to sum (the prefix sum).",
+        "l = sum / (i+1). r = (total - sum) / (n-i-1), or 0 when i is the last index.",
+        "d = |l - r|. If d < min (strictly), update min and ans = i, so ties keep the smaller index.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [2,5,3,9,5,3], n = 6, total = 27, sum = 0, min = MAX, ans = 0.",
+        "i = 0: sum = 2, l = 2/1 = 2, r = 25/5 = 5, d = 3 < MAX -> min = 3, ans = 0.",
+        "i = 1: sum = 7, l = 7/2 = 3, r = 20/4 = 5, d = 2 < 3 -> min = 2, ans = 1.",
+        "i = 2: sum = 10, l = 10/3 = 3, r = 17/3 = 5, d = 2, not smaller, skip.",
+        "i = 3: sum = 19, l = 19/4 = 4, r = 8/2 = 4, d = 0 < 2 -> min = 0, ans = 3.",
+        "i = 4: sum = 24, l = 4, r = 3/1 = 3, d = 1, skip.",
+        "i = 5: sum = 27, l = 27/6 = 4, r = 0 (last index), d = 4, skip.",
+        "Return ans = 3."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 1: right side is empty, so r = 0 and the answer is 0.",
+        "Last index: avoid dividing by zero by setting r = 0.",
+        "Large values: total can be 10^10, so int overflows; use long.",
+        "Ties: use strict < so the smallest index wins."
+      ],
+      "takeaway": "Left part vs right part of an array: keep a running prefix and get the right part as total - prefix."
+    },
+    {
+      "folder": "02-minimum-depth-of-binary-tree",
+      "id": 111,
+      "title": "Minimum Depth of Binary Tree",
+      "slug": "minimum-depth-of-binary-tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Return the number of nodes on the shortest path from the root down to the nearest leaf (a node with no children). An empty tree has depth 0.",
+      "examples": [
+        {
+          "input": "root = [3,9,20,null,null,15,7]",
+          "output": "2",
+          "explanation": "Node 9 is a leaf at depth 2 (path 3 -> 9)."
+        },
+        {
+          "input": "root = [2,null,3,null,4,null,5,null,6]",
+          "output": "5",
+          "explanation": "The tree is a chain going right; the only leaf is 6, at depth 5."
+        }
+      ],
+      "intuition": "BFS visits nodes level by level, so the first leaf we pop is guaranteed to be the closest one. We can stop right there without exploring deeper levels, which is faster than DFS on wide or unbalanced trees.",
+      "approach": [
+        "If root is null return 0.",
+        "Push root into queue q, set d = 1.",
+        "For each level, take sz = q.size() and pop sz nodes.",
+        "If a popped node cur has no left and no right child, return d.",
+        "Otherwise push its non-null children.",
+        "After the level ends, d++."
+      ],
+      "dryRun": [
+        "q = [3], d = 1.",
+        "Level 1: sz = 1. Pop 3: has children, push 9 and 20. q = [9, 20]. d = 2.",
+        "Level 2: sz = 2. Pop 9: left and right are null, it is a leaf -> return d = 2."
+      ],
+      "complexity": {
+        "time": "O(n) worst case",
+        "space": "O(w), w = max width of the tree"
+      },
+      "edgeCases": [
+        "Empty tree returns 0.",
+        "Single node returns 1.",
+        "Skewed tree (only one child each step): a node with one child is NOT a leaf, which is the trap in the recursive version.",
+        "Negative node values do not matter."
+      ],
+      "takeaway": "Shortest distance in an unweighted structure means BFS; stop at the first node that satisfies the goal."
+    },
+    {
+      "folder": "03-find-k-closest-elements",
+      "id": 658,
+      "title": "Find K Closest Elements",
+      "slug": "find-k-closest-elements",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Binary Search",
+        "Sliding Window",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "Given a sorted array, return the k numbers closest to x, in ascending order. If two numbers are equally close, the smaller number wins.",
+      "examples": [
+        {
+          "input": "arr = [1,2,3,4,5], k = 4, x = 3",
+          "output": "[1,2,3,4]",
+          "explanation": "1 and 5 are both 2 away from 3; the tie goes to the smaller value 1."
+        },
+        {
+          "input": "arr = [1,1,2,3,4,5], k = 4, x = -1",
+          "output": "[1,1,2,3]",
+          "explanation": "x is left of every element, so the first 4 elements are closest."
+        }
+      ],
+      "intuition": "The answer is always a contiguous window of length k. Binary search on the window's start l in [0, n-k]. For a start mid, compare arr[mid] (leaving the window if we shift right) with arr[mid+k] (entering it). If x - arr[mid] > arr[mid+k] - x, the right element is strictly closer, so the window should start further right. Otherwise mid or something to its left is good enough.",
+      "approach": [
+        "l = 0, r = n - k.",
+        "While l < r: mid = (l + r) / 2.",
+        "If x - arr[mid] > arr[mid + k] - x, set l = mid + 1.",
+        "Else set r = mid.",
+        "Copy arr[l .. l+k-1] into res and return it."
+      ],
+      "dryRun": [
+        "arr = [1,2,3,4,5], k = 4, x = 3. l = 0, r = 5 - 4 = 1.",
+        "mid = 0: x - arr[0] = 2, arr[4] - x = 2. Is 2 > 2? No -> r = 0.",
+        "l == r == 0, loop stops.",
+        "res = arr[0..3] = [1,2,3,4]."
+      ],
+      "complexity": {
+        "time": "O(log(n-k) + k)",
+        "space": "O(1) extra (O(k) for the output)"
+      },
+      "edgeCases": [
+        "k = n returns the whole array.",
+        "x smaller than all or larger than all values.",
+        "Duplicates like [1,1,2,...].",
+        "Ties: the comparison uses strict >, so on a tie the left (smaller) element stays."
+      ],
+      "takeaway": "When the answer is a fixed length window in a sorted array, binary search on the window's start, not on the value."
+    },
+    {
+      "folder": "04-redundant-connection",
+      "id": 684,
+      "title": "Redundant Connection",
+      "slug": "redundant-connection",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "potd": false,
+      "problem": "A tree with n nodes (labelled 1 to n) had one extra edge added, so the graph now has exactly one cycle. Return an edge that can be removed to make it a tree again. If several answers exist, return the one that appears last in the input.",
+      "examples": [
+        {
+          "input": "edges = [[1,2],[1,3],[2,3]]",
+          "output": "[2,3]",
+          "explanation": "1-2 and 1-3 already connect 2 and 3, so [2,3] closes the cycle."
+        },
+        {
+          "input": "edges = [[1,2],[2,3],[3,4],[1,4],[1,5]]",
+          "output": "[1,4]",
+          "explanation": "1-2-3-4 already joins 1 and 4, so [1,4] is the extra edge."
+        }
+      ],
+      "intuition": "Add edges one by one with Union-Find. An edge whose two endpoints already have the same root would join two nodes that are already connected, so it is the one creating the cycle. The first such edge we meet is also the last edge of the cycle in input order, which is exactly what the problem wants.",
+      "approach": [
+        "par[i] = i for i = 0..n.",
+        "find(x): follow parents to the root, with path compression.",
+        "For each edge e: a = find(e[0]), b = find(e[1]).",
+        "If a == b, return e.",
+        "Otherwise union: par[a] = b."
+      ],
+      "dryRun": [
+        "edges = [[1,2],[1,3],[2,3]], n = 3, par = [0,1,2,3].",
+        "e = [1,2]: a = 1, b = 2, different -> par[1] = 2.",
+        "e = [1,3]: a = find(1) = 2, b = 3, different -> par[2] = 3.",
+        "e = [2,3]: a = find(2) = 3, b = find(3) = 3, same -> return [2,3]."
+      ],
+      "complexity": {
+        "time": "O(n * alpha(n)), almost O(n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Cycle of all n nodes: the last edge is returned.",
+        "Extra edge is not last in the input (Example 2: [1,5] comes after it).",
+        "Nodes are 1-indexed, so par has size n + 1."
+      ],
+      "takeaway": "Detecting the first edge that forms a cycle in an undirected graph: Union-Find, check same root before union."
+    },
+    {
+      "folder": "05-the-skyline-problem",
+      "id": 218,
+      "title": "The Skyline Problem",
+      "slug": "the-skyline-problem",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Sweep Line",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Ordered Set"
+      ],
+      "potd": false,
+      "problem": "Each building is [left, right, height]. Return the outline (skyline) as a list of key points [x, h]: the x positions where the max height changes, with h the new max height. The last point always has height 0, and no two consecutive points may have the same height.",
+      "examples": [
+        {
+          "input": "buildings = [[2,9,10],[3,7,15],[5,12,12],[15,20,10],[19,24,8]]",
+          "output": "[[2,10],[3,15],[7,12],[12,0],[15,10],[20,8],[24,0]]",
+          "explanation": "Sweep from left to right and note every x where the tallest active building changes."
+        },
+        {
+          "input": "buildings = [[0,2,3],[2,5,3]]",
+          "output": "[[0,3],[5,0]]",
+          "explanation": "At x = 2 the height stays 3, so no key point is added there."
+        }
+      ],
+      "intuition": "The skyline height can only change at a building edge. Sweep over all edges sorted by x and keep a multiset of heights of buildings currently active. After processing each edge, the current height is the max in the set; if it differs from the previous height, that x is a key point. A TreeMap from height to count works as a multiset with O(log n) max and removal.",
+      "approach": [
+        "Create events: start as (left, -h), end as (right, h).",
+        "Sort by x, then by the second value. Negative starts come before ends at the same x, and taller starts come first, which avoids fake points.",
+        "map = TreeMap with {0: 1} so the ground is always present; prev = 0.",
+        "For a start, add h to map. For an end, decrease the count of h (remove it at 0).",
+        "cur = map.lastKey(). If cur != prev, add [x, cur] to res and set prev = cur.",
+        "Return res."
+      ],
+      "dryRun": [
+        "Sorted ev: (2,-10) (3,-15) (5,-12) (7,15) (9,10) (12,12) (15,-10) (19,-8) (20,10) (24,8). map = {0}, prev = 0.",
+        "(2,-10): add 10, cur = 10 != 0 -> [2,10], prev = 10.",
+        "(3,-15): add 15, cur = 15 -> [3,15].",
+        "(5,-12): add 12, cur = 15, same, skip.",
+        "(7,15): remove 15, cur = 12 -> [7,12].",
+        "(9,10): remove 10, cur = 12, skip.",
+        "(12,12): remove 12, cur = 0 -> [12,0].",
+        "(15,-10): add 10, cur = 10 -> [15,10].",
+        "(19,-8): add 8, cur = 10, skip.",
+        "(20,10): remove 10, cur = 8 -> [20,8].",
+        "(24,8): remove 8, cur = 0 -> [24,0]. Done."
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Touching buildings with the same height ([0,2,3],[2,5,3]): start sorted before end so no dip to 0 is recorded.",
+        "Several buildings starting at the same x: the tallest is processed first, so only one point appears.",
+        "Duplicate identical buildings: counts in the TreeMap handle them.",
+        "Heights up to 2^31 - 1: use Integer.compare instead of subtraction in the comparator."
+      ],
+      "takeaway": "Sweep line plus an ordered multiset (TreeMap of counts or a max heap) for 'current max among active intervals' problems."
+    }
+  ]
+}

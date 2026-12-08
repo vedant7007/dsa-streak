@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-08",
+  "problems": {
+    "minimum-average-difference": {
+      "folder": "01-minimum-average-difference",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-depth-of-binary-tree": {
+      "folder": "02-minimum-depth-of-binary-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-k-closest-elements": {
+      "folder": "03-find-k-closest-elements",
+      "verdict": null,
+      "attempts": 0
+    },
+    "redundant-connection": {
+      "folder": "04-redundant-connection",
+      "verdict": null,
+      "attempts": 0
+    },
+    "the-skyline-problem": {
+      "folder": "05-the-skyline-problem",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

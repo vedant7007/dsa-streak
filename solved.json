@@ -1738,6 +1738,75 @@
         "Matrix"
       ],
       "date": "2026-12-07"
+    },
+    {
+      "slug": "minimum-average-difference",
+      "id": 2256,
+      "title": "Minimum Average Difference",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-08"
+    },
+    {
+      "slug": "minimum-depth-of-binary-tree",
+      "id": 111,
+      "title": "Minimum Depth of Binary Tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-08"
+    },
+    {
+      "slug": "find-k-closest-elements",
+      "id": 658,
+      "title": "Find K Closest Elements",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Binary Search",
+        "Sliding Window",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-08"
+    },
+    {
+      "slug": "redundant-connection",
+      "id": 684,
+      "title": "Redundant Connection",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "date": "2026-12-08"
+    },
+    {
+      "slug": "the-skyline-problem",
+      "id": 218,
+      "title": "The Skyline Problem",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Sweep Line",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Ordered Set"
+      ],
+      "date": "2026-12-08"
     }
   ]
 }
