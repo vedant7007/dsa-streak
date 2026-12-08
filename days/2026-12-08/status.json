@@ -3,28 +3,44 @@
   "problems": {
     "minimum-average-difference": {
       "folder": "01-minimum-average-difference",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:06",
+      "runtime": "7 ms",
+      "memory": "92.52 MB"
     },
     "minimum-depth-of-binary-tree": {
       "folder": "02-minimum-depth-of-binary-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:07",
+      "runtime": "2 ms",
+      "memory": "81.39 MB"
     },
     "find-k-closest-elements": {
       "folder": "03-find-k-closest-elements",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:08",
+      "runtime": "5 ms",
+      "memory": "47.08 MB"
     },
     "redundant-connection": {
       "folder": "04-redundant-connection",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:08",
+      "runtime": "1 ms",
+      "memory": "44.68 MB"
     },
     "the-skyline-problem": {
       "folder": "05-the-skyline-problem",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:09",
+      "runtime": "32 ms",
+      "memory": "52.90 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
