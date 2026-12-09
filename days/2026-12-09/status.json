@@ -3,28 +3,44 @@
   "problems": {
     "match-substring-after-replacement": {
       "folder": "01-match-substring-after-replacement",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:06",
+      "runtime": "104 ms",
+      "memory": "46.56 MB"
     },
     "remove-duplicates-from-sorted-list": {
       "folder": "02-remove-duplicates-from-sorted-list",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:06",
+      "runtime": "1 ms",
+      "memory": "45.04 MB"
     },
     "jump-game-ii": {
       "folder": "03-jump-game-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:07",
+      "runtime": "2 ms",
+      "memory": "46.46 MB"
     },
     "replace-words": {
       "folder": "04-replace-words",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:07",
+      "runtime": "11 ms",
+      "memory": "62.18 MB"
     },
     "burst-balloons": {
       "folder": "05-burst-balloons",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:08",
+      "runtime": "49 ms",
+      "memory": "44.06 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
