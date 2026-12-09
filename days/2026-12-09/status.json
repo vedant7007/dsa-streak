@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-09",
+  "problems": {
+    "match-substring-after-replacement": {
+      "folder": "01-match-substring-after-replacement",
+      "verdict": null,
+      "attempts": 0
+    },
+    "remove-duplicates-from-sorted-list": {
+      "folder": "02-remove-duplicates-from-sorted-list",
+      "verdict": null,
+      "attempts": 0
+    },
+    "jump-game-ii": {
+      "folder": "03-jump-game-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "replace-words": {
+      "folder": "04-replace-words",
+      "verdict": null,
+      "attempts": 0
+    },
+    "burst-balloons": {
+      "folder": "05-burst-balloons",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

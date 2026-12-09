@@ -1807,6 +1807,65 @@
         "Ordered Set"
       ],
       "date": "2026-12-08"
+    },
+    {
+      "slug": "match-substring-after-replacement",
+      "id": 2301,
+      "title": "Match Substring After Replacement",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "String Matching"
+      ],
+      "date": "2026-12-09"
+    },
+    {
+      "slug": "remove-duplicates-from-sorted-list",
+      "id": 83,
+      "title": "Remove Duplicates from Sorted List",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List"
+      ],
+      "date": "2026-12-09"
+    },
+    {
+      "slug": "jump-game-ii",
+      "id": 45,
+      "title": "Jump Game II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "date": "2026-12-09"
+    },
+    {
+      "slug": "replace-words",
+      "id": 648,
+      "title": "Replace Words",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Trie"
+      ],
+      "date": "2026-12-09"
+    },
+    {
+      "slug": "burst-balloons",
+      "id": 312,
+      "title": "Burst Balloons",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-09"
     }
   ]
 }

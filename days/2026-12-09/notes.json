@@ -1,0 +1,277 @@
+{
+  "date": "2026-12-09",
+  "problems": [
+    {
+      "folder": "01-match-substring-after-replacement",
+      "id": 2301,
+      "title": "Match Substring After Replacement",
+      "slug": "match-substring-after-replacement",
+      "difficulty": "Hard",
+      "potd": true,
+      "problem": "You get a string s, a shorter string sub and a list of allowed replacements [old, new]. Each character of sub may be replaced at most once, and only using an allowed pair. Return true if some window of s of length sub.length() can be matched by sub after these replacements.",
+      "examples": [
+        {
+          "input": "s = \"fool3e7bar\", sub = \"leet\", mappings = [[\"e\",\"3\"],[\"t\",\"7\"],[\"t\",\"8\"]]",
+          "output": "true",
+          "explanation": "Replace the first e with 3 and t with 7. Now sub = \"l3e7\", which is a substring of s."
+        },
+        {
+          "input": "s = \"fooleetbar\", sub = \"f00l\", mappings = [[\"o\",\"0\"]]",
+          "output": "false",
+          "explanation": "\"f00l\" is not in s and the mapping only goes o to 0, never 0 to o."
+        },
+        {
+          "input": "s = \"Fool33tbaR\", sub = \"leetd\", mappings = [[\"e\",\"3\"],[\"t\",\"7\"],[\"t\",\"8\"],[\"d\",\"b\"],[\"p\",\"b\"]]",
+          "output": "true",
+          "explanation": "Replace both e with 3 and d with b to get \"l33tb\", which is in s."
+        }
+      ],
+      "intuition": "Since each character of sub is replaced at most once and independently, sub[j] can match s[i+j] if they are equal or if (sub[j], s[i+j]) is an allowed mapping. So we just need a fast way to ask 'can a become b?' and then try every starting window. A 128 x 128 boolean table answers that in O(1), and with lengths up to 5000 the window check is fast enough.",
+      "approach": [
+        "Build boolean ok[128][128]; for each mapping [a, b] set ok[a][b] = true.",
+        "For every start i where i + m <= n, walk j from 0 to m - 1.",
+        "Let a = sub[j] and b = s[i + j]. If a != b and ok[a][b] is false, break.",
+        "If j reached m, every character matched, so return true.",
+        "If no window works, return false."
+      ],
+      "dryRun": [
+        "n = 10, m = 4. ok['e']['3'], ok['t']['7'], ok['t']['8'] are true.",
+        "i = 0: a = 'l', b = 'f', not equal and no mapping, break with j = 0.",
+        "i = 1 and i = 2: 'l' vs 'o', break immediately.",
+        "i = 3: 'l' vs 'l' equal, j = 1. 'e' vs '3', ok['e']['3'] true, j = 2.",
+        "'e' vs 'e' equal, j = 3. 't' vs '7', ok['t']['7'] true, j = 4.",
+        "j == m, so return true."
+      ],
+      "complexity": {
+        "time": "O(n * m + k) where k = mappings.length (worst case 5000 * 5000, fine in practice)",
+        "space": "O(1) (fixed 128 x 128 table)"
+      },
+      "edgeCases": [
+        "sub has the same length as s: only one window, i = 0.",
+        "No mappings: plain substring check.",
+        "Mappings are one way: [o,0] does not allow 0 to become o.",
+        "Uppercase and lowercase are different characters."
+      ],
+      "takeaway": "When each position can be transformed independently, turn the rules into an O(1) lookup table and do a sliding window compare.",
+      "link": "https://leetcode.com/problems/match-substring-after-replacement/",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "String Matching"
+      ]
+    },
+    {
+      "folder": "02-remove-duplicates-from-sorted-list",
+      "id": 83,
+      "title": "Remove Duplicates from Sorted List",
+      "slug": "remove-duplicates-from-sorted-list",
+      "difficulty": "Easy",
+      "potd": false,
+      "problem": "Given the head of a sorted linked list, delete nodes so that every value appears only once, and return the head.",
+      "examples": [
+        {
+          "input": "head = [1,1,2]",
+          "output": "[1,2]",
+          "explanation": "The second 1 is removed."
+        },
+        {
+          "input": "head = [1,1,2,3,3]",
+          "output": "[1,2,3]",
+          "explanation": "One 1 and one 3 are removed."
+        }
+      ],
+      "intuition": "The list is sorted, so equal values sit next to each other. Standing at a node, if the next node has the same value we just skip it by relinking. We only move forward when the next value is different, so a long run of duplicates gets removed one by one.",
+      "approach": [
+        "Set cur = head.",
+        "While cur and cur.next are not null:",
+        "If cur.val == cur.next.val, set cur.next = cur.next.next (do not move cur).",
+        "Otherwise move cur = cur.next.",
+        "Return head."
+      ],
+      "dryRun": [
+        "List 1 -> 1 -> 2, cur = first 1.",
+        "cur.val 1 == cur.next.val 1, so cur.next = node 2. List is 1 -> 2.",
+        "cur.val 1 != 2, cur moves to node 2.",
+        "cur.next is null, loop ends. Return 1 -> 2."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Empty list: head is null, return null.",
+        "Single node: loop never runs.",
+        "All values equal: ends with one node.",
+        "Negative values work the same."
+      ],
+      "takeaway": "Sorted list duplicates: compare with next and relink, move forward only when values differ.",
+      "link": "https://leetcode.com/problems/remove-duplicates-from-sorted-list/",
+      "tags": [
+        "Linked List"
+      ]
+    },
+    {
+      "folder": "03-jump-game-ii",
+      "id": 45,
+      "title": "Jump Game II",
+      "slug": "jump-game-ii",
+      "difficulty": "Medium",
+      "potd": false,
+      "problem": "Each nums[i] is the maximum jump length from index i. Starting at index 0, return the minimum number of jumps to reach the last index. Reaching it is always possible.",
+      "examples": [
+        {
+          "input": "nums = [2,3,1,1,4]",
+          "output": "2",
+          "explanation": "Jump 1 step from index 0 to 1, then 3 steps to the last index."
+        },
+        {
+          "input": "nums = [2,3,0,1,4]",
+          "output": "2",
+          "explanation": "Same path: 0 to 1, then 1 to 4."
+        }
+      ],
+      "intuition": "Think of it like BFS levels. With ans jumps you can reach every index up to end. While scanning that range, track far, the furthest index reachable with one more jump. When i hits end, the current level is finished, so we must take another jump and the new level goes up to far. Greedy works because extending the reach as far as possible never hurts.",
+      "approach": [
+        "ans = 0, end = 0, far = 0.",
+        "Loop i from 0 to n - 2 (we never need to jump from the last index).",
+        "far = max(far, i + nums[i]).",
+        "If i == end: ans++, end = far.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [2,3,1,1,4], n = 5.",
+        "i = 0: far = 2. i == end (0), so ans = 1, end = 2.",
+        "i = 1: far = max(2, 4) = 4.",
+        "i = 2: far = max(4, 3) = 4. i == end (2), so ans = 2, end = 4.",
+        "i = 3: far stays 4. Loop stops before i = 4. Return 2."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element: loop does not run, answer 0.",
+        "All ones: answer n - 1.",
+        "First value already reaches the end: answer 1.",
+        "Zeros inside the array are fine since reaching the end is guaranteed."
+      ],
+      "takeaway": "Minimum jumps = BFS by levels on an array; track current level end and furthest reach.",
+      "link": "https://leetcode.com/problems/jump-game-ii/",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ]
+    },
+    {
+      "folder": "04-replace-words",
+      "id": 648,
+      "title": "Replace Words",
+      "slug": "replace-words",
+      "difficulty": "Medium",
+      "potd": false,
+      "problem": "You get a list of roots and a sentence. Replace every word that starts with some root by the shortest such root, and return the new sentence.",
+      "examples": [
+        {
+          "input": "dictionary = [\"cat\",\"bat\",\"rat\"], sentence = \"the cattle was rattled by the battery\"",
+          "output": "\"the cat was rat by the bat\"",
+          "explanation": "cattle starts with cat, rattled with rat, battery with bat."
+        },
+        {
+          "input": "dictionary = [\"a\",\"b\",\"c\"], sentence = \"aadsfasf absbs bbab cadsfafs\"",
+          "output": "\"a a b c\"",
+          "explanation": "Every word starts with a single letter root."
+        }
+      ],
+      "intuition": "We need the shortest root that is a prefix of a word. A trie stores all roots by shared prefixes, so we walk the word letter by letter down the trie and stop the moment we hit a node marked as the end of a root. That first end we meet is the shortest root.",
+      "approach": [
+        "Insert every root into a trie (26 children per node, end flag at the last letter).",
+        "Split the sentence by spaces.",
+        "For each word, walk the trie from root while the next letter exists and the current node is not an end.",
+        "If we stopped on an end node, append word.substring(0, i); otherwise append the whole word.",
+        "Join with single spaces using a StringBuilder."
+      ],
+      "dryRun": [
+        "Trie holds cat, bat, rat.",
+        "\"the\": cur.ch['t'] is null, stop at i = 0, cur.end false, append \"the\".",
+        "\"cattle\": go c, a, t. Now i = 3 and cur.end is true, stop. Append \"cat\".",
+        "\"was\": no 'w' child, append \"was\".",
+        "\"rattled\": r, a, t, i = 3, end, append \"rat\".",
+        "\"by\": 'b' exists (i = 1) but no 'y' child under b, cur.end false, append \"by\".",
+        "\"the\" again, then \"battery\" gives \"bat\". Result: \"the cat was rat by the bat\"."
+      ],
+      "complexity": {
+        "time": "O(D + S) where D = total letters in dictionary and S = sentence length",
+        "space": "O(D) for the trie"
+      },
+      "edgeCases": [
+        "Word shorter than every root: stays unchanged.",
+        "Roots that are prefixes of each other (a, aa): the shortest wins because we stop at the first end.",
+        "Word exactly equal to a root.",
+        "Duplicate roots in the dictionary."
+      ],
+      "takeaway": "Shortest prefix lookup for many words: build a trie and stop at the first end marker.",
+      "link": "https://leetcode.com/problems/replace-words/",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Trie"
+      ]
+    },
+    {
+      "folder": "05-burst-balloons",
+      "id": 312,
+      "title": "Burst Balloons",
+      "slug": "burst-balloons",
+      "difficulty": "Hard",
+      "potd": false,
+      "problem": "Bursting balloon i gives nums[i-1] * nums[i] * nums[i+1] coins using the current neighbours (outside the array counts as 1). Burst all balloons in the best order and return the maximum coins.",
+      "examples": [
+        {
+          "input": "nums = [3,1,5,8]",
+          "output": "167",
+          "explanation": "[3,1,5,8] -> [3,5,8] -> [3,8] -> [8] -> [], coins = 3*1*5 + 3*5*8 + 1*3*8 + 1*8*1 = 167."
+        },
+        {
+          "input": "nums = [1,5]",
+          "output": "10",
+          "explanation": "Burst 1 first (1*1*5 = 5) then 5 (1*5*1 = 5)."
+        }
+      ],
+      "intuition": "Choosing which balloon to burst first is messy because neighbours keep changing. Flip it: pick the balloon k that is burst LAST inside an open range (l, r). When k goes last, its neighbours are exactly a[l] and a[r], and the left part (l, k) and right part (k, r) are independent. Padding the array with 1 at both ends makes the borders simple.",
+      "approach": [
+        "Build a = [1, nums..., 1] of size n + 2.",
+        "dp[l][r] = max coins from bursting every balloon strictly between l and r.",
+        "For len from 2 to n + 1 and every l with r = l + len:",
+        "Try every k in (l, r): dp[l][r] = max(dp[l][k] + dp[k][r] + a[l] * a[k] * a[r]).",
+        "Answer is dp[0][n + 1]."
+      ],
+      "dryRun": [
+        "a = [1,3,1,5,8,1], n = 4.",
+        "len 2: dp[0][2] = 1*3*1 = 3, dp[1][3] = 3*1*5 = 15, dp[2][4] = 1*5*8 = 40, dp[3][5] = 5*8*1 = 40.",
+        "len 3: dp[0][3] = 30 (k = 1: 0 + 15 + 15), dp[1][4] = 135 (k = 3: 15 + 0 + 120), dp[2][5] = 48 (k = 4: 40 + 8).",
+        "len 4: dp[0][4] = 159 (k = 1: 135 + 24), dp[1][5] = 159 (k = 4: 135 + 24).",
+        "len 5: dp[0][5], k = 4: dp[0][4] + dp[4][5] + 1*8*1 = 159 + 0 + 8 = 167. Other k give 162, 52, 75.",
+        "Return dp[0][5] = 167."
+      ],
+      "complexity": {
+        "time": "O(n^3)",
+        "space": "O(n^2)"
+      },
+      "edgeCases": [
+        "Single balloon: answer is its value (1 * x * 1).",
+        "Zeros: they give 0 coins but still change neighbours.",
+        "All equal values.",
+        "n = 300 runs about 4.5 million steps, fast enough."
+      ],
+      "takeaway": "Interval DP: when order matters and neighbours change, think about which element is chosen LAST in the interval.",
+      "link": "https://leetcode.com/problems/burst-balloons/",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ]
+    }
+  ]
+}
