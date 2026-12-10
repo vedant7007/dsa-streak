@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-10",
+  "problems": {
+    "replace-elements-in-an-array": {
+      "folder": "01-replace-elements-in-an-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "search-insert-position": {
+      "folder": "02-search-insert-position",
+      "verdict": null,
+      "attempts": 0
+    },
+    "car-fleet": {
+      "folder": "03-car-fleet",
+      "verdict": null,
+      "attempts": 0
+    },
+    "validate-binary-search-tree": {
+      "folder": "04-validate-binary-search-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "trapping-rain-water-ii": {
+      "folder": "05-trapping-rain-water-ii",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

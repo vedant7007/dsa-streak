@@ -1866,6 +1866,68 @@
         "Dynamic Programming"
       ],
       "date": "2026-12-09"
+    },
+    {
+      "slug": "replace-elements-in-an-array",
+      "id": 2295,
+      "title": "Replace Elements in an Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Simulation"
+      ],
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "search-insert-position",
+      "id": 35,
+      "title": "Search Insert Position",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "car-fleet",
+      "id": 853,
+      "title": "Car Fleet",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack",
+        "Sorting",
+        "Monotonic Stack"
+      ],
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "validate-binary-search-tree",
+      "id": 98,
+      "title": "Validate Binary Search Tree",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "date": "2026-12-10"
+    },
+    {
+      "slug": "trapping-rain-water-ii",
+      "id": 407,
+      "title": "Trapping Rain Water II",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Breadth-First Search",
+        "Heap (Priority Queue)",
+        "Matrix"
+      ],
+      "date": "2026-12-10"
     }
   ]
 }

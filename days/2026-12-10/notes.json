@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-10",
+  "problems": [
+    {
+      "folder": "01-replace-elements-in-an-array",
+      "id": 2295,
+      "title": "Replace Elements in an Array",
+      "slug": "replace-elements-in-an-array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Simulation"
+      ],
+      "potd": true,
+      "problem": "You have an array nums of distinct positive numbers. Each operation [a, b] says: find the value a in the array and overwrite it with b (b is guaranteed not to be in the array yet). Return the array after all operations.",
+      "examples": [
+        {
+          "input": "nums = [1,2,4,6], operations = [[1,3],[4,7],[6,1]]",
+          "output": "[3,2,7,1]",
+          "explanation": "1 becomes 3, then 4 becomes 7, then 6 becomes 1."
+        },
+        {
+          "input": "nums = [1,2], operations = [[1,3],[2,1],[3,2]]",
+          "output": "[2,1]",
+          "explanation": "[1,2] -> [3,2] -> [3,1] -> [2,1]. Note 1 is reused after it left the array."
+        }
+      ],
+      "intuition": "Scanning the array for every operation is O(n*m), up to 10^10. Since all values stay distinct, each value sits at exactly one index, so a HashMap from value to index finds the position in O(1). After replacing, we just move that index from the old key to the new key.",
+      "approach": [
+        "Build map: value -> index for every element of nums.",
+        "For each operation op = [a, b]: i = map.remove(a) gives the index of a and deletes the old key.",
+        "Write nums[i] = b.",
+        "Store map.put(b, i) so later operations can find b.",
+        "Return nums."
+      ],
+      "dryRun": [
+        "map = {1:0, 2:1, 4:2, 6:3}.",
+        "op [1,3]: i = map.remove(1) = 0, nums = [3,2,4,6], map gets 3 -> 0.",
+        "op [4,7]: i = map.remove(4) = 2, nums = [3,2,7,6], map gets 7 -> 2.",
+        "op [6,1]: i = map.remove(6) = 3, nums = [3,2,7,1], map gets 1 -> 3.",
+        "Return [3,2,7,1]."
+      ],
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "A value removed earlier can come back later (Example 2), which is why we remove the old key instead of leaving it.",
+        "Single element array with a chain of operations.",
+        "Values up to 10^6: an int[1000001] index array also works instead of a HashMap."
+      ],
+      "takeaway": "When you repeatedly need 'where is value x?' in an array of distinct values, keep a value -> index map and update it on every change.",
+      "link": "https://leetcode.com/problems/replace-elements-in-an-array/"
+    },
+    {
+      "folder": "02-search-insert-position",
+      "id": 35,
+      "title": "Search Insert Position",
+      "slug": "search-insert-position",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "Given a sorted array of distinct numbers and a target, return the index of the target if it is present, otherwise the index where it would go to keep the array sorted. Must run in O(log n).",
+      "examples": [
+        {
+          "input": "nums = [1,3,5,6], target = 5",
+          "output": "2",
+          "explanation": "5 is at index 2."
+        },
+        {
+          "input": "nums = [1,3,5,6], target = 2",
+          "output": "1",
+          "explanation": "2 would go between 1 and 3."
+        },
+        {
+          "input": "nums = [1,3,5,6], target = 7",
+          "output": "4",
+          "explanation": "7 is bigger than everything, so it goes at the end."
+        }
+      ],
+      "intuition": "Both answers are the same thing: the first index whose value is >= target (lower bound). Binary search on the half-open range [l, r) keeps the invariant that the answer is always inside it, and r = nums.length handles the 'insert at end' case for free.",
+      "approach": [
+        "Set l = 0, r = nums.length (r is one past the end).",
+        "While l < r: mid = l + (r - l) / 2.",
+        "If nums[mid] < target, the answer is to the right: l = mid + 1.",
+        "Else nums[mid] >= target could be the answer: r = mid.",
+        "When l == r, return l."
+      ],
+      "dryRun": [
+        "l = 0, r = 4.",
+        "mid = 2, nums[2] = 5 is not < 5, so r = 2.",
+        "mid = 1, nums[1] = 3 < 5, so l = 2.",
+        "l == r == 2, return 2."
+      ],
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Target smaller than all elements returns 0.",
+        "Target larger than all elements returns nums.length.",
+        "Single element array.",
+        "Negative values work the same."
+      ],
+      "takeaway": "Lower bound template: l = 0, r = n, move l = mid + 1 when nums[mid] < target else r = mid. Memorise it once and reuse it everywhere.",
+      "link": "https://leetcode.com/problems/search-insert-position/"
+    },
+    {
+      "folder": "03-car-fleet",
+      "id": 853,
+      "title": "Car Fleet",
+      "slug": "car-fleet",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack",
+        "Sorting",
+        "Monotonic Stack"
+      ],
+      "potd": false,
+      "problem": "Cars are on a one-lane road heading to mile target. A car cannot overtake; if it catches the car ahead it slows down and they move together as one fleet. Count how many fleets reach the target.",
+      "examples": [
+        {
+          "input": "target = 12, position = [10,8,0,5,3], speed = [2,4,1,1,3]",
+          "output": "3",
+          "explanation": "10 and 8 meet at 12; 0 is alone; 5 and 3 meet at 6 and drive together."
+        },
+        {
+          "input": "target = 10, position = [3], speed = [3]",
+          "output": "1",
+          "explanation": "Only one car."
+        },
+        {
+          "input": "target = 100, position = [0,2,4], speed = [4,2,1]",
+          "output": "1",
+          "explanation": "0 catches 2 at mile 4, then that fleet catches the car from 4 at mile 6, so everyone becomes one fleet."
+        }
+      ],
+      "intuition": "Look at cars from the one closest to the target backwards. Each car's solo arrival time is (target - position) / speed. If a car behind would arrive no later than the fleet in front, it must catch it before the target and merge. Only a car that would arrive strictly later than the slowest fleet ahead starts a new fleet. So we just count how many times the arrival time sets a new maximum.",
+      "approach": [
+        "Sort indices idx by position, largest position first.",
+        "Keep max = arrival time of the fleet directly ahead (0 at start) and ans = 0.",
+        "For each car i in that order compute t = (target - position[i]) / speed[i] as a double.",
+        "If t > max, this car never catches up: ans++, max = t.",
+        "Otherwise it merges into the fleet ahead, do nothing.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "Order by position: 10, 8, 5, 3, 0.",
+        "Car 10: t = 2/2 = 1.0 > 0, ans = 1, max = 1.0.",
+        "Car 8: t = 4/4 = 1.0, not > 1.0, merges.",
+        "Car 5: t = 7/1 = 7.0 > 1.0, ans = 2, max = 7.0.",
+        "Car 3: t = 9/3 = 3.0, not > 7.0, merges.",
+        "Car 0: t = 12/1 = 12.0 > 7.0, ans = 3. Return 3."
+      ],
+      "complexity": {
+        "time": "O(n log n) for sorting",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Single car is 1 fleet.",
+        "Cars catching up exactly at the target still merge (t equal, not greater).",
+        "All same speed: nobody catches anybody, n fleets.",
+        "Large values: compute time as double to avoid integer division."
+      ],
+      "takeaway": "Process from the front of the line backwards and keep the 'slowest so far'; a new maximum means a new group (same idea as a monotonic stack where we only need its size).",
+      "link": "https://leetcode.com/problems/car-fleet/"
+    },
+    {
+      "folder": "04-validate-binary-search-tree",
+      "id": 98,
+      "title": "Validate Binary Search Tree",
+      "slug": "validate-binary-search-tree",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Check whether a binary tree is a valid BST: every node in the left subtree must be strictly smaller and every node in the right subtree strictly larger than the node, recursively.",
+      "examples": [
+        {
+          "input": "root = [2,1,3]",
+          "output": "true",
+          "explanation": "1 < 2 < 3."
+        },
+        {
+          "input": "root = [5,1,4,null,null,3,6]",
+          "output": "false",
+          "explanation": "The root is 5 but its right child is 4."
+        }
+      ],
+      "intuition": "Checking only parent vs child is not enough: in [5,4,6,null,null,3,7] the 3 is fine for its parent 6 but is in the right subtree of 5. Instead pass down an allowed open range (min, max). Going left tightens max to the current value, going right tightens min. Using long bounds handles node values equal to Integer.MIN_VALUE or MAX_VALUE.",
+      "approach": [
+        "Call dfs(root, Long.MIN_VALUE, Long.MAX_VALUE).",
+        "In dfs(cur, min, max): if cur is null return true.",
+        "If cur.val <= min or cur.val >= max return false.",
+        "Return dfs(cur.left, min, cur.val) && dfs(cur.right, cur.val, max)."
+      ],
+      "dryRun": [
+        "dfs(2, -inf, +inf): 2 is inside, go to children.",
+        "dfs(1, -inf, 2): 1 is inside; both children null so true.",
+        "dfs(3, 2, +inf): 3 is inside; both children null so true.",
+        "Both sides true, return true."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) recursion stack, h = tree height"
+      },
+      "edgeCases": [
+        "Duplicates are invalid (strict inequality), e.g. [2,2,2] is false.",
+        "Node values at Integer.MIN_VALUE / MAX_VALUE: long bounds avoid false negatives.",
+        "Deep grandchild violation like [5,4,6,null,null,3,7].",
+        "Single node is always valid."
+      ],
+      "takeaway": "For BST problems, carry the valid (min, max) window down the recursion, or equivalently check the inorder traversal is strictly increasing.",
+      "link": "https://leetcode.com/problems/validate-binary-search-tree/"
+    },
+    {
+      "folder": "05-trapping-rain-water-ii",
+      "id": 407,
+      "title": "Trapping Rain Water II",
+      "slug": "trapping-rain-water-ii",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Breadth-First Search",
+        "Heap (Priority Queue)",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "Given a 2D grid of block heights, compute how much water stays on top after rain. Water escapes off the edges of the grid.",
+      "examples": [
+        {
+          "input": "heightMap = [[1,4,3,1,3,2],[3,2,1,3,2,4],[2,3,3,2,3,1]]",
+          "output": "4",
+          "explanation": "Two small ponds hold 1 and 3 units."
+        },
+        {
+          "input": "heightMap = [[3,3,3,3,3],[3,2,2,2,3],[3,2,1,2,3],[3,2,2,2,3],[3,3,3,3,3]]",
+          "output": "10",
+          "explanation": "The inside is surrounded by a wall of height 3: 8 cells of height 2 hold 1 each and the center holds 2."
+        }
+      ],
+      "intuition": "The border cells can never hold water, they form the initial wall. The water level of the whole pool is decided by the lowest point of the wall, like the 1D two pointer idea. So always expand from the lowest wall cell (min-heap). Any unvisited neighbour lower than that wall fills up to the wall height, and then it becomes part of the wall with height max(wall, its own height).",
+      "approach": [
+        "If m < 3 or n < 3 return 0 (no inner cell).",
+        "Push all border cells as {height, i, j} into a min-heap pq and mark them in vis.",
+        "Pop cur (lowest wall). For each of 4 neighbours (x, y) inside the grid and not visited:",
+        "Mark vis[x][y], add max(0, cur[0] - heightMap[x][y]) to ans.",
+        "Push {max(cur[0], heightMap[x][y]), x, y} as the new wall cell.",
+        "When pq is empty return ans."
+      ],
+      "dryRun": [
+        "Border pushed; inner cells (1,1)=2, (1,2)=1, (1,3)=3, (1,4)=2 are unvisited. ans = 0.",
+        "Pop height 1 at (0,3): neighbour (1,3)=3 is higher, ans += 0, push {3,1,3}.",
+        "Pop the other 1s and the 2s: their neighbours are already visited.",
+        "Pop height 3 at (0,2): neighbour (1,2)=1, ans += 3-1 = 2, push {3,1,2}.",
+        "Pop height 3 at (1,0): neighbour (1,1)=2, ans += 1, push {3,1,1}.",
+        "Pop height 3 at (0,4): neighbour (1,4)=2, ans += 1, push {3,1,4}. ans = 4.",
+        "Remaining pops find no new cells. Return 4."
+      ],
+      "complexity": {
+        "time": "O(m*n log(m*n))",
+        "space": "O(m*n)"
+      },
+      "edgeCases": [
+        "Grid with fewer than 3 rows or columns holds nothing.",
+        "Flat grid holds 0.",
+        "A leak in the wall (a low border cell) limits the level, e.g. [[5,5,5],[5,0,2],[5,5,5]] holds 2.",
+        "200x200 bowl of walls 20000 still fits in int (about 7.8e8)."
+      ],
+      "takeaway": "Water level problems in 2D: start from the boundary and always grow from the lowest wall with a min-heap (Dijkstra style flood fill).",
+      "link": "https://leetcode.com/problems/trapping-rain-water-ii/"
+    }
+  ]
+}
