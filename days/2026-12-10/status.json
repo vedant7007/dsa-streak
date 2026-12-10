@@ -3,30 +3,45 @@
   "problems": {
     "replace-elements-in-an-array": {
       "folder": "01-replace-elements-in-an-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:07",
+      "runtime": "34 ms",
+      "memory": "142.78 MB"
     },
     "search-insert-position": {
       "folder": "02-search-insert-position",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:08",
+      "runtime": "0 ms",
+      "memory": "44.23 MB"
     },
     "car-fleet": {
       "folder": "03-car-fleet",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:09",
+      "runtime": "74 ms",
+      "memory": "95.87 MB"
     },
     "validate-binary-search-tree": {
       "folder": "04-validate-binary-search-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:09",
+      "runtime": "0 ms",
+      "memory": "43.55 MB"
     },
     "trapping-rain-water-ii": {
       "folder": "05-trapping-rain-water-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "19:10",
+      "runtime": "22 ms",
+      "memory": "46.95 MB"
     }
   },
-  "loginNeeded": true,
+  "loginNeeded": false,
   "loginNotifiedHour": 19
 }
