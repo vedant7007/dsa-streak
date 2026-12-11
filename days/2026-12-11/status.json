@@ -3,29 +3,45 @@
   "problems": {
     "subsequence-after-one-replacement": {
       "folder": "01-subsequence-after-one-replacement",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "18 ms",
+      "memory": "48.02 MB",
+      "submittedAt": "2026-12-11 19:01"
     },
     "flood-fill": {
       "folder": "02-flood-fill",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "1 ms",
+      "memory": "46.12 MB",
+      "submittedAt": "2026-12-11 19:02"
     },
     "subsets-ii": {
       "folder": "03-subsets-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "3 ms",
+      "memory": "44.62 MB",
+      "submittedAt": "2026-12-11 19:02"
     },
     "hand-of-straights": {
       "folder": "04-hand-of-straights",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "56 ms",
+      "memory": "47.98 MB",
+      "submittedAt": "2026-12-11 19:03"
     },
     "regular-expression-matching": {
       "folder": "05-regular-expression-matching",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "2 ms",
+      "memory": "42.94 MB",
+      "submittedAt": "2026-12-11 19:03"
     }
   },
-  "browserPickNeeded": true
+  "browserPickNeeded": false,
+  "loginNeeded": false
 }
