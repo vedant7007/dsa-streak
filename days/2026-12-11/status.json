@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-11",
+  "problems": {
+    "subsequence-after-one-replacement": {
+      "folder": "01-subsequence-after-one-replacement",
+      "verdict": null,
+      "attempts": 0
+    },
+    "flood-fill": {
+      "folder": "02-flood-fill",
+      "verdict": null,
+      "attempts": 0
+    },
+    "subsets-ii": {
+      "folder": "03-subsets-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "hand-of-straights": {
+      "folder": "04-hand-of-straights",
+      "verdict": null,
+      "attempts": 0
+    },
+    "regular-expression-matching": {
+      "folder": "05-regular-expression-matching",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

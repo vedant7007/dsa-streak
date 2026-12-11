@@ -1928,6 +1928,67 @@
         "Matrix"
       ],
       "date": "2026-12-10"
+    },
+    {
+      "slug": "subsequence-after-one-replacement",
+      "id": 3983,
+      "title": "Subsequence After One Replacement",
+      "difficulty": "Medium",
+      "tags": [
+        "Two Pointers",
+        "String"
+      ],
+      "date": "2026-12-11"
+    },
+    {
+      "slug": "flood-fill",
+      "id": 733,
+      "title": "Flood Fill",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Matrix"
+      ],
+      "date": "2026-12-11"
+    },
+    {
+      "slug": "subsets-ii",
+      "id": 90,
+      "title": "Subsets II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-11"
+    },
+    {
+      "slug": "hand-of-straights",
+      "id": 846,
+      "title": "Hand of Straights",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Greedy",
+        "Sorting"
+      ],
+      "date": "2026-12-11"
+    },
+    {
+      "slug": "regular-expression-matching",
+      "id": 10,
+      "title": "Regular Expression Matching",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Recursion"
+      ],
+      "date": "2026-12-11"
     }
   ]
 }

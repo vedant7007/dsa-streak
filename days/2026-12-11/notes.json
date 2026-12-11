@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-11",
+  "problems": [
+    {
+      "folder": "01-subsequence-after-one-replacement",
+      "id": 3983,
+      "title": "Subsequence After One Replacement",
+      "slug": "subsequence-after-one-replacement",
+      "difficulty": "Medium",
+      "tags": [
+        "Two Pointers",
+        "String"
+      ],
+      "potd": true,
+      "problem": "You get two lowercase strings s and t. You may change at most one character of s to any letter. Return true if, after that, s can be a subsequence of t (its characters appear in t in the same order, not necessarily next to each other).",
+      "examples": [
+        {
+          "input": "s = \"cat\", t = \"chat\"",
+          "output": "true",
+          "explanation": "Replace s[1] from 'a' to 'h' to get \"cht\", which is a subsequence of \"chat\" (in fact \"cat\" already is one too)."
+        },
+        {
+          "input": "s = \"plane\", t = \"apple\"",
+          "output": "false",
+          "explanation": "'p', 'l' and 'e' can be matched, but the rest cannot be matched in order, and no single replacement fixes it."
+        }
+      ],
+      "intuition": "If we replace s[i], then s[0..i-1] must match greedily in some prefix of t, s[i+1..n-1] must match greedily in some suffix of t, and there must be at least one spare character of t in between for the replaced s[i]. Greedy matching from the left gives the shortest prefix of t used (pre), greedy matching from the right gives the latest possible start of the suffix (suf). So for each i we just check pre[i] < suf[i+1].",
+      "approach": [
+        "If s is longer than t, return false.",
+        "Build pre: pre[i] = how many chars of t are used to greedily match s[0..i-1]; use m+1 to mean impossible.",
+        "If pre[n] <= m, s is already a subsequence, return true.",
+        "Build suf from the right: suf[i] = index in t where greedy matching of s[i..n-1] starts (suf[n] = m, -1 means impossible).",
+        "For each i, if the left part fits (pre[i] <= m), the right part fits (suf[i+1] >= 0) and pre[i] < suf[i+1], there is a free slot for s[i]: return true.",
+        "Otherwise return false."
+      ],
+      "dryRun": [
+        "Example 1: s = \"cat\", t = \"chat\", n = 3, m = 4.",
+        "i=0 'c': t[0]='c' matches, j=1, pre[1]=1.",
+        "i=1 'a': t[1]='h' skip, t[2]='a' matches, j=3, pre[2]=3.",
+        "i=2 't': t[3]='t' matches, j=4, pre[3]=4.",
+        "pre[n]=4 <= m=4, so s is already a subsequence: return true.",
+        "Extra (Example 2): s=\"plane\", t=\"apple\". pre = [0,2,4,6,6,6], so pre[5]=6 > 5. suf = [-1,-1,-1,-1,4,5]. For every i either pre[i] > m or suf[i+1] = -1, so return false."
+      ],
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "s longer than t: impossible.",
+        "s already a subsequence: no replacement needed.",
+        "Single character s: always true since t is non-empty (replace it with t[0]).",
+        "Replacing the first or last character: pre[0]=0 and suf[n]=m handle the boundaries."
+      ],
+      "takeaway": "\"Fix one position\" on subsequence problems: precompute greedy prefix match from the left and suffix match from the right, then check each split point in O(1).",
+      "link": "https://leetcode.com/problems/subsequence-after-one-replacement/"
+    },
+    {
+      "folder": "02-flood-fill",
+      "id": 733,
+      "title": "Flood Fill",
+      "slug": "flood-fill",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "Given an image as a 2D grid of colors, a starting pixel (sr, sc) and a new color, recolor the starting pixel and every pixel connected to it (up, down, left, right) that has the same original color. Return the image.",
+      "examples": [
+        {
+          "input": "image = [[1,1,1],[1,1,0],[1,0,1]], sr = 1, sc = 1, color = 2",
+          "output": "[[2,2,2],[2,2,0],[2,0,1]]",
+          "explanation": "All pixels connected to (1,1) with the same color 1 become 2. The bottom right corner is not colored because it is not 4-directionally connected to the start."
+        },
+        {
+          "input": "image = [[0,0,0],[0,0,0]], sr = 0, sc = 0, color = 0",
+          "output": "[[0,0,0],[0,0,0]]",
+          "explanation": "The starting pixel already has color 0, so nothing changes."
+        }
+      ],
+      "intuition": "The region to recolor is exactly the connected component of the start pixel among cells with the old color. A DFS that stops at out-of-bounds cells or cells of a different color visits exactly that component. Repainting a cell immediately also marks it visited.",
+      "approach": [
+        "Save old = image[sr][sc].",
+        "If old equals the new color, return the image as is (otherwise DFS would loop forever).",
+        "dfs(i, j): return if out of bounds or g[i][j] != old.",
+        "Paint g[i][j] = c, then call dfs on the 4 neighbours.",
+        "Return the image."
+      ],
+      "dryRun": [
+        "old = image[1][1] = 1, color = 2, so we call dfs(1,1).",
+        "dfs(1,1): paint 2. Go down to (2,1): value 0, return.",
+        "Go up to (0,1): paint 2. From there (1,1) is now 2 so return, (-1,1) out, (0,2) paint 2 (its neighbours (1,2)=0 and others stop), (0,0) paint 2.",
+        "From (0,0): down (1,0) paint 2, then (2,0) paint 2; their other neighbours are out of bounds, 0, or already 2.",
+        "Back in dfs(1,1): right (1,2) is 0, left (1,0) already 2.",
+        "Final image: [[2,2,2],[2,2,0],[2,0,1]]. (2,2) stays 1 because it is only diagonally connected."
+      ],
+      "complexity": {
+        "time": "O(m * n)",
+        "space": "O(m * n) recursion stack in the worst case"
+      },
+      "edgeCases": [
+        "New color equals old color: return immediately.",
+        "1x1 image.",
+        "Whole image one color: everything gets painted.",
+        "Diagonal neighbours do not count."
+      ],
+      "takeaway": "Grid connected component = DFS/BFS with in-place marking; always guard the case where the mark equals the original value.",
+      "link": "https://leetcode.com/problems/flood-fill/"
+    },
+    {
+      "folder": "03-subsets-ii",
+      "id": 90,
+      "title": "Subsets II",
+      "slug": "subsets-ii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking",
+        "Bit Manipulation"
+      ],
+      "potd": false,
+      "problem": "Given an array that may contain duplicates, return all possible subsets (the power set) without any duplicate subsets. Any order is fine.",
+      "examples": [
+        {
+          "input": "nums = [1,2,2]",
+          "output": "[[],[1],[1,2],[1,2,2],[2],[2,2]]",
+          "explanation": "Every distinct subset appears exactly once."
+        },
+        {
+          "input": "nums = [0]",
+          "output": "[[],[0]]",
+          "explanation": "Empty set and the single element."
+        }
+      ],
+      "intuition": "Sort first so equal values sit together. In the backtracking loop, at each depth we choose which value comes next. Picking the second copy of a value at the same depth would build exactly the same subsets as picking the first copy, so we skip a[i] when i > st and a[i] == a[i-1].",
+      "approach": [
+        "Sort nums.",
+        "go(st, cur): add a copy of cur to res (every node of the recursion is a subset).",
+        "Loop i from st to n-1; skip if i > st and a[i] == a[i-1].",
+        "Add a[i], recurse with go(i + 1, cur), then remove it (backtrack).",
+        "Return res."
+      ],
+      "dryRun": [
+        "Sorted a = [1,2,2]. go(0, []) adds [].",
+        "i=0: cur=[1], go(1) adds [1]. Inside, i=1: cur=[1,2], go(2) adds [1,2]; i=2: cur=[1,2,2], go(3) adds [1,2,2]. Back in go(1): i=2 is skipped since a[2]==a[1] and i > st.",
+        "Back in go(0): i=1: cur=[2], go(2) adds [2]; i=2: cur=[2,2], adds [2,2].",
+        "Back in go(0): i=2 skipped (a[2]==a[1], i > st=0).",
+        "res = [[],[1],[1,2],[1,2,2],[2],[2,2]]."
+      ],
+      "complexity": {
+        "time": "O(n * 2^n)",
+        "space": "O(n) recursion besides the output"
+      },
+      "edgeCases": [
+        "Single element.",
+        "All elements equal: answer has n+1 subsets.",
+        "Negative numbers: sorting handles them.",
+        "Max n = 10: at most 1024 subsets."
+      ],
+      "takeaway": "Duplicates in backtracking: sort, then skip a[i] == a[i-1] when i > start, so each value is chosen at most once per depth.",
+      "link": "https://leetcode.com/problems/subsets-ii/"
+    },
+    {
+      "folder": "04-hand-of-straights",
+      "id": 846,
+      "title": "Hand of Straights",
+      "slug": "hand-of-straights",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Greedy",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Alice has cards with values in hand. Can she split all of them into groups of size groupSize where each group is groupSize consecutive values?",
+      "examples": [
+        {
+          "input": "hand = [1,2,3,6,2,3,4,7,8], groupSize = 3",
+          "output": "true",
+          "explanation": "Rearranged as [1,2,3],[2,3,4],[6,7,8]."
+        },
+        {
+          "input": "hand = [1,2,3,4,5], groupSize = 4",
+          "output": "false",
+          "explanation": "The hand cannot be split into groups of 4."
+        }
+      ],
+      "intuition": "The smallest card left must be the start of some group, because nothing smaller exists to come before it. So greedily start a group at the smallest remaining value and take the next groupSize - 1 consecutive values. If any is missing, it is impossible.",
+      "approach": [
+        "If hand.length is not divisible by groupSize, return false.",
+        "Count each value in a TreeMap (sorted keys).",
+        "While the map is not empty: st = smallest key.",
+        "For x from st to st + groupSize - 1: if x is missing return false, else decrease its count (remove at zero).",
+        "Return true when the map empties."
+      ],
+      "dryRun": [
+        "9 % 3 == 0. map = {1:1, 2:2, 3:2, 4:1, 6:1, 7:1, 8:1}.",
+        "st=1: take 1,2,3 -> map = {2:1, 3:1, 4:1, 6:1, 7:1, 8:1}.",
+        "st=2: take 2,3,4 -> map = {6:1, 7:1, 8:1}.",
+        "st=6: take 6,7,8 -> map empty.",
+        "Return true."
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Length not divisible by groupSize.",
+        "groupSize = 1: always true.",
+        "Many duplicates of the same value.",
+        "Big gaps like [0, 1000000000]."
+      ],
+      "takeaway": "When grouping into consecutive runs, the smallest remaining element is forced to start a run: sorted map + greedy.",
+      "link": "https://leetcode.com/problems/hand-of-straights/"
+    },
+    {
+      "folder": "05-regular-expression-matching",
+      "id": 10,
+      "title": "Regular Expression Matching",
+      "slug": "regular-expression-matching",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "Implement matching of a string s against a pattern p where '.' matches any single character and '*' means zero or more of the character just before it. The match must cover the entire string.",
+      "examples": [
+        {
+          "input": "s = \"aa\", p = \"a\"",
+          "output": "false",
+          "explanation": "\"a\" does not match the entire string \"aa\"."
+        },
+        {
+          "input": "s = \"aa\", p = \"a*\"",
+          "output": "true",
+          "explanation": "'*' means zero or more of 'a', so repeating 'a' once gives \"aa\"."
+        },
+        {
+          "input": "s = \"ab\", p = \".*\"",
+          "output": "true",
+          "explanation": "\".*\" means zero or more of any character."
+        }
+      ],
+      "intuition": "Let dp[i][j] mean s[i..] matches p[j..]. Look at p[j]: if the next pattern char is '*', we can either skip 'x*' entirely (dp[i][j+2]) or, if s[i] matches x, eat one char of s and stay on the same pattern (dp[i+1][j]). Otherwise s[i] must match p[j] and we move both (dp[i+1][j+1]). Filling from the back makes every needed state ready.",
+      "approach": [
+        "dp size (n+1) x (m+1), dp[n][m] = true (empty matches empty).",
+        "Loop i from n down to 0 and j from m-1 down to 0.",
+        "ok = i < n and (p[j] == '.' or p[j] == s[i]).",
+        "If p[j+1] == '*': dp[i][j] = dp[i][j+2] or (ok and dp[i+1][j]).",
+        "Else: dp[i][j] = ok and dp[i+1][j+1].",
+        "Answer is dp[0][0]."
+      ],
+      "dryRun": [
+        "s = \"aa\", p = \"a\", n = 2, m = 1, dp[2][1] = true.",
+        "i=2, j=0: ok = false (i == n), no '*' after, dp[2][0] = false.",
+        "i=1, j=0: ok = (s[1]=='a') = true, dp[1][0] = ok && dp[2][1] = true.",
+        "i=0, j=0: ok = true, dp[0][0] = ok && dp[1][1] = false (dp[1][1] is false: pattern used up but s still has chars).",
+        "Return dp[0][0] = false."
+      ],
+      "complexity": {
+        "time": "O(n * m)",
+        "space": "O(n * m)"
+      },
+      "edgeCases": [
+        "Pattern like \"c*a*b\" where stars match zero chars.",
+        "\".*\" matches anything including empty remainder.",
+        "\"a*a\" against \"aaa\": star must leave one 'a'.",
+        "Many stars with no match (\"a*a*a*...c\"): DP avoids exponential blowup."
+      ],
+      "takeaway": "For '*' style wildcards, define dp on suffixes and split into 'use zero copies' vs 'use one more copy and stay'.",
+      "link": "https://leetcode.com/problems/regular-expression-matching/"
+    }
+  ]
+}
