@@ -26,5 +26,6 @@
       "verdict": null,
       "attempts": 0
     }
-  }
+  },
+  "browserPickNeeded": true
 }
