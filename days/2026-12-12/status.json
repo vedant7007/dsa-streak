@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-12",
+  "problems": {
+    "maximum-product-of-three-elements-after-one-replacement": {
+      "folder": "01-maximum-product-of-three-elements-after-one-replacement",
+      "verdict": null,
+      "attempts": 0
+    },
+    "subtree-of-another-tree": {
+      "folder": "02-subtree-of-another-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "decode-string": {
+      "folder": "03-decode-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "min-cost-to-connect-all-points": {
+      "folder": "04-min-cost-to-connect-all-points",
+      "verdict": null,
+      "attempts": 0
+    },
+    "russian-doll-envelopes": {
+      "folder": "05-russian-doll-envelopes",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

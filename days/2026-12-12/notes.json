@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-12",
+  "problems": [
+    {
+      "folder": "01-maximum-product-of-three-elements-after-one-replacement",
+      "id": 3732,
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "slug": "maximum-product-of-three-elements-after-one-replacement",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/maximum-product-of-three-elements-after-one-replacement/",
+      "tags": [
+        "Array",
+        "Math",
+        "Greedy",
+        "Sorting"
+      ],
+      "potd": true,
+      "problem": "You get an integer array nums (length at least 3). You must change exactly one element to any value between -100000 and 100000. After that, pick any three elements at different indices and multiply them. Return the largest product you can get.",
+      "examples": [
+        {
+          "input": "nums = [-5,7,0]",
+          "output": "3500000",
+          "explanation": "Replace 0 with -100000: (-5) * 7 * (-100000) = 3500000."
+        },
+        {
+          "input": "nums = [-4,-2,-1,-3]",
+          "output": "1200000",
+          "explanation": "Keep -4 and -3, replace -2 (or -1) with 100000: (-4) * 100000 * (-3) = 1200000."
+        },
+        {
+          "input": "nums = [0,10,0]",
+          "output": "0",
+          "explanation": "Whatever we replace, one 0 always stays among the three elements, so the product is 0."
+        }
+      ],
+      "intuition": "The replaced element can be anything in [-100000, 100000], so it is always best to make it the third factor with absolute value 100000 and pick its sign so the whole product is positive. Then the answer is just |a| * |b| * 100000 where a and b are two other elements. To maximize, take the two elements with the largest absolute values. Since the array has at least 3 elements, there is always some other element left to replace. Using the replaced element outside the chosen triple can never beat this, because every value is at most 100000 in absolute value.",
+      "approach": [
+        "Keep a = largest absolute value seen so far and b = second largest (both start at 0).",
+        "For each x, let v = |x|. If v > a, shift a into b and set a = v. Else if v > b, set b = v.",
+        "Return a * b * 100000 using long to avoid overflow (the max is 10^15)."
+      ],
+      "dryRun": [
+        "nums = [-5,7,0], start a = 0, b = 0.",
+        "x = -5: v = 5 > a, so b = 0, a = 5.",
+        "x = 7: v = 7 > a, so b = 5, a = 7.",
+        "x = 0: v = 0 is not bigger than a or b, nothing changes.",
+        "Return 7 * 5 * 100000 = 3500000."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Lots of zeros like [0,10,0]: b becomes 0, answer 0.",
+        "All negatives: absolute values still work because we choose the sign of the replaced value.",
+        "Values at the limits (100000, -100000): product 10^15 needs long.",
+        "Exactly 3 elements: the third one is the one we replace."
+      ],
+      "takeaway": "When one value is free to choose, fix it at the extreme and reduce the problem to picking the best remaining elements by absolute value."
+    },
+    {
+      "folder": "02-subtree-of-another-tree",
+      "id": 572,
+      "title": "Subtree of Another Tree",
+      "slug": "subtree-of-another-tree",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/subtree-of-another-tree/",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "String Matching",
+        "Binary Tree",
+        "Hash Function"
+      ],
+      "potd": false,
+      "problem": "Given two binary trees root and subRoot, return true if some node in root has a subtree that is exactly the same as subRoot (same shape and same values), else false. A tree counts as a subtree of itself.",
+      "examples": [
+        {
+          "input": "root = [3,4,5,1,2], subRoot = [4,1,2]",
+          "output": "true",
+          "explanation": "The left child of 3 is the tree 4 -> (1, 2), which matches subRoot."
+        },
+        {
+          "input": "root = [3,4,5,1,2,null,null,null,null,0], subRoot = [4,1,2]",
+          "output": "false",
+          "explanation": "The node 4 has the same top part, but node 2 has an extra child 0, so it is not identical."
+        }
+      ],
+      "intuition": "A match must start at some node of root. So try every node as a starting point and check if the tree from there is identical to subRoot. Checking identical trees is the classic Same Tree recursion: both null, or both non-null with equal values and identical left and right children.",
+      "approach": [
+        "isSubtree(root, subRoot): if root is null return false.",
+        "If same(root, subRoot) is true return true.",
+        "Otherwise recurse into root.left and root.right.",
+        "same(a, b): if either is null, return a == b (true only if both are null).",
+        "Else return a.val == b.val && same(a.left, b.left) && same(a.right, b.right)."
+      ],
+      "dryRun": [
+        "root = 3, subRoot = 4. same(3, 4): values differ, false.",
+        "Go to isSubtree(root.left = 4, subRoot).",
+        "same(4, 4): values equal. same(1, 1): equal, both children null, true. same(2, 2): true.",
+        "So same(4, 4) is true and isSubtree returns true."
+      ],
+      "complexity": {
+        "time": "O(n * m) worst case, n and m are node counts",
+        "space": "O(h) recursion stack"
+      },
+      "edgeCases": [
+        "Single node trees with equal or different values.",
+        "root has extra nodes under the matching part (Example 2) must fail.",
+        "Duplicate values: several candidate starts, we try all of them.",
+        "subRoot equals the whole root."
+      ],
+      "takeaway": "Tree inside a tree: try every node as a start and reuse a Same Tree helper."
+    },
+    {
+      "folder": "03-decode-string",
+      "id": 394,
+      "title": "Decode String",
+      "slug": "decode-string",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/decode-string/",
+      "tags": [
+        "String",
+        "Stack",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "A string is encoded as k[inner], meaning inner is repeated k times. Encodings can be nested. Decode the whole string and return it.",
+      "examples": [
+        {
+          "input": "s = \"3[a]2[bc]\"",
+          "output": "\"aaabcbc\"",
+          "explanation": "a three times, then bc two times."
+        },
+        {
+          "input": "s = \"3[a2[c]]\"",
+          "output": "\"accaccacc\"",
+          "explanation": "Inner 2[c] is cc, so a2[c] is acc, repeated 3 times."
+        },
+        {
+          "input": "s = \"2[abc]3[cd]ef\"",
+          "output": "\"abcabccdcdcdef\"",
+          "explanation": "abc twice, cd three times, then ef."
+        }
+      ],
+      "intuition": "Brackets nest, so we need to remember the outer text and its repeat count while we build the inner text. Two stacks do that: when we open a bracket we save the current text and the number, start fresh, and when we close it we repeat the inner text and glue it back onto the saved outer text.",
+      "approach": [
+        "Keep cur (text being built), k (number being read), stack cnt for counts and stack st for outer texts.",
+        "Digit: k = k * 10 + digit (numbers can have several digits like 300).",
+        "'[': push k to cnt and cur to st, then reset cur to empty and k to 0.",
+        "']': pop prev from st and t from cnt, append cur to prev t times, then cur = prev.",
+        "Letter: append to cur. At the end return cur."
+      ],
+      "dryRun": [
+        "s = \"3[a]2[bc]\". '3' gives k = 3.",
+        "'[': cnt = [3], st = [\"\"], cur = \"\", k = 0.",
+        "'a': cur = \"a\".",
+        "']': prev = \"\", t = 3, prev becomes \"aaa\", cur = \"aaa\".",
+        "'2': k = 2. '[': cnt = [2], st = [\"aaa\"], cur = \"\".",
+        "'b', 'c': cur = \"bc\".",
+        "']': prev = \"aaa\", t = 2, prev becomes \"aaabcbc\", cur = \"aaabcbc\". Return it."
+      ],
+      "complexity": {
+        "time": "O(output length)",
+        "space": "O(output length)"
+      },
+      "edgeCases": [
+        "No brackets at all, like \"abc\".",
+        "Multi digit counts like 10[x] or 300[a].",
+        "Deep nesting like 1[1[1[z]]].",
+        "Letters after the last bracket, like ef in Example 3."
+      ],
+      "takeaway": "Nested brackets: push the outer state on '[' and combine on ']' (stack of contexts)."
+    },
+    {
+      "folder": "04-min-cost-to-connect-all-points",
+      "id": 1584,
+      "title": "Min Cost to Connect All Points",
+      "slug": "min-cost-to-connect-all-points",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+      "tags": [
+        "Array",
+        "Union-Find",
+        "Graph Theory",
+        "Minimum Spanning Tree",
+        "Prim's Algorithm",
+        "Kruskal's Algorithm",
+        "Borůvka's Algorithm"
+      ],
+      "potd": false,
+      "problem": "You have points on a 2D grid. Connecting two points costs their Manhattan distance |x1 - x2| + |y1 - y2|. Return the minimum total cost to connect all points so every point can reach every other one.",
+      "examples": [
+        {
+          "input": "points = [[0,0],[2,2],[3,10],[5,2],[7,0]]",
+          "output": "20",
+          "explanation": "The cheapest set of connections that links all five points costs 20, and there is exactly one path between any two points."
+        },
+        {
+          "input": "points = [[3,12],[-2,5],[-4,1]]",
+          "output": "18",
+          "explanation": "Connect [-4,1] to [-2,5] (cost 6) and [-2,5] to [3,12] (cost 12)."
+        }
+      ],
+      "intuition": "This is a Minimum Spanning Tree on a complete graph. Prim's algorithm grows the tree one point at a time, always adding the outside point that is cheapest to attach. Because the graph is dense (every pair has an edge), the simple O(n^2) array version of Prim is faster than sorting all n^2 edges.",
+      "approach": [
+        "dist[i] = cheapest known cost to attach point i to the tree, start with dist[0] = 0 and others = infinity.",
+        "Repeat n times: pick the unvisited point u with the smallest dist.",
+        "Mark u visited and add dist[u] to ans.",
+        "For every unvisited v, compute d = Manhattan distance between u and v and set dist[v] = min(dist[v], d).",
+        "Return ans."
+      ],
+      "dryRun": [
+        "Start dist = [0, inf, inf, inf, inf].",
+        "k=0: u = 0 (0,0), ans = 0. dist becomes [0, 4, 13, 7, 7].",
+        "k=1: u = 1 (2,2) with 4, ans = 4. From (2,2): point 2 gets 9, point 3 gets 3, point 4 stays 7.",
+        "k=2: u = 3 (5,2) with 3, ans = 7. From (5,2): point 4 gets 4, point 2 stays 9.",
+        "k=3: u = 4 (7,0) with 4, ans = 11. Point 2 stays 9.",
+        "k=4: u = 2 (3,10) with 9, ans = 20. Return 20."
+      ],
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Single point: answer 0.",
+        "Two points: just their distance.",
+        "Large coordinates up to 10^6: one distance fits in int.",
+        "Collinear points."
+      ],
+      "takeaway": "Connect everything at minimum cost = MST. Dense graph: use array-based Prim in O(n^2); sparse graph: Kruskal with union-find."
+    },
+    {
+      "folder": "05-russian-doll-envelopes",
+      "id": 354,
+      "title": "Russian Doll Envelopes",
+      "slug": "russian-doll-envelopes",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/russian-doll-envelopes/",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Dynamic Programming",
+        "Sorting",
+        "Longest Increasing Subsequence"
+      ],
+      "potd": false,
+      "problem": "Each envelope has a width and height. One fits inside another only if both width and height are strictly smaller. No rotation. Return the maximum number of envelopes you can nest one inside the other.",
+      "examples": [
+        {
+          "input": "envelopes = [[5,4],[6,4],[6,7],[2,3]]",
+          "output": "3",
+          "explanation": "[2,3] inside [5,4] inside [6,7]."
+        },
+        {
+          "input": "envelopes = [[1,1],[1,1],[1,1]]",
+          "output": "1",
+          "explanation": "All are the same size, none fits in another."
+        }
+      ],
+      "intuition": "Sort by width so we only need to look at heights. Then the answer is the Longest strictly Increasing Subsequence of heights. The trick: for equal widths, sort heights in decreasing order, so two envelopes with the same width can never both be in an increasing run. Then LIS in O(n log n) with binary search (patience sorting) is fast enough for 10^5 envelopes.",
+      "approach": [
+        "Sort by width ascending, and for equal width by height descending.",
+        "dp[0..len-1] keeps, for each length, the smallest possible ending height of an increasing run of that length.",
+        "For each envelope e, binary search l = first index in dp[0..len) with dp[l] >= e[1].",
+        "Set dp[l] = e[1]. If l == len, we extended the longest run, so len++.",
+        "Return len."
+      ],
+      "dryRun": [
+        "Sorted: [2,3], [5,4], [6,7], [6,4] (width 6 has heights 7 then 4).",
+        "e = [2,3]: len = 0, l = 0, dp = [3], len = 1.",
+        "e = [5,4]: dp[0] = 3 < 4, l = 1, dp = [3,4], len = 2.",
+        "e = [6,7]: l = 2, dp = [3,4,7], len = 3.",
+        "e = [6,4]: first dp[l] >= 4 is l = 1, dp[1] = 4, len stays 3.",
+        "Return 3."
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "All envelopes identical: answer 1.",
+        "Same width, different heights: descending sort stops them from chaining.",
+        "Already strictly increasing in both: answer n.",
+        "n = 10^5 needs the O(n log n) LIS, not O(n^2)."
+      ],
+      "takeaway": "2D nesting: sort one dimension (ties reversed), then run LIS with binary search on the other."
+    }
+  ]
+}

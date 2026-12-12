@@ -1989,6 +1989,75 @@
         "Recursion"
       ],
       "date": "2026-12-11"
+    },
+    {
+      "slug": "maximum-product-of-three-elements-after-one-replacement",
+      "id": 3732,
+      "title": "Maximum Product of Three Elements After One Replacement",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Math",
+        "Greedy",
+        "Sorting"
+      ],
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "subtree-of-another-tree",
+      "id": 572,
+      "title": "Subtree of Another Tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "String Matching",
+        "Binary Tree",
+        "Hash Function"
+      ],
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "decode-string",
+      "id": 394,
+      "title": "Decode String",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack",
+        "Recursion"
+      ],
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "min-cost-to-connect-all-points",
+      "id": 1584,
+      "title": "Min Cost to Connect All Points",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Union-Find",
+        "Graph Theory",
+        "Minimum Spanning Tree",
+        "Prim's Algorithm",
+        "Kruskal's Algorithm",
+        "Borůvka's Algorithm"
+      ],
+      "date": "2026-12-12"
+    },
+    {
+      "slug": "russian-doll-envelopes",
+      "id": 354,
+      "title": "Russian Doll Envelopes",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Dynamic Programming",
+        "Sorting",
+        "Longest Increasing Subsequence"
+      ],
+      "date": "2026-12-12"
     }
   ]
 }
