@@ -2058,6 +2058,67 @@
         "Longest Increasing Subsequence"
       ],
       "date": "2026-12-12"
+    },
+    {
+      "slug": "replace-all-digits-with-characters",
+      "id": 1844,
+      "title": "Replace All Digits with Characters",
+      "difficulty": "Easy",
+      "tags": [
+        "String"
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "slug": "happy-number",
+      "id": 202,
+      "title": "Happy Number",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "Two Pointers",
+        "Floyd's Cycle Finding Algorithm"
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "slug": "find-all-anagrams-in-a-string",
+      "id": 438,
+      "title": "Find All Anagrams in a String",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "slug": "reorganize-string",
+      "id": 767,
+      "title": "Reorganize String",
+      "difficulty": "Medium",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Counting"
+      ],
+      "date": "2026-12-13"
+    },
+    {
+      "slug": "patching-array",
+      "id": 330,
+      "title": "Patching Array",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "date": "2026-12-13"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-13",
+  "problems": {
+    "replace-all-digits-with-characters": {
+      "folder": "01-replace-all-digits-with-characters",
+      "verdict": null,
+      "attempts": 0
+    },
+    "happy-number": {
+      "folder": "02-happy-number",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-all-anagrams-in-a-string": {
+      "folder": "03-find-all-anagrams-in-a-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "reorganize-string": {
+      "folder": "04-reorganize-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "patching-array": {
+      "folder": "05-patching-array",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

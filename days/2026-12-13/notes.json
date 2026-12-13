@@ -1,0 +1,275 @@
+{
+  "date": "2026-12-13",
+  "problems": [
+    {
+      "folder": "01-replace-all-digits-with-characters",
+      "id": 1844,
+      "title": "Replace All Digits with Characters",
+      "slug": "replace-all-digits-with-characters",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/replace-all-digits-with-characters/",
+      "tags": [
+        "String"
+      ],
+      "potd": true,
+      "problem": "You get a string where every even index has a lowercase letter and every odd index has a digit. Replace each digit with the letter you get by moving forward that many steps from the letter just before it. Return the new string.",
+      "examples": [
+        {
+          "input": "s = \"a1c1e1\"",
+          "output": "\"abcdef\"",
+          "explanation": "'a'+1 = 'b', 'c'+1 = 'd', 'e'+1 = 'f'."
+        },
+        {
+          "input": "s = \"a1b2c3d4e\"",
+          "output": "\"abbdcfdhe\"",
+          "explanation": "'a'+1 = 'b', 'b'+2 = 'd', 'c'+3 = 'f', 'd'+4 = 'h'. The last 'e' has no digit after it and stays."
+        }
+      ],
+      "intuition": "Characters are just numbers in Java. Adding a digit value to a char moves it forward in the alphabet, so shift(c, x) is simply c + x. Each odd index only depends on the letter right before it, which is never changed, so one pass is enough.",
+      "approach": [
+        "Convert s to a char array a.",
+        "Loop i over odd indices 1, 3, 5, ...",
+        "Set a[i] = (char)(a[i - 1] + (a[i] - '0')).",
+        "Return new String(a)."
+      ],
+      "dryRun": [
+        "a = [a,1,c,1,e,1]",
+        "i = 1: a[1] = 'a' + 1 = 'b'",
+        "i = 3: a[3] = 'c' + 1 = 'd'",
+        "i = 5: a[5] = 'e' + 1 = 'f'",
+        "i = 7 is past the end, return \"abcdef\""
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for the char array (needed because Java strings are immutable)"
+      },
+      "edgeCases": [
+        "Single letter like \"a\": loop never runs, return as is.",
+        "Digit 0: letter repeats, e.g. \"z0\" gives \"zz\".",
+        "Odd length: last letter has no digit after it and stays unchanged."
+      ],
+      "takeaway": "char arithmetic: c + x shifts a letter, c - '0' turns a digit char into its int value."
+    },
+    {
+      "folder": "02-happy-number",
+      "id": 202,
+      "title": "Happy Number",
+      "slug": "happy-number",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/happy-number/",
+      "tags": [
+        "Hash Table",
+        "Math",
+        "Two Pointers",
+        "Floyd's Cycle Finding Algorithm"
+      ],
+      "potd": false,
+      "problem": "Keep replacing n with the sum of the squares of its digits. If you eventually reach 1, n is happy. If you get stuck in a loop that never hits 1, it is not. Return whether n is happy.",
+      "examples": [
+        {
+          "input": "n = 19",
+          "output": "true",
+          "explanation": "1^2 + 9^2 = 82, 8^2 + 2^2 = 68, 6^2 + 8^2 = 100, 1^2 + 0^2 + 0^2 = 1."
+        },
+        {
+          "input": "n = 2",
+          "output": "false",
+          "explanation": "2 goes to 4, 16, 37, 58, 89, 145, 42, 20, 4 and repeats forever without reaching 1."
+        }
+      ],
+      "intuition": "The sequence n, next(n), next(next(n)), ... is like a linked list where next() is the pointer. It must either reach 1 (and stay there, since next(1) = 1) or enter a cycle. Detecting a cycle in a linked list is exactly Floyd's slow and fast pointer trick, which needs no extra memory.",
+      "approach": [
+        "Write next(n): sum of squares of digits using n % 10 and n /= 10.",
+        "Start slow = n and fast = next(n).",
+        "While fast != 1 and slow != fast: move slow one step, fast two steps.",
+        "When the loop stops, n is happy exactly when fast == 1."
+      ],
+      "dryRun": [
+        "n = 19: slow = 19, fast = next(19) = 82",
+        "fast != 1 and slow != fast: slow = next(19) = 82, fast = next(next(82)) = next(68) = 100",
+        "fast != 1 and slow != fast: slow = next(82) = 68, fast = next(next(100)) = next(1) = 1",
+        "fast == 1, loop stops, return true"
+      ],
+      "complexity": {
+        "time": "O(log n) per step; the number of steps is small because after one step any int becomes at most 9^2 * 10 = 810",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 1: fast = next(1) = 1, loop never runs, return true.",
+        "n = 2^31 - 1: next() works on int safely since sums stay small.",
+        "Numbers that fall into the 4 -> 16 -> ... -> 4 cycle return false."
+      ],
+      "takeaway": "Any 'repeat f(x) until it ends or loops' problem is cycle detection: use Floyd's slow/fast pointers or a HashSet."
+    },
+    {
+      "folder": "03-find-all-anagrams-in-a-string",
+      "id": 438,
+      "title": "Find All Anagrams in a String",
+      "slug": "find-all-anagrams-in-a-string",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/find-all-anagrams-in-a-string/",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Sliding Window"
+      ],
+      "potd": false,
+      "problem": "Given strings s and p, return every starting index in s where a substring of length p.length() is a rearrangement (anagram) of p.",
+      "examples": [
+        {
+          "input": "s = \"cbaebabacd\", p = \"abc\"",
+          "output": "[0,6]",
+          "explanation": "\"cba\" at index 0 and \"bac\" at index 6 are anagrams of \"abc\"."
+        },
+        {
+          "input": "s = \"abab\", p = \"ab\"",
+          "output": "[0,1,2]",
+          "explanation": "\"ab\", \"ba\", \"ab\" start at 0, 1 and 2."
+        }
+      ],
+      "intuition": "Every candidate window has the same length m, so slide a fixed window over s. Keep cnt[] = letters of p still missing from the window, and need = how many letters are still missing in total. Adding a char that was still needed lowers need; dropping a char that becomes needed again raises need. When need hits 0 the window is an anagram. Each step is O(1), so no re-counting.",
+      "approach": [
+        "If m > n return an empty list.",
+        "Fill cnt[] with letter counts of p and set need = m.",
+        "For each r: if cnt[s[r]] > 0 before decrementing, need-- (it was a useful letter). Decrement cnt[s[r]].",
+        "If r >= m, drop s[r - m]: increment its cnt, and if it is now > 0 the window is missing it again, so need++.",
+        "If need == 0, add r - m + 1 to res."
+      ],
+      "dryRun": [
+        "cnt: a=1 b=1 c=1, need = 3, m = 3",
+        "r=0 add c, need=2",
+        "r=1 add b, need=1",
+        "r=2 add a, need=0 -> res add 0",
+        "r=3 add e, drop c, need=1",
+        "r=4 add b, drop b, need=1",
+        "r=5 add a, drop a, need=1",
+        "r=6 add b, drop e, need=1",
+        "r=7 add a, drop b, need=1",
+        "r=8 add c, drop a, need=0 -> res add 6",
+        "r=9 add d, drop b, need=1",
+        "res = [0, 6]"
+      ],
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(1) (26 sized array, output not counted)"
+      },
+      "edgeCases": [
+        "p longer than s: return [] right away.",
+        "All same letters like s = \"aaaaa\", p = \"aa\": every index 0..3 matches.",
+        "Letters in s that are not in p make cnt go negative, which is fine; they never touch need."
+      ],
+      "takeaway": "Fixed length window + count array + a single 'need' counter gives O(1) checks per slide for anagram/permutation problems."
+    },
+    {
+      "folder": "04-reorganize-string",
+      "id": 767,
+      "title": "Reorganize String",
+      "slug": "reorganize-string",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/reorganize-string/",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Counting"
+      ],
+      "potd": false,
+      "problem": "Rearrange the letters of s so that no two neighbours are the same letter. Return any valid arrangement, or \"\" if it cannot be done.",
+      "examples": [
+        {
+          "input": "s = \"aab\"",
+          "output": "\"aba\"",
+          "explanation": "The two a's are separated by b."
+        },
+        {
+          "input": "s = \"aaab\"",
+          "output": "\"\"",
+          "explanation": "Three a's need at least two separators but there is only one b."
+        }
+      ],
+      "intuition": "It is impossible exactly when some letter appears more than (n + 1) / 2 times, since it would need too many separators. Otherwise, greedily place the two most frequent remaining letters side by side each round. Taking two different letters at once guarantees no repeats inside the pair, and using the most frequent ones first stops any letter from being left over in a big clump.",
+      "approach": [
+        "Count letters in cnt[26].",
+        "If any cnt[i] > (n + 1) / 2 return \"\".",
+        "Push every {letter, count} with count > 0 into a max heap pq by count.",
+        "While pq has at least 2 entries: poll a and b, append a then b, decrement both and push back the ones with count left.",
+        "If one entry remains (it has count 1), append it. Return sb."
+      ],
+      "dryRun": [
+        "s = \"aab\": cnt a=2 b=1, n = 3, limit (3+1)/2 = 2, ok",
+        "pq = [{a,2}, {b,1}]",
+        "pq.size() = 2: a = {a,2}, b = {b,1}, sb = \"ab\", a becomes 1 and is pushed back, b becomes 0 and is dropped",
+        "pq.size() = 1, loop ends, append 'a' -> sb = \"aba\"",
+        "return \"aba\""
+      ],
+      "complexity": {
+        "time": "O(n log 26) = O(n)",
+        "space": "O(26) for counts and heap, plus the output"
+      },
+      "edgeCases": [
+        "Single letter: returned as is.",
+        "\"aa\": count 2 > (2+1)/2 = 1, return \"\".",
+        "Max count exactly (n+1)/2 with odd n, like \"aaabb\": works out as \"ababa\"."
+      ],
+      "takeaway": "For 'no two adjacent equal' arrangements, check max count <= (n+1)/2 and then greedily pull the top two from a max heap."
+    },
+    {
+      "folder": "05-patching-array",
+      "id": 330,
+      "title": "Patching Array",
+      "slug": "patching-array",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/patching-array/",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "potd": false,
+      "problem": "You have a sorted array nums and a number n. Add as few numbers as possible to nums so that every value from 1 to n can be made as a sum of some elements. Return that minimum number of additions (patches).",
+      "examples": [
+        {
+          "input": "nums = [1,3], n = 6",
+          "output": "1",
+          "explanation": "Sums from [1,3] are 1, 3, 4. Adding 2 makes every value 1..6 possible."
+        },
+        {
+          "input": "nums = [1,5,10], n = 20",
+          "output": "2",
+          "explanation": "Adding 2 and 4 covers 1..20."
+        },
+        {
+          "input": "nums = [1,2,2], n = 5",
+          "output": "0",
+          "explanation": "Sums already cover 1..5."
+        }
+      ],
+      "intuition": "Keep miss = the smallest sum we cannot make yet, so we can make every value in [1, miss - 1]. If the next number x is <= miss, adding it extends the range to [1, miss + x - 1]. If x > miss (or no numbers left), nothing can make miss, so we must patch. The best patch is miss itself, because it doubles the reach to [1, 2*miss - 1], more than any smaller patch.",
+      "approach": [
+        "Set miss = 1 (as long to avoid overflow), ans = 0, i = 0.",
+        "While miss <= n:",
+        "If i < nums.length and nums[i] <= miss, do miss += nums[i] and i++.",
+        "Else patch with miss: miss += miss and ans++.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [1,3], n = 6: miss = 1, ans = 0, i = 0",
+        "nums[0] = 1 <= 1: miss = 2, i = 1",
+        "nums[1] = 3 > 2: patch 2, miss = 4, ans = 1",
+        "nums[1] = 3 <= 4: miss = 7, i = 2",
+        "miss = 7 > 6, stop, return 1"
+      ],
+      "complexity": {
+        "time": "O(len + log n) since each patch doubles miss",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 2^31 - 1: miss can pass the int range, so it is a long.",
+        "nums starting above 1, like [2] with n = 1: must patch 1.",
+        "Big values in nums larger than n are simply never used."
+      ],
+      "takeaway": "Track the smallest unreachable value miss; a number <= miss extends coverage, otherwise patch miss itself to double it."
+    }
+  ]
+}
