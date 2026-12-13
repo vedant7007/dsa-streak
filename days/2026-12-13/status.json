@@ -3,28 +3,44 @@
   "problems": {
     "replace-all-digits-with-characters": {
       "folder": "01-replace-all-digits-with-characters",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "09:41",
+      "runtime": "0 ms",
+      "memory": "41.98 MB"
     },
     "happy-number": {
       "folder": "02-happy-number",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "09:42",
+      "runtime": "1 ms",
+      "memory": "41.68 MB"
     },
     "find-all-anagrams-in-a-string": {
       "folder": "03-find-all-anagrams-in-a-string",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "09:43",
+      "runtime": "8 ms",
+      "memory": "46.33 MB"
     },
     "reorganize-string": {
       "folder": "04-reorganize-string",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "09:43",
+      "runtime": "2 ms",
+      "memory": "42.72 MB"
     },
     "patching-array": {
       "folder": "05-patching-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "09:44",
+      "runtime": "0 ms",
+      "memory": "44.52 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
