@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-14",
+  "problems": [
+    {
+      "folder": "01-count-fertile-pyramids-in-a-land",
+      "id": 2088,
+      "title": "Count Fertile Pyramids in a Land",
+      "slug": "count-fertile-pyramids-in-a-land",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/count-fertile-pyramids-in-a-land/",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "potd": true,
+      "problem": "You get a 0/1 grid where 1 means fertile land. A pyramid has an apex cell on top and each row below it is 2 cells wider (one more on each side), all cells fertile, and it must have at least 2 rows. An inverse pyramid is the same shape flipped upside down (apex at the bottom). Count all pyramids plus all inverse pyramids in the grid.",
+      "examples": [
+        {
+          "input": "grid = [[0,1,1,0],[1,1,1,1]]",
+          "output": "2",
+          "explanation": "Two pyramids of height 2, with apex at (0,1) and (0,2). No inverse pyramids."
+        },
+        {
+          "input": "grid = [[1,1,1],[1,1,1]]",
+          "output": "2",
+          "explanation": "One pyramid with apex (0,1) and one inverse pyramid with apex (1,1)."
+        },
+        {
+          "input": "grid = [[1,1,1,1,0],[1,1,1,1,1],[1,1,1,1,1],[0,1,0,0,1]]",
+          "output": "13",
+          "explanation": "7 pyramids and 6 inverse pyramids, 7 + 6 = 13."
+        }
+      ],
+      "intuition": "Let dp[i][j] be the tallest pyramid whose apex is (i, j). A pyramid of height h at (i, j) needs pyramids of height h - 1 at the three cells just below it: (i+1, j-1), (i+1, j) and (i+1, j+1). So dp[i][j] = 1 + min of those three. If the tallest is h, then heights 2, 3, ..., h all exist, which is h - 1 pyramids with that apex. Inverse pyramids are just pyramids in the grid with its rows reversed, so we reuse the same function.",
+      "approach": [
+        "Build rev, which is grid with the row order reversed (just reorder row references, no copying of cells).",
+        "count(g): make dp[m][n] and walk rows from the bottom (i = m - 1) up to 0.",
+        "If g[i][j] is 0, dp stays 0 and we skip.",
+        "If the cell is on the last row or the first or last column, it cannot have a wider row below, so dp[i][j] = 1.",
+        "Otherwise dp[i][j] = 1 + min(dp[i+1][j], dp[i+1][j-1], dp[i+1][j+1]).",
+        "Add dp[i][j] - 1 to ans (every height from 2 to dp[i][j] is one plot).",
+        "Answer = count(grid) + count(rev)."
+      ],
+      "dryRun": [
+        "count(grid), m = 2, n = 4, ans = 0",
+        "i = 1 (last row): all cells are 1, dp[1] = [1,1,1,1], ans += 0 each",
+        "i = 0, j = 0: g = 0, skip",
+        "i = 0, j = 1: dp = 1 + min(dp[1][1], dp[1][0], dp[1][2]) = 1 + 1 = 2, ans = 1",
+        "i = 0, j = 2: dp = 1 + min(1, 1, 1) = 2, ans = 2",
+        "i = 0, j = 3: g = 0, skip. count(grid) = 2",
+        "count(rev) with rev = [[1,1,1,1],[0,1,1,0]]: i = 1 gives dp[1] = [0,1,1,0]",
+        "i = 0: j = 0 and j = 3 are edge columns, dp = 1. j = 1: min(1, 0, 1) = 0 so dp = 1. j = 2: min(1, 1, 0) = 0 so dp = 1. ans stays 0",
+        "Total = 2 + 0 = 2"
+      ],
+      "complexity": {
+        "time": "O(m * n), each cell is processed twice (once per direction)",
+        "space": "O(m * n) for the dp table"
+      },
+      "edgeCases": [
+        "Single row or single column: no pyramid can have 2 rows that widen, answer 0.",
+        "All zeros: answer 0.",
+        "Edge columns: apex there can never widen, so dp is 1 and adds nothing.",
+        "Large all-ones grid: answer fits in int because m * n <= 1e5 and each cell adds at most min(m, n)."
+      ],
+      "takeaway": "Shape counting in a grid: dp at a cell = 1 + min of the neighbours the shape grows into (same trick as largest square of 1s). Flip the grid to reuse the code for the mirrored shape."
+    },
+    {
+      "folder": "02-middle-of-the-linked-list",
+      "id": 876,
+      "title": "Middle of the Linked List",
+      "slug": "middle-of-the-linked-list",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/middle-of-the-linked-list/",
+      "tags": [
+        "Linked List",
+        "Two Pointers"
+      ],
+      "potd": false,
+      "problem": "Return the middle node of a singly linked list. If the list has an even length there are two middles, return the second one.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5]",
+          "output": "[3,4,5]",
+          "explanation": "The middle node is 3."
+        },
+        {
+          "input": "head = [1,2,3,4,5,6]",
+          "output": "[4,5,6]",
+          "explanation": "Two middles, 3 and 4. Return the second one, 4."
+        }
+      ],
+      "intuition": "Move two pointers from the head: slow steps 1 node, fast steps 2 nodes. When fast reaches the end, slow has covered half the distance, so it sits at the middle. For even length the loop runs one extra time, which lands slow on the second middle, exactly what the problem asks.",
+      "approach": [
+        "Set slow = head and fast = head.",
+        "While fast != null and fast.next != null: slow = slow.next, fast = fast.next.next.",
+        "Return slow."
+      ],
+      "dryRun": [
+        "slow = 1, fast = 1",
+        "fast and fast.next exist: slow = 2, fast = 3",
+        "fast and fast.next exist: slow = 3, fast = 5",
+        "fast.next is null, stop. Return slow = 3, which prints as [3,4,5]"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single node: loop never runs, return head.",
+        "Two nodes: one step, return the second node.",
+        "Even length: loop condition fast != null makes slow land on the second middle."
+      ],
+      "takeaway": "Slow and fast pointers find the middle in one pass, the same base trick used for cycle detection and palindrome lists."
+    },
+    {
+      "folder": "03-capacity-to-ship-packages-within-d-days",
+      "id": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "slug": "capacity-to-ship-packages-within-d-days",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/capacity-to-ship-packages-within-d-days/",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "Packages with given weights must be shipped in the given order. Each day the ship takes packages from the front until adding the next one would go over its capacity. Find the smallest capacity that ships everything within the given number of days.",
+      "examples": [
+        {
+          "input": "weights = [1,2,3,4,5,6,7,8,9,10], days = 5",
+          "output": "15",
+          "explanation": "Days: (1,2,3,4,5), (6,7), (8), (9), (10). Capacity 14 would need more days since order cannot change."
+        },
+        {
+          "input": "weights = [3,2,2,4,1,4], days = 3",
+          "output": "6",
+          "explanation": "Days: (3,2), (2,4), (1,4)."
+        },
+        {
+          "input": "weights = [1,2,3,1,1], days = 4",
+          "output": "3",
+          "explanation": "Days: (1), (2), (3), (1,1)."
+        }
+      ],
+      "intuition": "If a capacity works, any bigger capacity also works. That monotonic yes/no means we can binary search on the answer. The smallest possible capacity is the heaviest package (it must fit), the largest needed is the total weight (ship everything in one day). For a guess mid, a greedy pass tells how many days it needs.",
+      "approach": [
+        "l = max weight, r = sum of weights.",
+        "While l < r: mid = l + (r - l) / 2.",
+        "Simulate: need = 1, cur = 0. For each w, if cur + w > mid start a new day (need++, cur = 0), then cur += w.",
+        "If need <= days, mid works, so r = mid. Else l = mid + 1.",
+        "Return l."
+      ],
+      "dryRun": [
+        "l = 10, r = 55",
+        "mid = 32: days (1..7), (8,9,10), need = 2 <= 5, r = 32",
+        "mid = 21: (1..6), (7,8), (9,10), need = 3, r = 21",
+        "mid = 15: (1..5), (6,7), (8), (9), (10), need = 5, r = 15",
+        "mid = 12: (1..4), (5,6), (7), (8), (9), (10), need = 6 > 5, l = 13",
+        "mid = 14: (1..4), (5,6), (7), (8), (9), (10), need = 6, l = 15",
+        "l == r == 15, return 15"
+      ],
+      "complexity": {
+        "time": "O(n log(sum)), each of about log(sum) guesses scans the array",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "days == n: answer is the max weight.",
+        "days == 1: answer is the total sum.",
+        "Single package: answer is its weight.",
+        "All equal weights: still works, the greedy check handles ties."
+      ],
+      "takeaway": "Binary search on the answer: when asked for the minimum value that makes a check pass and the check is monotonic, search over values and use a greedy feasibility test."
+    },
+    {
+      "folder": "04-binary-tree-right-side-view",
+      "id": 199,
+      "title": "Binary Tree Right Side View",
+      "slug": "binary-tree-right-side-view",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/binary-tree-right-side-view/",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Standing on the right side of a binary tree, list the values you can see from top to bottom. That is the rightmost node on every level.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,5,null,4]",
+          "output": "[1,3,4]",
+          "explanation": "Levels are [1], [2,3], [5,4]. Rightmost of each: 1, 3, 4."
+        },
+        {
+          "input": "root = [1,2,3,4,null,null,null,5]",
+          "output": "[1,3,4,5]",
+          "explanation": "Level 3 has only 4 and level 4 has only 5, both on the left branch, but they are still the rightmost on their levels."
+        },
+        {
+          "input": "root = [1,null,3]",
+          "output": "[1,3]",
+          "explanation": "Only right children."
+        },
+        {
+          "input": "root = []",
+          "output": "[]",
+          "explanation": "Empty tree."
+        }
+      ],
+      "intuition": "Do a DFS that visits the right child before the left. The first node we reach at each depth is then the rightmost one on that level. We know a depth is new when d equals res.size(), because res already holds one value for each depth seen so far.",
+      "approach": [
+        "Keep a list res.",
+        "dfs(node, d): if node is null return.",
+        "If d == res.size(), this is the first node at depth d, so add node.val.",
+        "Recurse dfs(node.right, d + 1) first, then dfs(node.left, d + 1).",
+        "Call dfs(root, 0) and return res."
+      ],
+      "dryRun": [
+        "dfs(1, 0): res.size() = 0 == d, res = [1]",
+        "dfs(3, 1): 1 == 1, res = [1,3]",
+        "dfs(4, 2): 2 == 2, res = [1,3,4]; children of 4 and left of 3 are null",
+        "dfs(2, 1): res.size() = 3, not 1, skip",
+        "dfs(5, 2): res.size() = 3, not 2, skip",
+        "Return [1,3,4]"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) recursion stack, h is the tree height"
+      },
+      "edgeCases": [
+        "Empty tree: return empty list.",
+        "Left-skewed tree: every node is visible because each level has one node.",
+        "Deeper left subtree than right: left nodes appear for the extra levels (Example 2)."
+      ],
+      "takeaway": "Right-first DFS plus 'depth == res.size()' gives the first node per level, a neat replacement for level-order BFS."
+    },
+    {
+      "folder": "05-reverse-pairs",
+      "id": 493,
+      "title": "Reverse Pairs",
+      "slug": "reverse-pairs",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/reverse-pairs/",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set"
+      ],
+      "potd": false,
+      "problem": "Count pairs (i, j) with i < j and nums[i] > 2 * nums[j].",
+      "examples": [
+        {
+          "input": "nums = [1,3,2,3,1]",
+          "output": "2",
+          "explanation": "(1,4): 3 > 2*1 and (3,4): 3 > 2*1."
+        },
+        {
+          "input": "nums = [2,4,3,5,1]",
+          "output": "3",
+          "explanation": "(1,4), (2,4), (3,4): 4, 3 and 5 are all > 2*1."
+        }
+      ],
+      "intuition": "Checking all pairs is O(n^2), too slow for 5 * 10^4. Use merge sort: split the array, count pairs inside each half recursively, then count pairs that cross the halves. Since both halves are sorted at that point, for each left value a[i] the matching right values form a prefix, and that prefix only grows as a[i] grows, so one pointer j sweeps the right half once. Then merge normally. Use long for 2 * a[j] to avoid overflow.",
+      "approach": [
+        "tmp is a helper array for merging.",
+        "sort(a, l, r): if l >= r return 0.",
+        "mid = (l + r) / 2, cnt = sort(left) + sort(right).",
+        "j = mid + 1. For i from l to mid: while j <= r and (long) a[i] > 2L * a[j], j++. Add j - (mid + 1) to cnt.",
+        "Merge a[l..mid] and a[mid+1..r] into tmp, copy back.",
+        "Return cnt."
+      ],
+      "dryRun": [
+        "sort(0,4), mid = 2",
+        "Left part sort(0,2): [1,3] then [2]. Cross checks 1 > 4? no, 3 > 4? no. cnt = 0, merged to [1,2,3]",
+        "Right part sort(3,4): left [3], right [1]. 3 > 2*1 yes, j moves to 5, cnt = 1, merged to [1,3]",
+        "Top level: left [1,2,3], right [1,3], j = 3",
+        "i = 0: 1 > 2? no, add 0. i = 1: 2 > 2? no, add 0",
+        "i = 2: 3 > 2 yes, j = 4; 3 > 6 no. add j - 3 = 1",
+        "Total = 0 + 1 + 1 = 2"
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(n) for tmp plus O(log n) recursion"
+      },
+      "edgeCases": [
+        "Single element: 0.",
+        "Values near Integer.MAX_VALUE or MIN_VALUE: 2 * a[j] overflows int, so compare as long.",
+        "Negative numbers: -5 > 2 * -5 = -10, so (-5, -5) counts.",
+        "Strictly decreasing large array: many pairs, still O(n log n)."
+      ],
+      "takeaway": "Counting pairs with an order condition (i < j) and a value condition: do it during merge sort, where both halves are sorted and a single moving pointer counts cross pairs."
+    }
+  ]
+}

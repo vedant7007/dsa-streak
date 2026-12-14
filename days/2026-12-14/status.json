@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-14",
+  "problems": {
+    "count-fertile-pyramids-in-a-land": {
+      "folder": "01-count-fertile-pyramids-in-a-land",
+      "verdict": null,
+      "attempts": 0
+    },
+    "middle-of-the-linked-list": {
+      "folder": "02-middle-of-the-linked-list",
+      "verdict": null,
+      "attempts": 0
+    },
+    "capacity-to-ship-packages-within-d-days": {
+      "folder": "03-capacity-to-ship-packages-within-d-days",
+      "verdict": null,
+      "attempts": 0
+    },
+    "binary-tree-right-side-view": {
+      "folder": "04-binary-tree-right-side-view",
+      "verdict": null,
+      "attempts": 0
+    },
+    "reverse-pairs": {
+      "folder": "05-reverse-pairs",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

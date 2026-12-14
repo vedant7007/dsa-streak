@@ -2119,6 +2119,69 @@
         "Greedy"
       ],
       "date": "2026-12-13"
+    },
+    {
+      "slug": "count-fertile-pyramids-in-a-land",
+      "id": 2088,
+      "title": "Count Fertile Pyramids in a Land",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "slug": "middle-of-the-linked-list",
+      "id": 876,
+      "title": "Middle of the Linked List",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Two Pointers"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "slug": "capacity-to-ship-packages-within-d-days",
+      "id": 1011,
+      "title": "Capacity To Ship Packages Within D Days",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "slug": "binary-tree-right-side-view",
+      "id": 199,
+      "title": "Binary Tree Right Side View",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-14"
+    },
+    {
+      "slug": "reverse-pairs",
+      "id": 493,
+      "title": "Reverse Pairs",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Divide and Conquer",
+        "Binary Indexed Tree",
+        "Segment Tree",
+        "Merge Sort",
+        "Ordered Set"
+      ],
+      "date": "2026-12-14"
     }
   ]
 }
