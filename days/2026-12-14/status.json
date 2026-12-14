@@ -3,28 +3,44 @@
   "problems": {
     "count-fertile-pyramids-in-a-land": {
       "folder": "01-count-fertile-pyramids-in-a-land",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:11",
+      "runtime": "13 ms",
+      "memory": "68.87 MB"
     },
     "middle-of-the-linked-list": {
       "folder": "02-middle-of-the-linked-list",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:11",
+      "runtime": "0 ms",
+      "memory": "42.58 MB"
     },
     "capacity-to-ship-packages-within-d-days": {
       "folder": "03-capacity-to-ship-packages-within-d-days",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:12",
+      "runtime": "9 ms",
+      "memory": "49.68 MB"
     },
     "binary-tree-right-side-view": {
       "folder": "04-binary-tree-right-side-view",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:12",
+      "runtime": "1 ms",
+      "memory": "43.10 MB"
     },
     "reverse-pairs": {
       "folder": "05-reverse-pairs",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "20:13",
+      "runtime": "41 ms",
+      "memory": "59.60 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
