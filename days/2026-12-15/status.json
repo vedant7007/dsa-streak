@@ -3,28 +3,44 @@
   "problems": {
     "find-all-groups-of-farmland": {
       "folder": "01-find-all-groups-of-farmland",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:49",
+      "runtime": "3 ms",
+      "memory": "90.46 MB"
     },
     "find-the-difference": {
       "folder": "02-find-the-difference",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:50",
+      "runtime": "1 ms",
+      "memory": "42.84 MB"
     },
     "next-greater-element-ii": {
       "folder": "03-next-greater-element-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:51",
+      "runtime": "4 ms",
+      "memory": "48.02 MB"
     },
     "car-pooling": {
       "folder": "04-car-pooling",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:51",
+      "runtime": "2 ms",
+      "memory": "45.68 MB"
     },
     "distinct-subsequences": {
       "folder": "05-distinct-subsequences",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:52",
+      "runtime": "9 ms",
+      "memory": "42.20 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
