@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-15",
+  "problems": [
+    {
+      "folder": "01-find-all-groups-of-farmland",
+      "id": 1992,
+      "title": "Find All Groups of Farmland",
+      "slug": "find-all-groups-of-farmland",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/find-all-groups-of-farmland/",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Matrix"
+      ],
+      "potd": true,
+      "problem": "You get a 0/1 grid where 1 is farmland. The farmland is arranged in solid rectangles that never touch each other side by side. For every rectangle return its top-left and bottom-right corners as [r1, c1, r2, c2].",
+      "examples": [
+        {
+          "input": "land = [[1,0,0],[0,1,1],[0,1,1]]",
+          "output": "[[0,0,0,0],[1,1,2,2]]",
+          "explanation": "One 1x1 group at (0,0) and one 2x2 group from (1,1) to (2,2)."
+        },
+        {
+          "input": "land = [[1,1],[1,1]]",
+          "output": "[[0,0,1,1]]",
+          "explanation": "The whole grid is one group from (0,0) to (1,1)."
+        },
+        {
+          "input": "land = [[0]]",
+          "output": "[]",
+          "explanation": "No farmland at all."
+        }
+      ],
+      "intuition": "Because every group is a perfect rectangle, we do not need a full DFS. A cell is the top-left corner of a group exactly when it is 1 and the cell above and the cell to its left are not farmland. From that corner, walking down the column gives the bottom row and walking right along the row gives the right column. Every other farmland cell is skipped because it has farmland above or to the left.",
+      "approach": [
+        "Scan the grid row by row with i and j.",
+        "Skip the cell if land[i][j] == 0.",
+        "Skip it if the cell above (i-1, j) or the cell to the left (i, j-1) is 1, since it is not a top-left corner.",
+        "Otherwise set r = i and move r down while land[r+1][j] == 1.",
+        "Set c = j and move c right while land[i][c+1] == 1.",
+        "Add [i, j, r, c] to res and continue. Convert res to int[][] at the end."
+      ],
+      "dryRun": [
+        "m = 3, n = 3, res = []",
+        "i=0, j=0: land is 1, nothing above or left, so it is a corner. land[1][0] = 0 so r = 0, land[0][1] = 0 so c = 0. res = [[0,0,0,0]]",
+        "(0,1), (0,2), (1,0) are 0, skipped",
+        "i=1, j=1: land is 1, above land[0][1] = 0, left land[1][0] = 0, so a corner",
+        "r: land[2][1] = 1 so r = 2, stop at the border. c: land[1][2] = 1 so c = 2. res adds [1,1,2,2]",
+        "(1,2) has farmland to the left, (2,1) and (2,2) have farmland above, all skipped",
+        "Return [[0,0,0,0],[1,1,2,2]]"
+      ],
+      "complexity": {
+        "time": "O(m*n), each cell is checked once and the walks only cover cells of their own group",
+        "space": "O(1) extra besides the output list"
+      },
+      "edgeCases": [
+        "No farmland: return an empty array.",
+        "Whole grid is farmland: one group [0,0,m-1,n-1].",
+        "Single row or single column grids.",
+        "1x1 groups touching only at corners are still separate groups."
+      ],
+      "takeaway": "When shapes are guaranteed rectangles, find the top-left corner and extend right and down instead of running a flood fill."
+    },
+    {
+      "folder": "02-find-the-difference",
+      "id": 389,
+      "title": "Find the Difference",
+      "slug": "find-the-difference",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/find-the-difference/",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Bit Manipulation",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "String t is s shuffled with one extra letter added somewhere. Return that extra letter.",
+      "examples": [
+        {
+          "input": "s = \"abcd\", t = \"abcde\"",
+          "output": "\"e\"",
+          "explanation": "'e' is the letter that was added."
+        },
+        {
+          "input": "s = \"\", t = \"y\"",
+          "output": "\"y\"",
+          "explanation": "s is empty, so the only letter of t is the added one."
+        }
+      ],
+      "intuition": "XOR of a value with itself is 0 and XOR with 0 keeps the value. If we XOR every character of s and t together, each letter that appears in both cancels out in pairs, and only the extra letter survives. Order does not matter because XOR is commutative.",
+      "approach": [
+        "Start with x = 0.",
+        "XOR x with every char of s.",
+        "XOR x with every char of t.",
+        "Return (char) x."
+      ],
+      "dryRun": [
+        "x = 0",
+        "After s: x = 'a' ^ 'b' ^ 'c' ^ 'd'",
+        "After t: x = ('a'^'b'^'c'^'d') ^ ('a'^'b'^'c'^'d'^'e')",
+        "Each of a, b, c, d appears twice and cancels, so x = 'e'",
+        "Return 'e'"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "s is empty: answer is t itself.",
+        "Added letter is a duplicate of an existing one, like s = \"a\", t = \"aa\": XOR still leaves 'a'.",
+        "All letters the same."
+      ],
+      "takeaway": "Find the one odd element out of paired data with XOR: pairs cancel, the single one remains."
+    },
+    {
+      "folder": "03-next-greater-element-ii",
+      "id": 503,
+      "title": "Next Greater Element II",
+      "slug": "next-greater-element-ii",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/next-greater-element-ii/",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "potd": false,
+      "problem": "The array is circular. For every element find the first strictly greater element when you keep walking to the right (wrapping around to the start). If there is none, the answer is -1.",
+      "examples": [
+        {
+          "input": "nums = [1,2,1]",
+          "output": "[2,-1,2]",
+          "explanation": "The first 1 sees 2. The 2 has nothing bigger. The last 1 wraps around and sees 2."
+        },
+        {
+          "input": "nums = [1,2,3,4,3]",
+          "output": "[2,3,4,-1,4]",
+          "explanation": "The last 3 wraps around and finds 4."
+        }
+      ],
+      "intuition": "Keep a stack of indices whose next greater element is still unknown. Their values are in decreasing order from bottom to top. When a bigger value cur arrives, it is the answer for every smaller value on top of the stack, so we pop them and fill ans. To handle the circle, walk the array twice (i from 0 to 2n-1 using i % n). The second pass only resolves leftovers, so we push indices only in the first pass.",
+      "approach": [
+        "Fill ans with -1. Create an empty stack st of indices.",
+        "For i from 0 to 2n-1: cur = nums[i % n].",
+        "While st is not empty and nums[st.peek()] < cur: ans[st.pop()] = cur.",
+        "If i < n, push i.",
+        "Return ans. Anything still in the stack keeps -1."
+      ],
+      "dryRun": [
+        "n = 3, ans = [-1,-1,-1], st = []",
+        "i=0, cur=1: stack empty, push 0. st = [0]",
+        "i=1, cur=2: nums[0]=1 < 2, ans[0] = 2, pop. push 1. st = [1]",
+        "i=2, cur=1: nums[1]=2 is not < 1. push 2. st top to bottom = [2, 1]",
+        "i=3, cur=nums[0]=1: nums[2]=1 is not < 1. i >= n so no push",
+        "i=4, cur=nums[1]=2: nums[2]=1 < 2, ans[2] = 2, pop. nums[1]=2 is not < 2",
+        "i=5, cur=nums[2]=1: nothing to pop",
+        "ans = [2,-1,2]"
+      ],
+      "complexity": {
+        "time": "O(n), each index is pushed and popped at most once over the 2n steps",
+        "space": "O(n) for the stack"
+      },
+      "edgeCases": [
+        "Single element: answer is [-1].",
+        "All equal values: all -1 because we need strictly greater.",
+        "Strictly decreasing array: everything except the max wraps around to the max.",
+        "Very large and very negative values: only comparisons, no overflow."
+      ],
+      "takeaway": "Next greater element means monotonic decreasing stack. For circular arrays loop 2n times with i % n."
+    },
+    {
+      "folder": "04-car-pooling",
+      "id": 1094,
+      "title": "Car Pooling",
+      "slug": "car-pooling",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/car-pooling/",
+      "tags": [
+        "Array",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Simulation",
+        "Prefix Sum"
+      ],
+      "potd": false,
+      "problem": "A car with capacity seats drives east only. Each trip says how many passengers get on at from and get off at to. People leave before new people board at the same spot. Return true if the car never holds more than capacity people.",
+      "examples": [
+        {
+          "input": "trips = [[2,1,5],[3,3,7]], capacity = 4",
+          "output": "false",
+          "explanation": "At km 3 the car would hold 2 + 3 = 5 people, which is more than 4."
+        },
+        {
+          "input": "trips = [[2,1,5],[3,3,7]], capacity = 5",
+          "output": "true",
+          "explanation": "The maximum load is 5 at km 3 and km 4, which fits exactly."
+        }
+      ],
+      "intuition": "Locations are small (0 to 1000), so think of a timeline. A trip adds people at from and removes them at to. Recording +p at from and -p at to in a difference array, then taking a running sum, gives the exact load at every kilometer. Because the -p is placed at to, people dropped at a spot are subtracted before anyone new is counted there, which matches the rule.",
+      "approach": [
+        "Make diff of size 1001.",
+        "For each trip t: diff[t[1]] += t[0] and diff[t[2]] -= t[0].",
+        "Walk i from 0 to 1000 keeping a running sum cur += diff[i].",
+        "If cur > capacity at any point return false.",
+        "Return true."
+      ],
+      "dryRun": [
+        "diff[1] += 2, diff[5] -= 2, diff[3] += 3, diff[7] -= 3",
+        "i=0: cur = 0",
+        "i=1: cur = 2",
+        "i=2: cur = 2",
+        "i=3: cur = 5 > 4, return false"
+      ],
+      "complexity": {
+        "time": "O(n + L) where L = 1001 locations",
+        "space": "O(L)"
+      },
+      "edgeCases": [
+        "One trip that alone exceeds capacity: false.",
+        "A drop off and a pick up at the same km: handled since both go into diff at that index.",
+        "Load exactly equal to capacity is allowed.",
+        "Many trips covering the full range."
+      ],
+      "takeaway": "Many range additions then one query of max load means a difference array plus prefix sum (the sweep line idea)."
+    },
+    {
+      "folder": "05-distinct-subsequences",
+      "id": 115,
+      "title": "Distinct Subsequences",
+      "slug": "distinct-subsequences",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/distinct-subsequences/",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "potd": false,
+      "problem": "Count how many different ways you can delete characters from s so that what remains is exactly t. Two ways are different if they use different positions of s.",
+      "examples": [
+        {
+          "input": "s = \"rabbbit\", t = \"rabbit\"",
+          "output": "3",
+          "explanation": "s has three b's and t needs two of them in order, and there are 3 ways to choose which two."
+        },
+        {
+          "input": "s = \"babgbag\", t = \"bag\"",
+          "output": "5",
+          "explanation": "There are 5 different choices of positions that spell b, a, g in order."
+        }
+      ],
+      "intuition": "Let dp[j] be the number of ways to form the first j characters of t using the part of s seen so far. dp[0] = 1 because the empty prefix can always be formed one way. When we read a new character s[i-1], every old way stays valid (we skip this char). If s[i-1] equals t[j-1], we also get dp[j-1] new ways by using this char as the j-th letter. So dp[j] += dp[j-1]. Going j from high to low lets one 1D array act as the old and new rows at the same time, just like 0/1 knapsack.",
+      "approach": [
+        "n = s.length(), m = t.length(). dp has size m + 1 with dp[0] = 1.",
+        "For i from 1 to n, loop j from min(i, m) down to 1.",
+        "If s.charAt(i-1) == t.charAt(j-1), do dp[j] += dp[j-1].",
+        "Return dp[m].",
+        "Note: plain int is used on purpose. Some middle values can overflow, but since we only add, the result is correct modulo 2^32 and the final answer is promised to fit in an int, so it comes out right."
+      ],
+      "dryRun": [
+        "t = r a b b i t, m = 6, dp = [1,0,0,0,0,0,0]",
+        "i=1 'r': j=1 matches 'r', dp[1] += dp[0] = 1. dp = [1,1,0,0,0,0,0]",
+        "i=2 'a': j=2 matches 'a', dp[2] += dp[1] = 1. dp = [1,1,1,0,0,0,0]",
+        "i=3 'b': j=3 matches, dp[3] += dp[2] = 1. dp = [1,1,1,1,0,0,0]",
+        "i=4 'b': j=4 matches, dp[4] += dp[3] = 1. j=3 matches, dp[3] += dp[2] = 2. dp = [1,1,1,2,1,0,0]",
+        "i=5 'b': j=4 matches, dp[4] = 1 + 2 = 3. j=3 matches, dp[3] = 2 + 1 = 3. dp = [1,1,1,3,3,0,0]",
+        "i=6 'i': j=5 matches, dp[5] += dp[4] = 3. dp = [1,1,1,3,3,3,0]",
+        "i=7 't': j=6 matches, dp[6] += dp[5] = 3",
+        "Return dp[6] = 3"
+      ],
+      "complexity": {
+        "time": "O(n*m)",
+        "space": "O(m)"
+      },
+      "edgeCases": [
+        "t longer than s: answer 0 (dp[m] is never reached).",
+        "s equals t: answer 1.",
+        "Repeated letters like s = \"aaaa\", t = \"aa\": answer is C(4,2) = 6.",
+        "Upper and lower case are different letters."
+      ],
+      "takeaway": "Counting ways to match one string inside another is a 2D DP on prefixes; compress to 1D by looping j backwards."
+    }
+  ]
+}

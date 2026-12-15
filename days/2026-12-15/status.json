@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-15",
+  "problems": {
+    "find-all-groups-of-farmland": {
+      "folder": "01-find-all-groups-of-farmland",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-the-difference": {
+      "folder": "02-find-the-difference",
+      "verdict": null,
+      "attempts": 0
+    },
+    "next-greater-element-ii": {
+      "folder": "03-next-greater-element-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "car-pooling": {
+      "folder": "04-car-pooling",
+      "verdict": null,
+      "attempts": 0
+    },
+    "distinct-subsequences": {
+      "folder": "05-distinct-subsequences",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

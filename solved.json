@@ -2182,6 +2182,69 @@
         "Ordered Set"
       ],
       "date": "2026-12-14"
+    },
+    {
+      "slug": "find-all-groups-of-farmland",
+      "id": 1992,
+      "title": "Find All Groups of Farmland",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Matrix"
+      ],
+      "date": "2026-12-15"
+    },
+    {
+      "slug": "find-the-difference",
+      "id": 389,
+      "title": "Find the Difference",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Bit Manipulation",
+        "Sorting"
+      ],
+      "date": "2026-12-15"
+    },
+    {
+      "slug": "next-greater-element-ii",
+      "id": 503,
+      "title": "Next Greater Element II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "date": "2026-12-15"
+    },
+    {
+      "slug": "car-pooling",
+      "id": 1094,
+      "title": "Car Pooling",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Simulation",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-15"
+    },
+    {
+      "slug": "distinct-subsequences",
+      "id": 115,
+      "title": "Distinct Subsequences",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-15"
     }
   ]
 }
