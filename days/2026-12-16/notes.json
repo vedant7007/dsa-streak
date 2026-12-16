@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-16",
+  "problems": [
+    {
+      "folder": "01-longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "id": 3738,
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "potd": true,
+      "problem": "You may change at most one number in the array to any value you like. After that, return the length of the longest contiguous part of the array that never goes down (each element is greater than or equal to the one before it).",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,1,2]",
+          "output": "4",
+          "explanation": "Change nums[3] = 1 to 3. The array becomes [1,2,3,3,2] and [1,2,3,3] is non-decreasing with length 4."
+        },
+        {
+          "input": "nums = [2,2,2,2,2]",
+          "output": "5",
+          "explanation": "All values are equal, so the whole array is already non-decreasing."
+        }
+      ],
+      "intuition": "Think about which index i we replace. The best window through i is made of a non-decreasing run that ends just before i, then i itself, then a non-decreasing run that starts just after i. So precompute l[i] = length of the run ending at i and r[i] = length of the run starting at i. If we replace i we can always extend one side by 1 (pick a value that fits). We can glue both sides together only when nums[i-1] <= nums[i+1], because then a value between them can sit at i. Also consider not replacing anything, which is just l[i].",
+      "approach": [
+        "Build l: l[0] = 1, and l[i] = l[i-1] + 1 if nums[i] >= nums[i-1], else 1.",
+        "Build r from the right: r[n-1] = 1, and r[i] = r[i+1] + 1 if nums[i] <= nums[i+1], else 1.",
+        "For every i, update ans with l[i] (no replacement).",
+        "If i > 0, ans = max(ans, l[i-1] + 1): replace i so it continues the left run.",
+        "If i < n-1, ans = max(ans, r[i+1] + 1): replace i so it leads into the right run.",
+        "If both neighbours exist and nums[i-1] <= nums[i+1], ans = max(ans, l[i-1] + 1 + r[i+1]): replace i to join both runs.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [1,2,3,1,2], n = 5",
+        "l = [1,2,3,1,2]",
+        "r = [3,2,1,2,1]",
+        "i=0: l[0]=1, r[1]+1=3, ans=3",
+        "i=1: l[1]=2, l[0]+1=2, r[2]+1=2, nums[0]=1 <= nums[2]=3 so l[0]+1+r[2]=3, ans=3",
+        "i=2: l[2]=3, l[1]+1=3, r[3]+1=3, nums[1]=2 <= nums[3]=1 is false, ans=3",
+        "i=3: l[3]=1, l[2]+1=4, ans=4, r[4]+1=2, nums[2]=3 <= nums[4]=2 is false",
+        "i=4: l[4]=2, l[3]+1=2, ans stays 4",
+        "return 4"
+      ],
+      "complexity": {
+        "time": "O(n), three linear passes",
+        "space": "O(n) for the l and r arrays"
+      },
+      "edgeCases": [
+        "Single element: answer is 1.",
+        "Already non-decreasing (all equal): answer is n, the l[i] check covers it.",
+        "Strictly decreasing: answer is 2 (replace one element to match its neighbour).",
+        "Values near plus or minus 10^9: only comparisons, no sums of values, so no overflow."
+      ],
+      "takeaway": "For 'change at most one element' on subarrays, precompute the run ending at each index and the run starting at each index, then try every index as the changed one.",
+      "link": "https://leetcode.com/problems/longest-non-decreasing-subarray-after-replacing-at-most-one-element/"
+    },
+    {
+      "folder": "02-longest-common-prefix",
+      "id": 14,
+      "title": "Longest Common Prefix",
+      "slug": "longest-common-prefix",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "String",
+        "Trie"
+      ],
+      "potd": false,
+      "problem": "Given a list of strings, return the longest starting part that all of them share. If they share nothing, return an empty string.",
+      "examples": [
+        {
+          "input": "strs = [\"flower\",\"flow\",\"flight\"]",
+          "output": "\"fl\"",
+          "explanation": "All three start with \"fl\" but the third letter differs."
+        },
+        {
+          "input": "strs = [\"dog\",\"racecar\",\"car\"]",
+          "output": "\"\"",
+          "explanation": "There is no common prefix among the input strings."
+        }
+      ],
+      "intuition": "Read the strings column by column (vertical scanning). Take the first string s as the reference. At column i every string must have the same character as s.charAt(i). The first column where some string is too short or has a different character is where the prefix ends.",
+      "approach": [
+        "Let s = strs[0].",
+        "For each index i in s, let c = s.charAt(i).",
+        "For every other string strs[j]: if i >= strs[j].length() or strs[j].charAt(i) != c, return s.substring(0, i).",
+        "If the loop finishes, all of s is a common prefix, so return s."
+      ],
+      "dryRun": [
+        "s = \"flower\"",
+        "i=0, c='f': \"flow\" has 'f', \"flight\" has 'f'",
+        "i=1, c='l': both have 'l'",
+        "i=2, c='o': \"flow\" has 'o', \"flight\" has 'i' which is != 'o'",
+        "return s.substring(0, 2) = \"fl\""
+      ],
+      "complexity": {
+        "time": "O(S) where S is the total number of characters, we stop at the first mismatch",
+        "space": "O(1) extra besides the returned substring"
+      },
+      "edgeCases": [
+        "Only one string: the answer is that string.",
+        "An empty string in the list: the answer is \"\".",
+        "All strings identical: the answer is the full string.",
+        "First string is the longest: the shorter strings end the prefix through the length check."
+      ],
+      "takeaway": "Common prefix of many strings: scan column by column against the first string and stop at the first mismatch or short string.",
+      "link": "https://leetcode.com/problems/longest-common-prefix/"
+    },
+    {
+      "folder": "03-rotate-list",
+      "id": 61,
+      "title": "Rotate List",
+      "slug": "rotate-list",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Two Pointers"
+      ],
+      "potd": false,
+      "problem": "Given a linked list, move the last k nodes to the front (rotate it to the right by k places). k can be much bigger than the list length.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5], k = 2",
+          "output": "[4,5,1,2,3]",
+          "explanation": "Rotate once: [5,1,2,3,4]. Rotate again: [4,5,1,2,3]."
+        },
+        {
+          "input": "head = [0,1,2], k = 4",
+          "output": "[2,0,1]",
+          "explanation": "Rotating 3 times gives the same list back, so 4 rotations equal 1 rotation."
+        }
+      ],
+      "intuition": "Rotating by n (the length) gives the same list, so only k % n matters. After that, rotating by k means the new head is the node at position n-k (0-indexed). So find the tail and the length, cut the list just before the new head, and connect the old tail to the old head.",
+      "approach": [
+        "If the list has 0 or 1 nodes, return head.",
+        "Walk to the tail while counting n.",
+        "k %= n. If k == 0, return head.",
+        "Move cur from head n-k-1 steps, so cur is the last node of the new list.",
+        "res = cur.next is the new head. Set cur.next = null.",
+        "Set tail.next = head and return res."
+      ],
+      "dryRun": [
+        "head = 1->2->3->4->5, k = 2",
+        "Walk to tail: tail = 5, n = 5",
+        "k = 2 % 5 = 2, not 0",
+        "cur starts at 1, loop i=1..3 (i < n-k = 3): cur = 2, then cur = 3",
+        "res = cur.next = 4, cur.next = null so the list is 1->2->3",
+        "tail.next = head so 5 -> 1",
+        "Result: 4->5->1->2->3"
+      ],
+      "complexity": {
+        "time": "O(n), at most two passes",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Empty list: return null.",
+        "Single node: always the same list.",
+        "k == 0 or k a multiple of n: return the list unchanged.",
+        "k up to 2 * 10^9: the k % n step avoids any long loop."
+      ],
+      "takeaway": "Rotation problems: reduce k with k % n, then cut at n-k and reconnect the tail to the head.",
+      "link": "https://leetcode.com/problems/rotate-list/"
+    },
+    {
+      "folder": "04-kth-smallest-element-in-a-sorted-matrix",
+      "id": 378,
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "slug": "kth-smallest-element-in-a-sorted-matrix",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "Every row and every column of an n x n matrix is sorted in increasing order. Return the kth smallest value in the whole matrix (duplicates count separately). Use less than O(n^2) extra memory.",
+      "examples": [
+        {
+          "input": "matrix = [[1,5,9],[10,11,13],[12,13,15]], k = 8",
+          "output": "13",
+          "explanation": "Sorted values are [1,5,9,10,11,12,13,13,15] and the 8th is 13."
+        },
+        {
+          "input": "matrix = [[-5]], k = 1",
+          "output": "-5",
+          "explanation": "Only one value."
+        }
+      ],
+      "intuition": "Binary search on the answer value, not on positions. For a guess mid, count how many cells are <= mid. Because rows and columns are sorted, this count can be done in O(n) with a staircase walk: start at the top right column j and move j left while the value is too big; the column pointer only moves left as we go down the rows. If the count is at least k, the answer is <= mid, otherwise it is > mid. The smallest value with count >= k is always an actual matrix value.",
+      "approach": [
+        "l = matrix[0][0] (smallest), r = matrix[n-1][n-1] (largest). Use long so (r - l) cannot overflow.",
+        "While l < r: mid = l + (r - l) / 2.",
+        "Count: j = n-1, cnt = 0. For each row i, while j >= 0 and matrix[i][j] > mid, j--. Then cnt += j + 1.",
+        "If cnt >= k, r = mid, else l = mid + 1.",
+        "Return l."
+      ],
+      "dryRun": [
+        "l = 1, r = 15",
+        "mid = 8: row0 counts 2 (1,5), row1 0, row2 0, cnt = 2 < 8, l = 9",
+        "mid = 12: row0 3, row1 2 (10,11), row2 1 (12), cnt = 6 < 8, l = 13",
+        "mid = 14: row0 3, row1 3, row2 2 (12,13), cnt = 8 >= 8, r = 14",
+        "mid = 13: row0 3, row1 3, row2 2, cnt = 8 >= 8, r = 13",
+        "l == r == 13, return 13"
+      ],
+      "complexity": {
+        "time": "O(n log(max - min)), about 32 iterations of an O(n) count",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "1 x 1 matrix: return the only value.",
+        "Many duplicates: counting <= mid handles them naturally.",
+        "k = 1 and k = n^2: returns the min and max.",
+        "Values from -10^9 to 10^9: r - l reaches 2 * 10^9, so l, r, mid are long."
+      ],
+      "takeaway": "When values are sorted in 2D and you need the kth value, binary search on the value and count cells <= mid with a staircase walk.",
+      "link": "https://leetcode.com/problems/kth-smallest-element-in-a-sorted-matrix/"
+    },
+    {
+      "folder": "05-maximum-profit-in-job-scheduling",
+      "id": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "slug": "maximum-profit-in-job-scheduling",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Dynamic Programming",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Each job has a start time, end time and profit. Pick a set of jobs that do not overlap (a job may start exactly when another ends) to get the maximum total profit.",
+      "examples": [
+        {
+          "input": "startTime = [1,2,3,3], endTime = [3,4,5,6], profit = [50,10,40,70]",
+          "output": "120",
+          "explanation": "Take the first and fourth job: [1-3] + [3-6] gives 50 + 70 = 120."
+        },
+        {
+          "input": "startTime = [1,2,3,4,6], endTime = [3,5,10,6,9], profit = [20,20,100,70,60]",
+          "output": "150",
+          "explanation": "Take the first, fourth and fifth job: 20 + 70 + 60 = 150."
+        },
+        {
+          "input": "startTime = [1,1,1], endTime = [2,3,4], profit = [5,6,4]",
+          "output": "6",
+          "explanation": "All jobs overlap, so take the single best one with profit 6."
+        }
+      ],
+      "intuition": "Sort jobs by end time. Let dp[i] be the best profit using only the first i jobs. For job i we either skip it (dp[i-1]) or take it. If we take it, the previous jobs we can keep are exactly those that end at or before its start. Since jobs are sorted by end, those form a prefix, and binary search finds its length l. Then taking job i gives dp[l] + profit.",
+      "approach": [
+        "Pack each job as {start, end, profit} and sort by end.",
+        "dp[0] = 0.",
+        "For i from 1 to n: s = start of job i-1 (in sorted order).",
+        "Binary search l in [0, i-1] = number of earlier jobs with end <= s.",
+        "dp[i] = max(dp[i-1], dp[l] + profit of job i-1).",
+        "Return dp[n]."
+      ],
+      "dryRun": [
+        "Sorted jobs: [1,3,50], [2,4,10], [3,5,40], [3,6,70], dp[0] = 0",
+        "i=1: s=1, l=0, dp[1] = max(0, 0+50) = 50",
+        "i=2: s=2, mid=1: end 3 <= 2 false, r=0, l=0, dp[2] = max(50, 0+10) = 50",
+        "i=3: s=3, mid=1: end 3 <= 3 true, l=1; mid=2: end 4 <= 3 false, r=1. dp[3] = max(50, dp[1]+40 = 90) = 90",
+        "i=4: s=3, mid=2: end 4 <= 3 false, r=1; mid=1: true, l=1. dp[4] = max(90, dp[1]+70 = 120) = 120",
+        "return dp[4] = 120"
+      ],
+      "complexity": {
+        "time": "O(n log n) for sorting plus a binary search per job",
+        "space": "O(n) for jobs and dp"
+      },
+      "edgeCases": [
+        "Single job: its profit.",
+        "Jobs that touch (end == next start) are allowed, so the check is end <= s.",
+        "All jobs overlap: answer is the max single profit.",
+        "Max total is 5 * 10^4 * 10^4 = 5 * 10^8, fits in int."
+      ],
+      "takeaway": "Weighted interval scheduling: sort by end time, dp over the prefix, binary search for the last job that ends before the current start.",
+      "link": "https://leetcode.com/problems/maximum-profit-in-job-scheduling/"
+    }
+  ]
+}

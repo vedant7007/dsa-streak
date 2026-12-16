@@ -2245,6 +2245,67 @@
         "Dynamic Programming"
       ],
       "date": "2026-12-15"
+    },
+    {
+      "slug": "longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "id": 3738,
+      "title": "Longest Non-Decreasing Subarray After Replacing at Most One Element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "longest-common-prefix",
+      "id": 14,
+      "title": "Longest Common Prefix",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "String",
+        "Trie"
+      ],
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "rotate-list",
+      "id": 61,
+      "title": "Rotate List",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Two Pointers"
+      ],
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "kth-smallest-element-in-a-sorted-matrix",
+      "id": 378,
+      "title": "Kth Smallest Element in a Sorted Matrix",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sorting",
+        "Heap (Priority Queue)",
+        "Matrix"
+      ],
+      "date": "2026-12-16"
+    },
+    {
+      "slug": "maximum-profit-in-job-scheduling",
+      "id": 1235,
+      "title": "Maximum Profit in Job Scheduling",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Dynamic Programming",
+        "Sorting"
+      ],
+      "date": "2026-12-16"
     }
   ]
 }

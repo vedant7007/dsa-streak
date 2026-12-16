@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-16",
+  "problems": {
+    "longest-non-decreasing-subarray-after-replacing-at-most-one-element": {
+      "folder": "01-longest-non-decreasing-subarray-after-replacing-at-most-one-element",
+      "verdict": null,
+      "attempts": 0
+    },
+    "longest-common-prefix": {
+      "folder": "02-longest-common-prefix",
+      "verdict": null,
+      "attempts": 0
+    },
+    "rotate-list": {
+      "folder": "03-rotate-list",
+      "verdict": null,
+      "attempts": 0
+    },
+    "kth-smallest-element-in-a-sorted-matrix": {
+      "folder": "04-kth-smallest-element-in-a-sorted-matrix",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximum-profit-in-job-scheduling": {
+      "folder": "05-maximum-profit-in-job-scheduling",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
