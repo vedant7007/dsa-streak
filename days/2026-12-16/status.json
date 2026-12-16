@@ -3,28 +3,44 @@
   "problems": {
     "longest-non-decreasing-subarray-after-replacing-at-most-one-element": {
       "folder": "01-longest-non-decreasing-subarray-after-replacing-at-most-one-element",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:55",
+      "runtime": "17 ms",
+      "memory": "116.86 MB"
     },
     "longest-common-prefix": {
       "folder": "02-longest-common-prefix",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:56",
+      "runtime": "1 ms",
+      "memory": "42.81 MB"
     },
     "rotate-list": {
       "folder": "03-rotate-list",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:57",
+      "runtime": "0 ms",
+      "memory": "43.91 MB"
     },
     "kth-smallest-element-in-a-sorted-matrix": {
       "folder": "04-kth-smallest-element-in-a-sorted-matrix",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:57",
+      "runtime": "1 ms",
+      "memory": "51.80 MB"
     },
     "maximum-profit-in-job-scheduling": {
       "folder": "05-maximum-profit-in-job-scheduling",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:58",
+      "runtime": "26 ms",
+      "memory": "68.71 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
