@@ -3,28 +3,44 @@
   "problems": {
     "longest-arithmetic-sequence-after-changing-at-most-one-element": {
       "folder": "01-longest-arithmetic-sequence-after-changing-at-most-one-element",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:01",
+      "runtime": "25 ms",
+      "memory": "162.25 MB"
     },
     "assign-cookies": {
       "folder": "02-assign-cookies",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "16 ms",
+      "memory": "50.34 MB"
     },
     "find-eventual-safe-states": {
       "folder": "03-find-eventual-safe-states",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "20 ms",
+      "memory": "59.82 MB"
     },
     "restore-ip-addresses": {
       "folder": "04-restore-ip-addresses",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "7 ms",
+      "memory": "49.12 MB"
     },
     "sliding-window-median": {
       "folder": "05-sliding-window-median",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "113 ms",
+      "memory": "68.38 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
