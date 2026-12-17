@@ -2306,6 +2306,67 @@
         "Sorting"
       ],
       "date": "2026-12-16"
+    },
+    {
+      "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+      "id": 3872,
+      "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Enumeration"
+      ],
+      "date": "2026-12-17"
+    },
+    {
+      "slug": "assign-cookies",
+      "id": 455,
+      "title": "Assign Cookies",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Greedy",
+        "Sorting"
+      ],
+      "date": "2026-12-17"
+    },
+    {
+      "slug": "find-eventual-safe-states",
+      "id": 802,
+      "title": "Find Eventual Safe States",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort"
+      ],
+      "date": "2026-12-17"
+    },
+    {
+      "slug": "restore-ip-addresses",
+      "id": 93,
+      "title": "Restore IP Addresses",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Backtracking"
+      ],
+      "date": "2026-12-17"
+    },
+    {
+      "slug": "sliding-window-median",
+      "id": 480,
+      "title": "Sliding Window Median",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-17"
     }
   ]
 }

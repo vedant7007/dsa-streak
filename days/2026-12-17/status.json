@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-17",
+  "problems": {
+    "longest-arithmetic-sequence-after-changing-at-most-one-element": {
+      "folder": "01-longest-arithmetic-sequence-after-changing-at-most-one-element",
+      "verdict": null,
+      "attempts": 0
+    },
+    "assign-cookies": {
+      "folder": "02-assign-cookies",
+      "verdict": null,
+      "attempts": 0
+    },
+    "find-eventual-safe-states": {
+      "folder": "03-find-eventual-safe-states",
+      "verdict": null,
+      "attempts": 0
+    },
+    "restore-ip-addresses": {
+      "folder": "04-restore-ip-addresses",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sliding-window-median": {
+      "folder": "05-sliding-window-median",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

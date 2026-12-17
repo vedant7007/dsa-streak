@@ -1,0 +1,293 @@
+{
+  "date": "2026-12-17",
+  "problems": [
+    {
+      "folder": "01-longest-arithmetic-sequence-after-changing-at-most-one-element",
+      "id": 3872,
+      "title": "Longest Arithmetic Sequence After Changing At Most One Element",
+      "slug": "longest-arithmetic-sequence-after-changing-at-most-one-element",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Enumeration"
+      ],
+      "potd": true,
+      "problem": "You get an array nums. You may change at most one element to any integer you like. After that, pick a subarray where every pair of neighbours has the same difference (an arithmetic subarray). Return the longest length you can get.",
+      "examples": [
+        {
+          "input": "nums = [9,7,5,10,1]",
+          "output": "5",
+          "explanation": "Change nums[3] = 10 to 3. The array becomes [9,7,5,3,1], which is arithmetic with difference -2, so the whole array of length 5 works."
+        },
+        {
+          "input": "nums = [1,2,6,7]",
+          "output": "3",
+          "explanation": "Change nums[0] = 1 to -2, giving [-2,2,6,7]. The subarray [-2,2,6] has difference 4, length 3. No single change makes all 4 elements arithmetic."
+        }
+      ],
+      "intuition": "Without any change, l[i] is the longest arithmetic run ending at i and r[i] is the longest run starting at i. A change can help in only three ways: extend a run by one on its right (change nums[i] to continue l[i-1]), extend a run by one on its left (change nums[i] to fit before r[i+1]), or fix a middle element nums[i] so that the run on its left and the run on its right join. Joining only works if the gap nums[i+1] - nums[i-1] is even, because the new value must sit exactly in the middle, giving difference d = (nums[i+1] - nums[i-1]) / 2. The left side then contributes l[i-1] only if its own difference equals d (else just nums[i-1] alone), and the same for the right side with r[i+1].",
+      "approach": [
+        "Build l: l[0] = 1, l[1] = 2, and l[i] = l[i-1] + 1 if nums[i] - nums[i-1] equals nums[i-1] - nums[i-2], else 2.",
+        "Build r the same way from the right: r[n-1] = 1, r[n-2] = 2.",
+        "For every index i, update ans with l[i] (no change).",
+        "If i > 0, try ans = l[i-1] + 1 (change nums[i] to extend the left run).",
+        "If i < n-1, try ans = r[i+1] + 1 (change nums[i] to extend the right run).",
+        "If i is in the middle and nums[i+1] - nums[i-1] is even, let d be half of it. a = l[i-1] if nums[i-1] - nums[i-2] == d else 1. b = r[i+1] if nums[i+2] - nums[i+1] == d else 1. Try ans = a + 1 + b.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [9,7,5,10,1], n = 5",
+        "l = [1,2,3,2,2] (9,7,5 has diff -2, then the pattern breaks)",
+        "r = [3,2,2,2,1]",
+        "i=0: l[0]=1, r[1]+1=3, ans=3",
+        "i=1: l[0]+1=2, r[2]+1=3, middle: nums[2]-nums[0]=-4, d=-2, a=1 (i<2), nums[3]-nums[2]=5 != -2 so b=1, total 3. ans=3",
+        "i=2: l[2]=3, middle gap nums[3]-nums[1]=3 is odd, skip. ans=3",
+        "i=3: l[2]+1=4, ans=4. middle: nums[4]-nums[2]=-4, d=-2, nums[2]-nums[1]=-2 == d so a=l[2]=3, i+2=5 is out of range so b=1, total 3+1+1=5. ans=5",
+        "i=4: l[3]+1=3. Final ans = 5"
+      ],
+      "complexity": {
+        "time": "O(n), two passes to build l and r and one pass over every index",
+        "space": "O(n) for the l and r arrays"
+      },
+      "edgeCases": [
+        "All equal elements: difference 0 everywhere, answer is n.",
+        "Odd gap around an element: that element cannot be the bridge, only the extend-by-one options apply.",
+        "Bad element at the very start or end: extend r[1] or l[n-2] by one to cover the whole array.",
+        "Left run has a different difference than d: only nums[i-1] itself joins (a = 1)."
+      ],
+      "takeaway": "\"Change at most one element\" on subarrays: precompute best run ending at i and starting at i, then try every i as the changed element and glue left and right.",
+      "link": "https://leetcode.com/problems/longest-arithmetic-sequence-after-changing-at-most-one-element/"
+    },
+    {
+      "folder": "02-assign-cookies",
+      "id": 455,
+      "title": "Assign Cookies",
+      "slug": "assign-cookies",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Greedy",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Each child has a greed value g[i] and each cookie has a size s[j]. A child is happy if they get one cookie with size at least their greed. Each child gets at most one cookie. Return the maximum number of happy children.",
+      "examples": [
+        {
+          "input": "g = [1,2,3], s = [1,1]",
+          "output": "1",
+          "explanation": "Both cookies have size 1, so only the child with greed 1 can be made happy."
+        },
+        {
+          "input": "g = [1,2], s = [1,2,3]",
+          "output": "2",
+          "explanation": "The cookies are big enough for both children."
+        }
+      ],
+      "intuition": "Sort both arrays. The least greedy child is the easiest to satisfy, so give them the smallest cookie that works. Using a bigger cookie than needed would only waste it. If the current smallest cookie cannot satisfy the least greedy child, it cannot satisfy anyone, so throw it away.",
+      "approach": [
+        "Sort g and s.",
+        "Keep i for children and j for cookies, both starting at 0.",
+        "While both are in range: if s[j] >= g[i], child i is happy, so i++. Either way move to the next cookie with j++.",
+        "Return i, the number of happy children."
+      ],
+      "dryRun": [
+        "g = [1,2,3], s = [1,1] (already sorted)",
+        "i=0, j=0: s[0]=1 >= g[0]=1, so i=1, j=1",
+        "i=1, j=1: s[1]=1 < g[1]=2, so only j=2",
+        "j reached s.length, stop",
+        "return i = 1"
+      ],
+      "complexity": {
+        "time": "O(n log n + m log m) for sorting, the two pointer scan is linear",
+        "space": "O(1) extra, or O(log n) for the sort"
+      },
+      "edgeCases": [
+        "No cookies (s is empty): answer 0.",
+        "More cookies than children: stops when every child is happy.",
+        "Huge values up to 2^31 - 1: only comparisons, no overflow.",
+        "Duplicate greed values: each needs its own cookie."
+      ],
+      "takeaway": "Matching two sorted lists greedily: smallest resource that fits the smallest demand, advance with two pointers.",
+      "link": "https://leetcode.com/problems/assign-cookies/"
+    },
+    {
+      "folder": "03-find-eventual-safe-states",
+      "id": 802,
+      "title": "Find Eventual Safe States",
+      "slug": "find-eventual-safe-states",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort"
+      ],
+      "potd": false,
+      "problem": "You get a directed graph as an adjacency list. A node with no outgoing edges is terminal. A node is safe if every path from it ends at a terminal node, meaning it can never get stuck in a cycle. Return all safe nodes in increasing order.",
+      "examples": [
+        {
+          "input": "graph = [[1,2],[2,3],[5],[0],[5],[],[]]",
+          "output": "[2,4,5,6]",
+          "explanation": "Nodes 5 and 6 are terminal. Every path from 2, 4, 5 and 6 ends at 5 or 6. Nodes 0, 1, 3 can loop through 0 -> 1 -> 3 -> 0."
+        },
+        {
+          "input": "graph = [[1,2,3,4],[1,2],[3,4],[0,4],[]]",
+          "output": "[4]",
+          "explanation": "Only node 4 is terminal and every other node can reach a cycle."
+        }
+      ],
+      "intuition": "Terminal nodes are safe. A node becomes safe once all of its outgoing edges point to safe nodes. This is exactly Kahn's topological sort on the reversed graph: out[i] counts outgoing edges not yet known to be safe, and when it drops to 0 the node is safe. Nodes on a cycle, or that can reach one, never reach 0.",
+      "approach": [
+        "Build adj as the reversed graph: for each edge i -> j add i to adj[j].",
+        "Set out[i] = graph[i].length.",
+        "Push every node with out[i] == 0 (terminal) into the queue q.",
+        "Pop cur, mark safe[cur] = true, and for each p in adj[cur] decrease out[p]. If it becomes 0, push p.",
+        "Collect all i with safe[i] in order (already sorted because we scan 0 to n-1)."
+      ],
+      "dryRun": [
+        "graph = [[1,2],[2,3],[5],[0],[5],[],[]]",
+        "out = [2,2,1,1,1,0,0]",
+        "adj: adj[0]=[3], adj[1]=[0], adj[2]=[0,1], adj[3]=[1], adj[5]=[2,4]",
+        "q = [5,6]",
+        "pop 5: safe. adj[5]=[2,4]: out[2]=0 push 2, out[4]=0 push 4. q=[6,2,4]",
+        "pop 6: safe, nothing to update",
+        "pop 2: safe. adj[2]=[0,1]: out[0]=1, out[1]=1",
+        "pop 4: safe, nothing to update. q empty",
+        "0, 1, 3 still have out > 0 (they are on the cycle 0 -> 1 -> 3 -> 0)",
+        "ans = [2,4,5,6]"
+      ],
+      "complexity": {
+        "time": "O(n + e) where e is the number of edges",
+        "space": "O(n + e) for the reversed graph and queue"
+      },
+      "edgeCases": [
+        "Self loop like [[0]]: out never reaches 0, node is not safe.",
+        "Single terminal node [[]]: answer [0].",
+        "Long chain of 10^4 nodes: BFS avoids deep recursion.",
+        "Node pointing to both a safe node and a cycle: not safe, because one edge stays counted."
+      ],
+      "takeaway": "\"Every path ends safely\" in a directed graph: reverse the edges and run Kahn's algorithm from the terminal nodes.",
+      "link": "https://leetcode.com/problems/find-eventual-safe-states/"
+    },
+    {
+      "folder": "04-restore-ip-addresses",
+      "id": 93,
+      "title": "Restore IP Addresses",
+      "slug": "restore-ip-addresses",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Given a string of digits, insert three dots to make a valid IPv4 address. Each of the 4 parts must be between 0 and 255 with no leading zeros (\"0\" is fine, \"01\" is not). Return all possible addresses in any order.",
+      "examples": [
+        {
+          "input": "s = \"25525511135\"",
+          "output": "[\"255.255.11.135\",\"255.255.111.35\"]",
+          "explanation": "Only these two ways split the digits into 4 valid parts."
+        },
+        {
+          "input": "s = \"0000\"",
+          "output": "[\"0.0.0.0\"]",
+          "explanation": "Each part must be a single 0 because \"00\" has a leading zero."
+        },
+        {
+          "input": "s = \"101023\"",
+          "output": "[\"1.0.10.23\",\"1.0.102.3\",\"10.1.0.23\",\"10.10.2.3\",\"101.0.2.3\"]",
+          "explanation": "All five splits give 4 parts in range without leading zeros."
+        }
+      ],
+      "intuition": "Every part is 1 to 3 digits long, so at each step there are at most 3 choices. Try each choice, recurse for the next part, and undo. Stop early when a part has a leading zero or goes above 255, because making it longer only makes it worse. With only 4 levels and 3 choices each, there are at most 81 paths.",
+      "approach": [
+        "dfs(s, i, parts, cur): i is the next index to use, parts is how many parts are already placed, cur is the address built so far with a leading dot.",
+        "If parts == 4: if i == s.length() add cur.substring(1) to res. Return either way.",
+        "For len = 1 to 3 (while i + len fits): t = s.substring(i, i + len).",
+        "If t has more than one digit and starts with '0', break. If t > 255, break.",
+        "Recurse with dfs(s, i + len, parts + 1, cur + \".\" + t)."
+      ],
+      "dryRun": [
+        "s = \"25525511135\" (length 11), start dfs(i=0, parts=0, cur=\"\")",
+        "Try t=\"2\", then \"5\", \"5\", \"2\": parts=4 but i=4 != 11, rejected. Short parts leave too many digits",
+        "Try t=\"255\" (i=3), then t=\"255\" (i=6)",
+        "Next t=\"1\" (i=7), last part \"1135\" would need 4 digits, but len max is 3, so i never reaches 11",
+        "Next t=\"11\" (i=8), then t=\"135\" (i=11), parts=4 and i=11: add \"255.255.11.135\"",
+        "Next t=\"111\" (i=9), then t=\"35\" (i=11): add \"255.255.111.35\"",
+        "Branches like t=\"511\" break because 511 > 255",
+        "res = [\"255.255.11.135\", \"255.255.111.35\"]"
+      ],
+      "complexity": {
+        "time": "O(3^4 * L) = O(1) effectively, at most 81 paths and each builds a short string",
+        "space": "O(1) recursion depth 4, plus the output"
+      },
+      "edgeCases": [
+        "Length below 4 or above 12: no answer, the recursion naturally finds none.",
+        "Zeros like \"0000\" or \"010010\": a 0 must be its own part.",
+        "\"255255255255\": exactly one answer.",
+        "Parts like 256: rejected by the > 255 check."
+      ],
+      "takeaway": "Split a string into k valid pieces: backtrack over piece length, prune on invalid prefixes, and check that the string is used up at depth k.",
+      "link": "https://leetcode.com/problems/restore-ip-addresses/"
+    },
+    {
+      "folder": "05-sliding-window-median",
+      "id": 480,
+      "title": "Sliding Window Median",
+      "slug": "sliding-window-median",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "A window of size k slides over nums one step at a time. For each position, return the median of the k numbers inside the window. For even k the median is the average of the two middle numbers.",
+      "examples": [
+        {
+          "input": "nums = [1,3,-1,-3,5,3,6,7], k = 3",
+          "output": "[1.0,-1.0,-1.0,3.0,5.0,6.0]",
+          "explanation": "Windows [1,3,-1], [3,-1,-3], [-1,-3,5], [-3,5,3], [5,3,6], [3,6,7] have medians 1, -1, -1, 3, 5, 6."
+        },
+        {
+          "input": "nums = [1,2,3,4,2,3,1,4,2], k = 3",
+          "output": "[2.0,3.0,3.0,3.0,2.0,3.0,2.0]",
+          "explanation": "Each window of 3 is sorted and the middle value is taken."
+        }
+      ],
+      "intuition": "Keep the window split into two halves: lo holds the smaller half and hi the bigger half, with lo having the same size as hi or one more. Then the median is lo.last() for odd k, or the average of lo.last() and hi.first() for even k. Two heaps would do this, but removing the element that leaves the window is slow in a heap. A TreeSet removes in O(log k). We store indices instead of values so that duplicate values stay separate, and the comparator orders by value then by index.",
+      "approach": [
+        "Create lo and hi as TreeSet<Integer> of indices, ordered by nums value, ties broken by index.",
+        "For each i: if i >= k, remove index i - k from lo, or from hi if it was not in lo.",
+        "Add i to lo, then move lo's largest to hi (hi.add(lo.pollLast())). This keeps every lo value <= every hi value.",
+        "If hi is now bigger than lo, move hi's smallest back to lo.",
+        "Once i >= k - 1, write the median into ans[i - k + 1]. Cast to double before adding to avoid int overflow."
+      ],
+      "dryRun": [
+        "nums = [1,3,-1,-3,5,3,6,7], k = 3 (values shown instead of indices)",
+        "i=0: add 1 to lo, move to hi, hi bigger so back: lo={1}, hi={}",
+        "i=1: add 3: lo={1,3}, move 3: lo={1}, hi={3}",
+        "i=2: add -1: lo={-1,1}, move 1: hi={1,3}, hi bigger, move 1 back: lo={-1,1}, hi={3}. ans[0]=lo.last()=1",
+        "i=3: remove 1 (index 0) from lo: lo={-1}. add -3, move -1 to hi, move it back: lo={-3,-1}, hi={3}. ans[1]=-1",
+        "i=4: remove 3 (index 1) from hi: hi={}. add 5: lo={-3,-1,5}, move 5: lo={-3,-1}, hi={5}. ans[2]=-1",
+        "i=5: remove -1 from lo: lo={-3}. add 3, move 3 to hi, move it back: lo={-3,3}, hi={5}. ans[3]=3",
+        "i=6: remove -3: lo={3}. add 6, move 6: hi={5,6}, move 5 back: lo={3,5}, hi={6}. ans[4]=5",
+        "i=7: remove 5: lo={3}. add 7, move 7: hi={6,7}, move 6 back: lo={3,6}, hi={7}. ans[5]=6",
+        "ans = [1,-1,-1,3,5,6]"
+      ],
+      "complexity": {
+        "time": "O(n log k), each step does a constant number of TreeSet operations",
+        "space": "O(k) for the two sets plus the output"
+      },
+      "edgeCases": [
+        "k = 1: every number is its own median.",
+        "Duplicates: indices keep equal values distinct in the TreeSet.",
+        "Values near Integer.MAX_VALUE or MIN_VALUE: cast to double before adding.",
+        "k = n: a single window, the median of the whole array."
+      ],
+      "takeaway": "Running median with removals: two balanced halves (lo, hi). Use TreeSet of indices when elements must be deleted, plain heaps when they only get added.",
+      "link": "https://leetcode.com/problems/sliding-window-median/"
+    }
+  ]
+}
