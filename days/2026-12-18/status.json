@@ -3,28 +3,44 @@
   "problems": {
     "minimum-cost-to-divide-array-into-subarrays": {
       "folder": "01-minimum-cost-to-divide-array-into-subarrays",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "23:40",
+      "runtime": "35 ms",
+      "memory": "46.64 MB"
     },
     "convert-sorted-array-to-binary-search-tree": {
       "folder": "02-convert-sorted-array-to-binary-search-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "23:41",
+      "runtime": "0 ms",
+      "memory": "44.47 MB"
     },
     "single-element-in-a-sorted-array": {
       "folder": "03-single-element-in-a-sorted-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "23:41",
+      "runtime": "0 ms",
+      "memory": "52.32 MB"
     },
     "odd-even-linked-list": {
       "folder": "04-odd-even-linked-list",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "23:42",
+      "runtime": "0 ms",
+      "memory": "46.27 MB"
     },
     "critical-connections-in-a-network": {
       "folder": "05-critical-connections-in-a-network",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "23:42",
+      "runtime": "85 ms",
+      "memory": "200.12 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
