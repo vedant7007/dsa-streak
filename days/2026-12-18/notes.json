@@ -1,0 +1,267 @@
+{
+  "date": "2026-12-18",
+  "problems": [
+    {
+      "folder": "01-minimum-cost-to-divide-array-into-subarrays",
+      "id": 3500,
+      "title": "Minimum Cost to Divide Array Into Subarrays",
+      "slug": "minimum-cost-to-divide-array-into-subarrays",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Prefix Sum"
+      ],
+      "potd": true,
+      "problem": "Cut nums into consecutive pieces. The i-th piece nums[l..r] costs (sum of nums from index 0 up to r, plus k*i) multiplied by (sum of cost[l..r]). Find the smallest possible total cost over all ways of cutting.",
+      "examples": [
+        {
+          "input": "nums = [3,1,4], cost = [4,6,6], k = 1",
+          "output": "110",
+          "explanation": "Split into [3,1] and [4]. First piece: (3+1+1*1)*(4+6) = 50. Second piece: (3+1+4+1*2)*6 = 60. Total 110."
+        },
+        {
+          "input": "nums = [4,8,5,1,14,2,2,12,1], cost = [7,2,8,4,2,2,1,1,2], k = 7",
+          "output": "985",
+          "explanation": "Split into [4,8,5,1], [14,2,2], [12,1]. Costs 525 + 250 + 210 = 985."
+        }
+      ],
+      "intuition": "The annoying part is k*i, because the piece number i depends on all earlier cuts. Trick: sum of k*i*costSeg_i over all pieces equals k times the sum, over every piece, of the cost from that piece's start to the END of the array. Reason: piece i's cost is counted once by piece 1's suffix, once by piece 2's suffix, ..., once by its own suffix, so i times in total. So when a piece starts at l we can charge k*(pc[n]-pc[l]) right away and forget about i. After that the cost of a piece [l..r-1] depends only on l and r, which gives a simple prefix DP.",
+      "approach": [
+        "Build prefix sums pn (nums) and pc (cost), both of size n+1.",
+        "dp[r] = min cost to cut the first r elements, dp[0] = 0, others start at Long.MAX_VALUE.",
+        "For each end r from 1 to n, try every start l < r of the last piece.",
+        "Cost of that piece = pn[r] * (pc[r] - pc[l]) + k * (pc[n] - pc[l]).",
+        "dp[r] = min(dp[r], dp[l] + that cost).",
+        "Return dp[n]. Use long everywhere since values reach about 10^12."
+      ],
+      "dryRun": [
+        "nums = [3,1,4], cost = [4,6,6], k = 1",
+        "pn = [0,3,4,8], pc = [0,4,10,16], pc[n] = 16, dp[0] = 0",
+        "r=1: l=0 -> 0 + 3*4 + 1*16 = 28, dp[1] = 28",
+        "r=2: l=0 -> 0 + 4*10 + 16 = 56; l=1 -> 28 + 4*6 + 12 = 64; dp[2] = 56",
+        "r=3: l=0 -> 0 + 8*16 + 16 = 144; l=1 -> 28 + 8*12 + 12 = 136; l=2 -> 56 + 8*6 + 6 = 110",
+        "dp[3] = 110, return 110 (pieces [3,1] and [4])"
+      ],
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "n = 1: only one piece, answer is (nums[0] + k) * cost[0].",
+        "All values 1000 with n = 1000: totals near 10^12, so int would overflow; use long.",
+        "Equal values: many splits tie, dp just keeps the minimum."
+      ],
+      "takeaway": "When a cost depends on the index of a segment (k*i), rewrite it as a suffix contribution so each segment's cost depends only on its own endpoints."
+    },
+    {
+      "folder": "02-convert-sorted-array-to-binary-search-tree",
+      "id": 108,
+      "title": "Convert Sorted Array to Binary Search Tree",
+      "slug": "convert-sorted-array-to-binary-search-tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Tree",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Given a strictly increasing array, build a binary search tree from it whose left and right subtree heights never differ by more than 1 at any node.",
+      "examples": [
+        {
+          "input": "nums = [-10,-3,0,5,9]",
+          "output": "[0,-3,9,-10,null,5]",
+          "explanation": "[0,-10,5,null,-3,null,9] is also accepted. Any height-balanced BST with these values is fine."
+        },
+        {
+          "input": "nums = [1,3]",
+          "output": "[3,1]",
+          "explanation": "[1,null,3] and [3,1] are both height-balanced BSTs."
+        }
+      ],
+      "intuition": "The middle element splits the sorted array into two halves of almost equal size. Making it the root keeps the BST property (smaller left, larger right) and keeps both sides balanced. Repeat on each half.",
+      "approach": [
+        "Call build(nums, 0, n-1).",
+        "If l > r return null.",
+        "mid = (l + r) / 2, make a node with nums[mid].",
+        "root.left = build(l, mid-1), root.right = build(mid+1, r).",
+        "Return root."
+      ],
+      "dryRun": [
+        "nums = [-10,-3,0,5,9]",
+        "build(0,4): mid = 2, root = 0",
+        "  build(0,1): mid = 0, node -10; left = build(0,-1) = null; right = build(1,1) -> node -3",
+        "  build(3,4): mid = 3, node 5; left = null; right = build(4,4) -> node 9",
+        "Tree = [0,-10,5,null,-3,null,9], which is one of the accepted answers"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(log n) recursion stack"
+      },
+      "edgeCases": [
+        "Single element: one node tree.",
+        "Two elements: mid picks the first, second goes to the right.",
+        "Negative values work the same, only order matters."
+      ],
+      "takeaway": "Sorted array to balanced tree: pick the middle as root and recurse on both halves (divide and conquer)."
+    },
+    {
+      "folder": "03-single-element-in-a-sorted-array",
+      "id": 540,
+      "title": "Single Element in a Sorted Array",
+      "slug": "single-element-in-a-sorted-array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "A sorted array has every number twice except one number that appears once. Find that number in O(log n) time and O(1) space.",
+      "examples": [
+        {
+          "input": "nums = [1,1,2,3,3,4,4,8,8]",
+          "output": "2",
+          "explanation": "2 is the only value without a partner."
+        },
+        {
+          "input": "nums = [3,3,7,7,10,11,11]",
+          "output": "10",
+          "explanation": "10 is the only value without a partner."
+        }
+      ],
+      "intuition": "Before the single element, every pair starts at an even index (nums[0]=nums[1], nums[2]=nums[3], ...). After the single element the pairs shift and start at odd indices. So look at an even index mid: if nums[mid] == nums[mid+1] the pairing is still normal and the answer is to the right; otherwise the answer is at mid or to its left.",
+      "approach": [
+        "l = 0, r = n-1.",
+        "While l < r: mid = l + (r-l)/2, and if mid is odd do mid-- so it is even.",
+        "If nums[mid] == nums[mid+1], the single is after this pair: l = mid + 2.",
+        "Else the single is at mid or before: r = mid.",
+        "Return nums[l]."
+      ],
+      "dryRun": [
+        "nums = [1,1,2,3,3,4,4,8,8], l = 0, r = 8",
+        "mid = 4 (even), nums[4]=3, nums[5]=4, not equal -> r = 4",
+        "mid = 2, nums[2]=2, nums[3]=3, not equal -> r = 2",
+        "mid = 1 is odd -> mid = 0, nums[0]=1 == nums[1]=1 -> l = 2",
+        "l == r = 2, return nums[2] = 2"
+      ],
+      "complexity": {
+        "time": "O(log n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element array: loop never runs, return nums[0].",
+        "Answer at index 0 or at the last index.",
+        "Values like 0 and 100000 at the borders."
+      ],
+      "takeaway": "Binary search does not need a target value: search on a property (here, pair parity) that flips exactly once."
+    },
+    {
+      "folder": "04-odd-even-linked-list",
+      "id": 328,
+      "title": "Odd Even Linked List",
+      "slug": "odd-even-linked-list",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List"
+      ],
+      "potd": false,
+      "problem": "Rearrange a linked list so that all nodes at odd positions (1st, 3rd, ...) come first, followed by all nodes at even positions, keeping the original order inside each group. Use O(1) extra space and O(n) time.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4,5]",
+          "output": "[1,3,5,2,4]",
+          "explanation": "Odd positions hold 1,3,5 and even positions hold 2,4."
+        },
+        {
+          "input": "head = [2,1,3,5,6,4,7]",
+          "output": "[2,3,6,7,1,5,4]",
+          "explanation": "Odd positions hold 2,3,6,7 and even positions hold 1,5,4."
+        }
+      ],
+      "intuition": "Walk two chains at the same time: odd links skip over the next even node, even links skip over the next odd node. At the end, hook the tail of the odd chain to the head of the even chain. Only pointers change, no new nodes.",
+      "approach": [
+        "If head is null return null.",
+        "odd = head, even = head.next, evenHead = even.",
+        "While even != null and even.next != null: odd.next = even.next; odd = odd.next; even.next = odd.next; even = even.next.",
+        "odd.next = evenHead.",
+        "Return head."
+      ],
+      "dryRun": [
+        "head = 1->2->3->4->5, odd = 1, even = 2, evenHead = 2",
+        "loop 1: odd.next = 3, odd = 3, even.next = 4, even = 4",
+        "loop 2: odd.next = 5, odd = 5, even.next = null, even = null",
+        "stop, odd(5).next = evenHead(2)",
+        "result 1->3->5->2->4"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Empty list returns null.",
+        "One or two nodes: list stays the same.",
+        "Duplicate or negative values do not matter, only positions."
+      ],
+      "takeaway": "Split a linked list into two chains in one pass by relinking, then join them. Watch the loop condition even != null && even.next != null."
+    },
+    {
+      "folder": "05-critical-connections-in-a-network",
+      "id": 1192,
+      "title": "Critical Connections in a Network",
+      "slug": "critical-connections-in-a-network",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Graph",
+        "Biconnected Component"
+      ],
+      "potd": false,
+      "problem": "There are n servers connected by undirected cables, and the whole network is connected. A cable is critical if removing it makes some server unreachable from another. Return all critical cables in any order.",
+      "examples": [
+        {
+          "input": "n = 4, connections = [[0,1],[1,2],[2,0],[1,3]]",
+          "output": "[[1,3]]",
+          "explanation": "Edges 0-1, 1-2, 2-0 form a cycle, so removing any one of them keeps everything connected. Removing 1-3 cuts off server 3. [[3,1]] is also accepted."
+        },
+        {
+          "input": "n = 2, connections = [[0,1]]",
+          "output": "[[0,1]]",
+          "explanation": "The only edge is critical."
+        }
+      ],
+      "intuition": "Critical connections are bridges. Do a DFS and give each node a discovery time tin. low[u] is the smallest tin reachable from u's subtree using at most one back edge. For a tree edge u-v, if low[v] > tin[u] then nothing under v can climb back to u or above without using u-v, so u-v is a bridge. Edges on a cycle always have a back edge that keeps low small.",
+      "approach": [
+        "Build adjacency lists adj.",
+        "tin and low arrays start at 0 (0 means unvisited), timer starts at 1.",
+        "dfs(u, p): set tin[u] = low[u] = timer++.",
+        "For each neighbour v: skip the parent p.",
+        "If v is unvisited: dfs(v, u), then low[u] = min(low[u], low[v]); if low[v] > tin[u] add [u, v] to res.",
+        "Else (back edge): low[u] = min(low[u], tin[v]).",
+        "Start dfs(0, -1) and return res."
+      ],
+      "dryRun": [
+        "adj: 0->[1,2], 1->[0,2,3], 2->[1,0], 3->[1]",
+        "dfs(0): tin0 = low0 = 1, go to 1",
+        "dfs(1): tin1 = low1 = 2, skip 0 (parent), go to 2",
+        "dfs(2): tin2 = low2 = 3, skip 1, 0 is visited so low2 = min(3, tin0=1) = 1",
+        "back in 1: low1 = min(2, 1) = 1; low2 = 1 > tin1 = 2? no",
+        "dfs(3): tin3 = low3 = 4, only neighbour is parent 1",
+        "back in 1: low1 = 1; low3 = 4 > tin1 = 2? yes, add [1,3]",
+        "back in 0: low0 = 1; low1 = 1 > tin0 = 1? no; 2 visited, low0 stays 1",
+        "res = [[1,3]]"
+      ],
+      "complexity": {
+        "time": "O(n + E)",
+        "space": "O(n + E)"
+      },
+      "edgeCases": [
+        "Single edge between two nodes: it is a bridge.",
+        "A pure cycle: no bridges, return empty list.",
+        "A tree (path or star): every edge is a bridge."
+      ],
+      "takeaway": "Bridges and articulation points: Tarjan's DFS with tin/low, edge u-v is a bridge when low[v] > tin[u]."
+    }
+  ]
+}

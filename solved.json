@@ -2367,6 +2367,65 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-12-17"
+    },
+    {
+      "slug": "minimum-cost-to-divide-array-into-subarrays",
+      "id": 3500,
+      "title": "Minimum Cost to Divide Array Into Subarrays",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "slug": "convert-sorted-array-to-binary-search-tree",
+      "id": 108,
+      "title": "Convert Sorted Array to Binary Search Tree",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Tree",
+        "Binary Search Tree",
+        "Binary Tree"
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "slug": "single-element-in-a-sorted-array",
+      "id": 540,
+      "title": "Single Element in a Sorted Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "slug": "odd-even-linked-list",
+      "id": 328,
+      "title": "Odd Even Linked List",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List"
+      ],
+      "date": "2026-12-18"
+    },
+    {
+      "slug": "critical-connections-in-a-network",
+      "id": 1192,
+      "title": "Critical Connections in a Network",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Graph",
+        "Biconnected Component"
+      ],
+      "date": "2026-12-18"
     }
   ]
 }

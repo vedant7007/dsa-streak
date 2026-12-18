@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-18",
+  "problems": {
+    "minimum-cost-to-divide-array-into-subarrays": {
+      "folder": "01-minimum-cost-to-divide-array-into-subarrays",
+      "verdict": null,
+      "attempts": 0
+    },
+    "convert-sorted-array-to-binary-search-tree": {
+      "folder": "02-convert-sorted-array-to-binary-search-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "single-element-in-a-sorted-array": {
+      "folder": "03-single-element-in-a-sorted-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "odd-even-linked-list": {
+      "folder": "04-odd-even-linked-list",
+      "verdict": null,
+      "attempts": 0
+    },
+    "critical-connections-in-a-network": {
+      "folder": "05-critical-connections-in-a-network",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
