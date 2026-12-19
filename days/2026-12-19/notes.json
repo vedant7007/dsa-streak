@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-19",
+  "problems": [
+    {
+      "folder": "01-check-if-string-is-a-prefix-of-array",
+      "id": 1961,
+      "title": "Check If String Is a Prefix of Array",
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "String"
+      ],
+      "potd": true,
+      "problem": "You get a string s and an array of words. Check whether s is exactly equal to words[0] + words[1] + ... + words[k-1] for some k from 1 to words.length. Return true if it is, else false.",
+      "examples": [
+        {
+          "input": "s = \"iloveleetcode\", words = [\"i\",\"love\",\"leetcode\",\"apples\"]",
+          "output": "true",
+          "explanation": "s can be made by joining \"i\", \"love\" and \"leetcode\", which are the first 3 words."
+        },
+        {
+          "input": "s = \"iloveleetcode\", words = [\"apples\",\"i\",\"love\",\"leetcode\"]",
+          "output": "false",
+          "explanation": "No prefix of the array joins to s, because the very first word is already wrong."
+        }
+      ],
+      "intuition": "We never need to build the joined string. Just keep a pointer i into s. Each word must match s starting at i. If it does, move i forward by the word length. The moment i reaches the end of s exactly, a prefix of words formed s. If a word does not match, or we run out of words before reaching the end, the answer is false.",
+      "approach": [
+        "Set i = 0 (position in s).",
+        "For each word w: if s does not start with w at index i, return false.",
+        "Otherwise i += w.length().",
+        "If i == s.length(), return true (we used a whole prefix of words).",
+        "If the loop ends without reaching the end of s, return false."
+      ],
+      "dryRun": [
+        "s = \"iloveleetcode\" (length 13), i = 0",
+        "w = \"i\": s.startsWith(\"i\", 0) is true, i = 1, 1 != 13",
+        "w = \"love\": s.startsWith(\"love\", 1) is true, i = 5, 5 != 13",
+        "w = \"leetcode\": s.startsWith(\"leetcode\", 5) is true, i = 13, equals s.length(), return true"
+      ],
+      "complexity": {
+        "time": "O(|s|), every character of s is compared at most once",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Word longer than the rest of s: startsWith returns false, so we return false.",
+        "All words used but s still has characters left: loop ends, return false.",
+        "s matches in the middle of a word (s = \"a\", words = [\"aa\"]): false, because only whole words count.",
+        "Single word equal to s: true."
+      ],
+      "takeaway": "Matching a string against a sequence of pieces: walk a pointer through the string and use startsWith(piece, offset) instead of building new strings.",
+      "link": "https://leetcode.com/problems/check-if-string-is-a-prefix-of-array/"
+    },
+    {
+      "folder": "02-is-subsequence",
+      "id": 392,
+      "title": "Is Subsequence",
+      "slug": "is-subsequence",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String",
+        "Dynamic Programming"
+      ],
+      "potd": false,
+      "problem": "Given strings s and t, return true if s is a subsequence of t, meaning you can delete some (or no) characters from t without changing the order of the rest and get s.",
+      "examples": [
+        {
+          "input": "s = \"abc\", t = \"ahbgdc\"",
+          "output": "true",
+          "explanation": "a, b and c appear in t in this order (positions 0, 2, 5)."
+        },
+        {
+          "input": "s = \"axc\", t = \"ahbgdc\"",
+          "output": "false",
+          "explanation": "t has no x, so s cannot be formed."
+        }
+      ],
+      "intuition": "Greedy matching works: whenever the current char of t equals the next needed char of s, take it. Taking the earliest possible match never hurts, because it leaves the most of t for the remaining characters of s.",
+      "approach": [
+        "i points into s, j points into t, both start at 0.",
+        "While i < s.length() and j < t.length(): if s[i] == t[j], i++. Always j++.",
+        "At the end, s is a subsequence exactly when i == s.length()."
+      ],
+      "dryRun": [
+        "s = \"abc\", t = \"ahbgdc\"",
+        "i=0, j=0: a == a, i = 1, j = 1",
+        "i=1, j=1: b vs h, no match, j = 2",
+        "i=1, j=2: b == b, i = 2, j = 3",
+        "i=2, j=3: c vs g, j = 4; c vs d, j = 5",
+        "i=2, j=5: c == c, i = 3, j = 6",
+        "loop stops, i == 3 == s.length(), return true"
+      ],
+      "complexity": {
+        "time": "O(|t|)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "s empty: i is already 0 == length, return true (even if t is empty).",
+        "t empty and s not empty: return false.",
+        "Repeated characters (s = \"aaa\", t = \"aa\"): i only reaches 2, false.",
+        "Order matters: s = \"ba\", t = \"ab\" is false."
+      ],
+      "takeaway": "Subsequence check = two pointers, advance the long string always and the short string only on a match. For many queries on the same t, store index lists per character and binary search.",
+      "link": "https://leetcode.com/problems/is-subsequence/"
+    },
+    {
+      "folder": "03-sum-of-two-integers",
+      "id": 371,
+      "title": "Sum of Two Integers",
+      "slug": "sum-of-two-integers",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation"
+      ],
+      "potd": false,
+      "problem": "Return a + b without using the + or - operators. Values are between -1000 and 1000.",
+      "examples": [
+        {
+          "input": "a = 1, b = 2",
+          "output": "3",
+          "explanation": "1 + 2 = 3."
+        },
+        {
+          "input": "a = -2, b = 3",
+          "output": "1",
+          "explanation": "-2 + 3 = 1. Negative numbers work too because Java ints use two's complement."
+        }
+      ],
+      "intuition": "Binary addition splits into two parts. XOR gives the sum of each bit position ignoring carries (1^1 = 0, 1^0 = 1). AND gives the positions where both bits are 1, which is exactly where a carry is produced, and that carry goes one place left, so carry = (a & b) << 1. Add the carry to the partial sum the same way, and repeat until there is no carry left.",
+      "approach": [
+        "Loop while b != 0 (b holds the pending carry).",
+        "c = (a & b) << 1, the carry bits.",
+        "a = a ^ b, the sum without carry.",
+        "b = c, so the next round adds the carry in.",
+        "When b is 0, a holds the full sum."
+      ],
+      "dryRun": [
+        "a = 1 (01), b = 2 (10)",
+        "round 1: c = (01 & 10) << 1 = 0, a = 01 ^ 10 = 11 (3), b = 0",
+        "b == 0, return a = 3",
+        "For Example 2 (a = -2, b = 3): round 1 gives c = 4, a = -3, b = 4; the carry keeps moving left each round until it falls off bit 31, and a ends as 1."
+      ],
+      "complexity": {
+        "time": "O(1), at most 32 rounds for a 32-bit int",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "b = 0: loop never runs, return a.",
+        "a = -1, b = 1: carry ripples through all 32 bits and overflows away, answer 0.",
+        "Both negative (-1000, -1000): two's complement handles it, -2000.",
+        "Java's << on int is fine; in Python you would need a 32-bit mask."
+      ],
+      "takeaway": "Addition with bits: sum = a ^ b, carry = (a & b) << 1, repeat until carry is 0.",
+      "link": "https://leetcode.com/problems/sum-of-two-integers/"
+    },
+    {
+      "folder": "04-remove-k-digits",
+      "id": 402,
+      "title": "Remove K Digits",
+      "slug": "remove-k-digits",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack",
+        "Greedy",
+        "Monotonic Stack"
+      ],
+      "potd": false,
+      "problem": "num is a non-negative integer written as a string. Remove exactly k digits so the remaining number is as small as possible, and return it as a string with no leading zeros (\"0\" if nothing is left).",
+      "examples": [
+        {
+          "input": "num = \"1432219\", k = 3",
+          "output": "\"1219\"",
+          "explanation": "Remove 4, 3 and 2 to get 1219, the smallest possible."
+        },
+        {
+          "input": "num = \"10200\", k = 1",
+          "output": "\"200\"",
+          "explanation": "Remove the leading 1 to get 0200, and leading zeros are dropped, so 200."
+        },
+        {
+          "input": "num = \"10\", k = 2",
+          "output": "\"0\"",
+          "explanation": "Both digits are removed and nothing is left, which counts as 0."
+        }
+      ],
+      "intuition": "The leftmost digits matter most. If a digit is bigger than the digit right after it, deleting it makes the number smaller at the highest possible position. So scan left to right and keep a stack that is non-decreasing: whenever the new digit is smaller than the top, pop the top (that is one removal) as long as we still have removals left. If removals remain at the end, the stack is non-decreasing, so remove from the end.",
+      "approach": [
+        "Use a StringBuilder st as the stack.",
+        "For each char c: while k > 0, st is not empty and the last char of st > c, delete the last char and k--.",
+        "Append c.",
+        "After the loop, cut k more chars from the end: st.setLength(st.length() - k).",
+        "Skip leading zeros with index i, take st.substring(i).",
+        "Return \"0\" if the result is empty."
+      ],
+      "dryRun": [
+        "num = \"1432219\", k = 3",
+        "c=1: st = \"1\"",
+        "c=4: st = \"14\"",
+        "c=3: 4 > 3, pop, k = 2, st = \"13\"",
+        "c=2: 3 > 2, pop, k = 1, st = \"12\"",
+        "c=2: 2 > 2 is false, st = \"122\"",
+        "c=1: 2 > 1, pop, k = 0, st = \"121\"",
+        "c=9: k = 0, st = \"1219\"",
+        "setLength(4 - 0) keeps \"1219\", i = 0 (no zeros), return \"1219\""
+      ],
+      "complexity": {
+        "time": "O(n), every digit is pushed and popped at most once",
+        "space": "O(n) for the stack"
+      },
+      "edgeCases": [
+        "k == num.length(): everything removed, return \"0\".",
+        "Increasing digits like \"12345\", k = 2: nothing popped, cut from the end, \"123\".",
+        "Equal digits \"1111\": no pops (only strictly bigger pops), trim end to \"11\".",
+        "Leading zeros after removal (\"100200\", k = 1): \"00200\" becomes \"200\"."
+      ],
+      "takeaway": "Smallest number after removing digits = monotonic increasing stack, pop bigger digits while removals remain, then trim the end and strip leading zeros.",
+      "link": "https://leetcode.com/problems/remove-k-digits/"
+    },
+    {
+      "folder": "05-word-break-ii",
+      "id": 140,
+      "title": "Word Break II",
+      "slug": "word-break-ii",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Dynamic Programming",
+        "Backtracking",
+        "Trie",
+        "Memoization"
+      ],
+      "potd": false,
+      "problem": "Given a string s and a dictionary wordDict, add spaces to s so that every piece is a dictionary word. Return all such sentences in any order. Words can be reused.",
+      "examples": [
+        {
+          "input": "s = \"catsanddog\", wordDict = [\"cat\",\"cats\",\"and\",\"sand\",\"dog\"]",
+          "output": "[\"cats and dog\",\"cat sand dog\"]",
+          "explanation": "Both splits use only dictionary words."
+        },
+        {
+          "input": "s = \"pineapplepenapple\", wordDict = [\"apple\",\"pen\",\"applepen\",\"pine\",\"pineapple\"]",
+          "output": "[\"pine apple pen apple\",\"pineapple pen apple\",\"pine applepen apple\"]",
+          "explanation": "The word apple is reused, which is allowed."
+        },
+        {
+          "input": "s = \"catsandog\", wordDict = [\"cats\",\"dog\",\"sand\",\"and\",\"cat\"]",
+          "output": "[]",
+          "explanation": "No way to split the whole string into dictionary words."
+        }
+      ],
+      "intuition": "Try every dictionary word that starts at index i, then solve the rest of the string from where that word ends. The answer for a suffix starting at index j is the same no matter how we got there, so we cache it in a map (memo). Each sentence for s[i..] is a first word plus a space plus a sentence for the remaining suffix.",
+      "approach": [
+        "Put wordDict into a HashSet for O(1) lookups.",
+        "dfs(i) returns all sentences for the suffix starting at i.",
+        "If i == s.length(), return a list with one empty string (one way to finish).",
+        "For j from i+1 while j <= n and j - i <= 10 (words have at most 10 letters): w = s.substring(i, j). If w is in the set, for every rest in dfs(j) add w (if rest is empty) or w + \" \" + rest.",
+        "Store the list in memo[i] and return it. Answer is dfs(0)."
+      ],
+      "dryRun": [
+        "s = \"catsanddog\"",
+        "dfs(0): w = \"cat\" (j = 3) is in set, call dfs(3)",
+        "  dfs(3): w = \"sand\" (j = 7) is in set, call dfs(7)",
+        "    dfs(7): w = \"dog\" (j = 10) in set, dfs(10) = [\"\"], so res = [\"dog\"], memo[7] = [\"dog\"]",
+        "  dfs(3) = [\"sand dog\"]",
+        "dfs(0) so far: [\"cat sand dog\"]",
+        "dfs(0): w = \"cats\" (j = 4) in set, call dfs(4)",
+        "  dfs(4): w = \"and\" (j = 7), dfs(7) comes from memo = [\"dog\"], so [\"and dog\"]",
+        "dfs(0) = [\"cat sand dog\", \"cats and dog\"]"
+      ],
+      "complexity": {
+        "time": "O(n * 2^n) in the worst case, because the output itself can have exponentially many sentences (n <= 20 keeps it small)",
+        "space": "O(n * 2^n) for the memo and output, O(n) recursion depth"
+      },
+      "edgeCases": [
+        "No valid split: every dfs returns an empty list, answer [].",
+        "Single character string that is a word: [\"a\"].",
+        "Many overlapping splits like s = \"aaaa\" with [\"a\",\"aa\"]: 5 sentences, memo avoids recomputing suffixes.",
+        "Word of length 10 at the end: the j - i <= 10 bound still includes it."
+      ],
+      "takeaway": "All ways to segment a string = DFS over end positions plus memo on the start index (top down DP that returns lists).",
+      "link": "https://leetcode.com/problems/word-break-ii/"
+    }
+  ]
+}

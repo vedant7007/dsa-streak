@@ -2426,6 +2426,70 @@
         "Biconnected Component"
       ],
       "date": "2026-12-18"
+    },
+    {
+      "slug": "check-if-string-is-a-prefix-of-array",
+      "id": 1961,
+      "title": "Check If String Is a Prefix of Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "String"
+      ],
+      "date": "2026-12-19"
+    },
+    {
+      "slug": "is-subsequence",
+      "id": 392,
+      "title": "Is Subsequence",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-19"
+    },
+    {
+      "slug": "sum-of-two-integers",
+      "id": 371,
+      "title": "Sum of Two Integers",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-19"
+    },
+    {
+      "slug": "remove-k-digits",
+      "id": 402,
+      "title": "Remove K Digits",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Stack",
+        "Greedy",
+        "Monotonic Stack"
+      ],
+      "date": "2026-12-19"
+    },
+    {
+      "slug": "word-break-ii",
+      "id": 140,
+      "title": "Word Break II",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Dynamic Programming",
+        "Backtracking",
+        "Trie",
+        "Memoization"
+      ],
+      "date": "2026-12-19"
     }
   ]
 }

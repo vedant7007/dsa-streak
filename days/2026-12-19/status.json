@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-19",
+  "problems": {
+    "check-if-string-is-a-prefix-of-array": {
+      "folder": "01-check-if-string-is-a-prefix-of-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "is-subsequence": {
+      "folder": "02-is-subsequence",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sum-of-two-integers": {
+      "folder": "03-sum-of-two-integers",
+      "verdict": null,
+      "attempts": 0
+    },
+    "remove-k-digits": {
+      "folder": "04-remove-k-digits",
+      "verdict": null,
+      "attempts": 0
+    },
+    "word-break-ii": {
+      "folder": "05-word-break-ii",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
