@@ -3,28 +3,44 @@
   "problems": {
     "check-if-string-is-a-prefix-of-array": {
       "folder": "01-check-if-string-is-a-prefix-of-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:01",
+      "runtime": "1 ms",
+      "memory": "42.99 MB"
     },
     "is-subsequence": {
       "folder": "02-is-subsequence",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "2 ms",
+      "memory": "42.27 MB"
     },
     "sum-of-two-integers": {
       "folder": "03-sum-of-two-integers",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "0 ms",
+      "memory": "41.48 MB"
     },
     "remove-k-digits": {
       "folder": "04-remove-k-digits",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "9 ms",
+      "memory": "45.82 MB"
     },
     "word-break-ii": {
       "folder": "05-word-break-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:04",
+      "runtime": "3 ms",
+      "memory": "48.12 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
