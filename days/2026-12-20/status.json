@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-20",
+  "problems": {
+    "sum-of-subarray-ranges": {
+      "folder": "01-sum-of-subarray-ranges",
+      "verdict": null,
+      "attempts": 0
+    },
+    "isomorphic-strings": {
+      "folder": "02-isomorphic-strings",
+      "verdict": null,
+      "attempts": 0
+    },
+    "surrounded-regions": {
+      "folder": "03-surrounded-regions",
+      "verdict": null,
+      "attempts": 0
+    },
+    "lowest-common-ancestor-of-a-binary-tree": {
+      "folder": "04-lowest-common-ancestor-of-a-binary-tree",
+      "verdict": null,
+      "attempts": 0
+    },
+    "split-array-largest-sum": {
+      "folder": "05-split-array-largest-sum",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

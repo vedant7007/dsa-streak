@@ -1,0 +1,282 @@
+{
+  "date": "2026-12-20",
+  "problems": [
+    {
+      "folder": "01-sum-of-subarray-ranges",
+      "id": 2104,
+      "title": "Sum of Subarray Ranges",
+      "slug": "sum-of-subarray-ranges",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "potd": true,
+      "problem": "Given an integer array nums, look at every contiguous subarray. For each one take (largest element - smallest element). Return the total of these values over all subarrays.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3]",
+          "output": "4",
+          "explanation": "Subarrays [1],[2],[3] give 0. [1,2] gives 1, [2,3] gives 1, [1,2,3] gives 2. Total = 4."
+        },
+        {
+          "input": "nums = [1,3,3]",
+          "output": "4",
+          "explanation": "[1,3] gives 2, [1,3,3] gives 2, every other subarray gives 0. Total = 4."
+        },
+        {
+          "input": "nums = [4,-2,-3,4,1]",
+          "output": "59",
+          "explanation": "Adding up (max - min) over all 15 subarrays gives 59."
+        }
+      ],
+      "intuition": "Sum of (max - min) over all subarrays = (sum of max of every subarray) - (sum of min of every subarray). So instead of looking at subarrays, ask for each element: in how many subarrays is it the maximum? If the nearest bigger element on the left is at index l and on the right at index i, then nums[mid] is the max of exactly (mid - l) * (i - mid) subarrays. A monotonic stack finds these boundaries for every element in one pass. Same idea for the minimum, which we subtract. Ties are broken by popping only on a strict comparison, so each subarray's max (and min) is counted exactly once.",
+      "approach": [
+        "Pass 1 (max): walk i from 0 to n, keeping a stack of indices whose values are in decreasing order.",
+        "While the top value is smaller than nums[i] (or i == n, which flushes everything), pop it as mid. The new top is l (or -1 if empty), and i is its right boundary.",
+        "Add nums[mid] * (mid - l) * (i - mid) to res, using long to avoid overflow. Then push i.",
+        "Pass 2 (min): clear the stack and do the same with the comparison flipped (pop while top value is larger than nums[i]), subtracting nums[mid] * (mid - l) * (i - mid).",
+        "Return res."
+      ],
+      "dryRun": [
+        "nums = [1,2,3], n = 3, res = 0. Pass 1 (max):",
+        "i=0: stack empty, push 0. st = [0]",
+        "i=1: nums[0]=1 < 2, pop mid=0, l=-1, res += 1*(0+1)*(1-0) = 1. Push 1.",
+        "i=2: nums[1]=2 < 3, pop mid=1, l=-1, res += 2*2*1 = 4, res = 5. Push 2.",
+        "i=3 (=n): pop mid=2, l=-1, res += 3*3*1 = 9, res = 14 (sum of all subarray maxes).",
+        "Pass 2 (min): i=0,1,2 just push since values increase. st top to bottom = [2,1,0].",
+        "i=3: pop mid=2, l=1, res -= 3*1*1, res = 11. Pop mid=1, l=0, res -= 2*1*2, res = 7. Pop mid=0, l=-1, res -= 1*1*3, res = 4.",
+        "Return 4."
+      ],
+      "complexity": {
+        "time": "O(n), each index is pushed and popped once per pass",
+        "space": "O(n) for the stack"
+      },
+      "edgeCases": [
+        "Single element: range 0, both passes cancel out.",
+        "All equal values: strict comparisons mean each subarray is counted once in each pass, answer 0.",
+        "Values up to 1e9 in absolute value: products use long so nothing overflows."
+      ],
+      "takeaway": "Sum over all subarrays of max/min: flip it to 'contribution of each element' and find its span with a monotonic stack (previous and next greater/smaller)."
+    },
+    {
+      "folder": "02-isomorphic-strings",
+      "id": 205,
+      "title": "Isomorphic Strings",
+      "slug": "isomorphic-strings",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String"
+      ],
+      "potd": false,
+      "problem": "Two strings s and t of equal length are isomorphic if you can rename characters of s to get t, where every occurrence of a character becomes the same character and two different characters never become the same one. Return true if they are isomorphic.",
+      "examples": [
+        {
+          "input": "s = \"egg\", t = \"add\"",
+          "output": "true",
+          "explanation": "Map 'e' to 'a' and 'g' to 'd'."
+        },
+        {
+          "input": "s = \"f11\", t = \"b23\"",
+          "output": "false",
+          "explanation": "'1' would need to map to both '2' and '3'."
+        },
+        {
+          "input": "s = \"paper\", t = \"title\"",
+          "output": "true",
+          "explanation": "p->t, a->i, e->l, r->e works consistently."
+        }
+      ],
+      "intuition": "Two strings are isomorphic exactly when, at every position, the characters s[i] and t[i] were last seen at the same position (or both never seen). If the mapping is consistent both ways, the 'history' of the pair is always identical. So we store, for each character, the last index where it appeared (as i+1 so that 0 means never) in two arrays and compare.",
+      "approach": [
+        "Make two int arrays a and b of size 256 (all ASCII), filled with 0.",
+        "For each index i, let x = s.charAt(i), y = t.charAt(i).",
+        "If a[x] != b[y], the two characters have different histories, so return false.",
+        "Otherwise set a[x] = b[y] = i + 1.",
+        "If the loop finishes, return true."
+      ],
+      "dryRun": [
+        "s = \"egg\", t = \"add\"",
+        "i=0: x='e', y='a', a['e']=0, b['a']=0, equal. Set both to 1.",
+        "i=1: x='g', y='d', a['g']=0, b['d']=0, equal. Set both to 2.",
+        "i=2: x='g', y='d', a['g']=2, b['d']=2, equal. Set both to 3.",
+        "Loop ends, return true."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1), two arrays of size 256"
+      },
+      "edgeCases": [
+        "Length 1: always true.",
+        "s = \"ab\", t = \"aa\": two s chars map to one t char, caught because b['a'] was already set.",
+        "s = \"badc\", t = \"baba\": the check works in both directions, so it returns false.",
+        "Any ASCII characters (digits, spaces, symbols) work since arrays have 256 slots."
+      ],
+      "takeaway": "For one-to-one mapping checks, compare the 'last seen index' of both characters instead of maintaining two hash maps."
+    },
+    {
+      "folder": "03-surrounded-regions",
+      "id": 130,
+      "title": "Surrounded Regions",
+      "slug": "surrounded-regions",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Union-Find",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "You get an m x n board of 'X' and 'O'. A group of connected 'O' cells (up/down/left/right) is captured if none of its cells touch the border. Flip every captured 'O' to 'X' in place.",
+      "examples": [
+        {
+          "input": "board = [[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"O\",\"X\"],[\"X\",\"X\",\"O\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
+          "output": "[[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"X\",\"X\",\"X\"],[\"X\",\"O\",\"X\",\"X\"]]",
+          "explanation": "The middle region is fully enclosed so it is captured. The 'O' in the bottom row is on the edge, so it stays."
+        },
+        {
+          "input": "board = [[\"X\"]]",
+          "output": "[[\"X\"]]",
+          "explanation": "Nothing to capture."
+        }
+      ],
+      "intuition": "It is hard to decide directly which regions are surrounded, but easy to find which ones are NOT: any 'O' connected to a border 'O' is safe. So start a BFS from every border 'O', mark everything it reaches as safe ('#'). Whatever 'O' is left unmarked must be enclosed, so flip it to 'X', then turn '#' back into 'O'. BFS is used instead of recursive DFS so a 200 x 200 board full of 'O' does not overflow the call stack.",
+      "approach": [
+        "Scan all cells; every border cell that is 'O' is marked '#' and added to queue q.",
+        "BFS: pop cur, try the 4 neighbours (x, y). If inside the board and still 'O', mark '#' and add to q.",
+        "Final scan: 'O' becomes 'X' (captured), '#' becomes 'O' (safe)."
+      ],
+      "dryRun": [
+        "m = 4, n = 4. Border scan: the only border 'O' is (3,1). Mark it '#', q = [(3,1)].",
+        "Poll cur = (3,1). Neighbours: (4,1) out of board, (2,1) is 'X', (3,2) is 'X', (3,0) is 'X'. Nothing added, q empty.",
+        "Final scan: (1,1), (1,2), (2,2) are still 'O', so they become 'X'. (3,1) is '#', so it goes back to 'O'.",
+        "Board is now [[X,X,X,X],[X,X,X,X],[X,X,X,X],[X,O,X,X]], matching the expected output."
+      ],
+      "complexity": {
+        "time": "O(m * n), each cell is enqueued at most once",
+        "space": "O(m * n) for the queue in the worst case"
+      },
+      "edgeCases": [
+        "1 x 1 board: every cell is a border cell, nothing changes.",
+        "Board full of 'O': all connected to the border, nothing flips.",
+        "Single 'O' fully enclosed: gets flipped.",
+        "Large 200 x 200 boards: BFS avoids deep recursion."
+      ],
+      "takeaway": "When asked to find 'enclosed' regions, flood fill from the boundary to mark the escapees, then flip everything else."
+    },
+    {
+      "folder": "04-lowest-common-ancestor-of-a-binary-tree",
+      "id": 236,
+      "title": "Lowest Common Ancestor of a Binary Tree",
+      "slug": "lowest-common-ancestor-of-a-binary-tree",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree",
+        "Lowest Common Ancestor"
+      ],
+      "potd": false,
+      "problem": "Given a binary tree (not a BST) and two nodes p and q that exist in it, return their lowest common ancestor: the deepest node that has both p and q in its subtree (a node counts as its own descendant).",
+      "examples": [
+        {
+          "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 1",
+          "output": "3",
+          "explanation": "5 is in the left subtree of 3 and 1 is in the right subtree, so 3 is the LCA."
+        },
+        {
+          "input": "root = [3,5,1,6,2,0,8,null,null,7,4], p = 5, q = 4",
+          "output": "5",
+          "explanation": "4 is below 5, and a node can be its own descendant, so the answer is 5."
+        },
+        {
+          "input": "root = [1,2], p = 1, q = 2",
+          "output": "1",
+          "explanation": "2 is the child of 1."
+        }
+      ],
+      "intuition": "Ask each subtree: 'did you find p or q?'. A call returns p or q if it sees one, otherwise null. If a node gets non-null answers from both its left and right child, p and q are split across it, so it is the LCA. If only one side is non-null, pass that answer up, because it is either one target node or an LCA found deeper.",
+      "approach": [
+        "If root is null, or root is p, or root is q, return root.",
+        "l = answer from the left subtree, r = answer from the right subtree.",
+        "If both l and r are non-null, return root.",
+        "Otherwise return whichever of l or r is non-null (or null if both are null)."
+      ],
+      "dryRun": [
+        "Call at root 3: not null, not p (5), not q (1).",
+        "l = call on node 5: root == p, return node 5 immediately (its children are not explored).",
+        "r = call on node 1: root == q, return node 1.",
+        "Back at 3: l = 5 and r = 1 are both non-null, so return 3."
+      ],
+      "complexity": {
+        "time": "O(n), each node visited at most once",
+        "space": "O(h) recursion stack, h = tree height (O(n) for a skewed tree)"
+      },
+      "edgeCases": [
+        "p is an ancestor of q: we return p as soon as we reach it, which is correct.",
+        "Tree of two nodes: root is the answer.",
+        "Negative and large values: we compare node references, not values.",
+        "Skewed (chain) trees: still correct, recursion depth equals the height."
+      ],
+      "takeaway": "Bottom up DFS that returns 'what I found': the first node where both sides report something is the LCA."
+    },
+    {
+      "folder": "05-split-array-largest-sum",
+      "id": 410,
+      "title": "Split Array Largest Sum",
+      "slug": "split-array-largest-sum",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Greedy",
+        "Dynamic Programming",
+        "Prefix Sum"
+      ],
+      "potd": false,
+      "problem": "Split nums into exactly k non-empty contiguous pieces so that the largest piece sum is as small as possible. Return that smallest possible largest sum.",
+      "examples": [
+        {
+          "input": "nums = [7,2,5,10,8], k = 2",
+          "output": "18",
+          "explanation": "Best split is [7,2,5] and [10,8], with sums 14 and 18, so the largest is 18."
+        },
+        {
+          "input": "nums = [1,2,3,4,5], k = 2",
+          "output": "9",
+          "explanation": "Best split is [1,2,3] and [4,5], with sums 6 and 9."
+        }
+      ],
+      "intuition": "Guess a limit mid for the largest piece. Greedily pack elements left to right, starting a new piece only when adding the next element would exceed mid; this uses the fewest pieces possible for that limit. If the count is at most k, mid is achievable (extra pieces can always be made by splitting further), so try smaller. If it needs more than k pieces, mid is too small. This yes/no answer is monotonic in mid, so binary search on the answer between max(nums) and sum(nums).",
+      "approach": [
+        "l = max element (a piece must hold the biggest number), r = total sum (one piece).",
+        "While l < r: mid = l + (r - l) / 2.",
+        "Count pieces greedily: cnt = 1, sum = 0; for each x, if sum + x > mid then cnt++ and sum = 0; then sum += x.",
+        "If cnt <= k, r = mid (mid works, try smaller). Else l = mid + 1.",
+        "Return l."
+      ],
+      "dryRun": [
+        "nums = [7,2,5,10,8], k = 2. l = 10, r = 32.",
+        "mid = 21: sums 7, 9, 14, then 14+10 > 21 so cnt = 2, sum = 10, then 18. cnt = 2 <= 2, r = 21.",
+        "mid = 15: 7, 9, 14, then cnt = 2, sum = 10, then 10+8 > 15 so cnt = 3. cnt > 2, l = 16.",
+        "mid = 18: 7, 9, 14, then cnt = 2, sum = 10, then 18 (not > 18). cnt = 2, r = 18.",
+        "mid = 17: 14, then cnt = 2, sum = 10, then 18 > 17 so cnt = 3. l = 18.",
+        "l == r == 18, return 18."
+      ],
+      "complexity": {
+        "time": "O(n log(sum)), about 30 greedy passes of O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "k = 1: answer is the total sum (r).",
+        "k = n: answer is the max element (l).",
+        "Zeros in nums: greedy still works, they never force a new piece.",
+        "Max sum 1000 * 1e6 = 1e9 fits in int."
+      ],
+      "takeaway": "'Minimize the maximum' with a monotonic feasibility check means binary search on the answer plus a greedy check."
+    }
+  ]
+}
