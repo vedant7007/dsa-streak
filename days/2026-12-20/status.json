@@ -3,28 +3,44 @@
   "problems": {
     "sum-of-subarray-ranges": {
       "folder": "01-sum-of-subarray-ranges",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:14 IST",
+      "runtime": "13 ms",
+      "memory": "45.94 MB"
     },
     "isomorphic-strings": {
       "folder": "02-isomorphic-strings",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:15 IST",
+      "runtime": "6 ms",
+      "memory": "43.44 MB"
     },
     "surrounded-regions": {
       "folder": "03-surrounded-regions",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:16 IST",
+      "runtime": "4 ms",
+      "memory": "47.35 MB"
     },
     "lowest-common-ancestor-of-a-binary-tree": {
       "folder": "04-lowest-common-ancestor-of-a-binary-tree",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:17 IST",
+      "runtime": "19 ms",
+      "memory": "70.36 MB"
     },
     "split-array-largest-sum": {
       "folder": "05-split-array-largest-sum",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:17 IST",
+      "runtime": "2 ms",
+      "memory": "42.61 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }

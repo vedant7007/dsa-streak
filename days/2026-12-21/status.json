@@ -3,28 +3,44 @@
   "problems": {
     "check-if-an-original-string-exists-given-two-encoded-strings": {
       "folder": "01-check-if-an-original-string-exists-given-two-encoded-strings",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:18 IST",
+      "runtime": "45 ms",
+      "memory": "127.59 MB"
     },
     "merge-sorted-array": {
       "folder": "02-merge-sorted-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:19 IST",
+      "runtime": "0 ms",
+      "memory": "43.63 MB"
     },
     "maximum-xor-of-two-numbers-in-an-array": {
       "folder": "03-maximum-xor-of-two-numbers-in-an-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:19 IST",
+      "runtime": "652 ms",
+      "memory": "287.36 MB"
     },
     "interval-list-intersections": {
       "folder": "04-interval-list-intersections",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:20 IST",
+      "runtime": "4 ms",
+      "memory": "46.76 MB"
     },
     "smallest-range-covering-elements-from-k-lists": {
       "folder": "05-smallest-range-covering-elements-from-k-lists",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "2026-12-21 18:20 IST",
+      "runtime": "99 ms",
+      "memory": "85.05 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
