@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-21",
+  "problems": {
+    "check-if-an-original-string-exists-given-two-encoded-strings": {
+      "folder": "01-check-if-an-original-string-exists-given-two-encoded-strings",
+      "verdict": null,
+      "attempts": 0
+    },
+    "merge-sorted-array": {
+      "folder": "02-merge-sorted-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximum-xor-of-two-numbers-in-an-array": {
+      "folder": "03-maximum-xor-of-two-numbers-in-an-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "interval-list-intersections": {
+      "folder": "04-interval-list-intersections",
+      "verdict": null,
+      "attempts": 0
+    },
+    "smallest-range-covering-elements-from-k-lists": {
+      "folder": "05-smallest-range-covering-elements-from-k-lists",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

@@ -2554,6 +2554,69 @@
         "Prefix Sum"
       ],
       "date": "2026-12-20"
+    },
+    {
+      "slug": "check-if-an-original-string-exists-given-two-encoded-strings",
+      "id": 2060,
+      "title": "Check if an Original String Exists Given Two Encoded Strings",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "slug": "merge-sorted-array",
+      "id": 88,
+      "title": "Merge Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "slug": "maximum-xor-of-two-numbers-in-an-array",
+      "id": 421,
+      "title": "Maximum XOR of Two Numbers in an Array",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Bit Manipulation",
+        "Trie"
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "slug": "interval-list-intersections",
+      "id": 986,
+      "title": "Interval List Intersections",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sweep Line"
+      ],
+      "date": "2026-12-21"
+    },
+    {
+      "slug": "smallest-range-covering-elements-from-k-lists",
+      "id": 632,
+      "title": "Smallest Range Covering Elements from K Lists",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Greedy",
+        "Sliding Window",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-21"
     }
   ]
 }
