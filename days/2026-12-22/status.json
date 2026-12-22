@@ -1,0 +1,10 @@
+{
+  "date": "2026-12-22",
+  "problems": {
+    "minimum-deletions-for-at-most-k-distinct-characters": {"folder": "01-minimum-deletions-for-at-most-k-distinct-characters", "verdict": null, "attempts": 0},
+    "binary-tree-inorder-traversal": {"folder": "02-binary-tree-inorder-traversal", "verdict": null, "attempts": 0},
+    "01-matrix": {"folder": "03-01-matrix", "verdict": null, "attempts": 0},
+    "next-permutation": {"folder": "04-next-permutation", "verdict": null, "attempts": 0},
+    "wildcard-matching": {"folder": "05-wildcard-matching", "verdict": null, "attempts": 0}
+  }
+}
