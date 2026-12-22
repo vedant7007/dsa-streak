@@ -1,0 +1,165 @@
+{
+  "date": "2026-12-22",
+  "problems": [
+    {
+      "folder": "01-minimum-deletions-for-at-most-k-distinct-characters",
+      "id": 3545, "title": "Minimum Deletions for At Most K Distinct Characters", "slug": "minimum-deletions-for-at-most-k-distinct-characters", "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/minimum-deletions-for-at-most-k-distinct-characters/",
+      "tags": ["Hash Table", "String", "Greedy", "Sorting", "Counting"],
+      "potd": true,
+      "problem": "You have a lowercase string s and a number k. Delete as few characters as possible so that at most k different letters remain. Return how many characters you deleted.",
+      "examples": [
+        {"input": "s = \"abc\", k = 2", "output": "1", "explanation": "Three distinct letters, each appearing once. Remove every 'c' (one character) and only 'a' and 'b' remain."},
+        {"input": "s = \"aabb\", k = 2", "output": "0", "explanation": "Only two distinct letters already, so nothing needs to be deleted."},
+        {"input": "s = \"yyyzz\", k = 1", "output": "2", "explanation": "Keep 'y' (3 copies) and delete both 'z', which costs 2."}
+      ],
+      "intuition": "If a letter stays, keeping all its copies is free. If a letter goes, every copy must be deleted. So we decide which letters to throw away entirely, and the cheapest letters to throw away are the ones that appear the fewest times. Keep the k most frequent letters and delete everything else.",
+      "approach": [
+        "Count how often each of the 26 letters appears in cnt.",
+        "Sort cnt in ascending order, so the rarest letters (and the zeros for letters that never appear) come first.",
+        "The last k entries are the letters we keep. Add up the first 26 - k entries into ans.",
+        "Return ans. Zero counts add nothing, so letters that are not in s cost nothing."
+      ],
+      "dryRun": [
+        "s = \"abc\", k = 2.",
+        "cnt after counting: a=1, b=1, c=1, the other 23 letters are 0.",
+        "After Arrays.sort: 23 zeros followed by 1, 1, 1.",
+        "Loop i from 0 to 26 - k - 1 = 23: indices 0..22 are zeros, index 23 is 1.",
+        "ans = 0 + ... + 0 + 1 = 1. Indices 24 and 25 (the two kept letters) are skipped.",
+        "Return 1."
+      ],
+      "complexity": {"time": "O(n + 26 log 26), which is O(n)", "space": "O(26), which is O(1)"},
+      "edgeCases": ["k at least the number of distinct letters: answer is 0", "string of one repeated letter", "k = 1 with all letters different: delete n - 1 characters", "k bigger than 26 cannot happen here (k <= 16), so 26 - k is always positive"],
+      "takeaway": "When you must drop whole groups, count frequencies and greedily drop the smallest groups first."
+    },
+    {
+      "folder": "02-binary-tree-inorder-traversal",
+      "id": 94, "title": "Binary Tree Inorder Traversal", "slug": "binary-tree-inorder-traversal", "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+      "tags": ["Stack", "Tree", "Depth-First Search", "Binary Tree"],
+      "potd": false,
+      "problem": "Given the root of a binary tree, return its values in inorder order: left subtree, then the node, then right subtree. The follow up asks for an iterative solution.",
+      "examples": [
+        {"input": "root = [1,null,2,3]", "output": "[1,3,2]", "explanation": "1 has no left child, so 1 comes first. Its right child 2 has left child 3, so 3 comes before 2."},
+        {"input": "root = [1,2,3,4,5,null,8,null,null,6,7,9]", "output": "[4,2,6,5,7,1,3,9,8]", "explanation": "Left subtree of 1 gives 4,2,6,5,7, then 1, then the right subtree gives 3,9,8."},
+        {"input": "root = []", "output": "[]", "explanation": "Empty tree, empty list."},
+        {"input": "root = [1]", "output": "[1]", "explanation": "Single node."}
+      ],
+      "intuition": "Recursion keeps a hidden call stack of nodes waiting for their left side to finish. We can do the same thing with our own stack: walk left as far as possible pushing nodes, then the top of the stack is the next node to output, and after printing it we move into its right subtree and repeat.",
+      "approach": [
+        "Create res (answer list) and an empty stack st. Set cur = root.",
+        "While cur is not null or st is not empty:",
+        "Push cur and move cur = cur.left until cur becomes null.",
+        "Pop the top node into cur and add cur.val to res.",
+        "Move cur = cur.right so the right subtree is processed next.",
+        "Return res."
+      ],
+      "dryRun": [
+        "root = [1,null,2,3]: node 1 has right child 2, node 2 has left child 3.",
+        "cur = 1: push 1, cur = 1.left = null. st = [1].",
+        "Pop 1, res = [1], cur = 1.right = 2.",
+        "cur = 2: push 2, cur = 2.left = 3, push 3, cur = 3.left = null. st = [2, 3] (3 on top).",
+        "Pop 3, res = [1, 3], cur = 3.right = null.",
+        "cur is null, pop 2, res = [1, 3, 2], cur = 2.right = null.",
+        "cur is null and st is empty, loop ends. Return [1, 3, 2]."
+      ],
+      "complexity": {"time": "O(n), each node is pushed and popped once", "space": "O(h) for the stack, where h is the tree height (O(n) for a skewed tree)"},
+      "edgeCases": ["empty tree returns []", "single node", "left skewed tree (stack grows to n)", "right skewed tree (stack never holds more than 1)", "negative and duplicate values"],
+      "takeaway": "Iterative inorder: go left pushing, pop and visit, then go right. The same skeleton handles kth smallest in a BST and BST iterator."
+    },
+    {
+      "folder": "03-01-matrix",
+      "id": 542, "title": "01 Matrix", "slug": "01-matrix", "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/01-matrix/",
+      "tags": ["Array", "Dynamic Programming", "Breadth-First Search", "Matrix"],
+      "potd": false,
+      "problem": "Given a grid of 0s and 1s, return a grid of the same size where each cell holds the distance (number of up/down/left/right steps) to the nearest 0. There is at least one 0.",
+      "examples": [
+        {"input": "mat = [[0,0,0],[0,1,0],[0,0,0]]", "output": "[[0,0,0],[0,1,0],[0,0,0]]", "explanation": "The only 1 has a 0 right next to it, so its distance is 1."},
+        {"input": "mat = [[0,0,0],[0,1,0],[1,1,1]]", "output": "[[0,0,0],[0,1,0],[1,2,1]]", "explanation": "The bottom middle 1 needs two steps to reach a 0; the others need one."}
+      ],
+      "intuition": "Running a BFS from every 1 is too slow. Flip it around: start one BFS from all the 0s at the same time (multi-source BFS). BFS visits cells in order of distance, so the first time a 1 is reached, it is reached by its nearest 0.",
+      "approach": [
+        "Let m, n be the grid size and res the answer grid.",
+        "Put every 0 cell in queue q with res = 0. Mark every 1 cell as res = -1 (not visited yet).",
+        "Pop a cell cur. For each of the 4 directions, compute neighbor (x, y).",
+        "Skip it if it is outside the grid or already has a distance (res[x][y] != -1).",
+        "Otherwise set res[x][y] = res[cur] + 1 and push it.",
+        "When the queue is empty, every cell has its shortest distance. Return res."
+      ],
+      "dryRun": [
+        "mat = [[0,0,0],[0,1,0],[0,0,0]]. m = 3, n = 3.",
+        "All 8 zeros go into q; res[1][1] = -1, everything else 0.",
+        "Pop cur = (0,0): neighbors (1,0) and (0,1) are already 0, skip.",
+        "Pop cur = (0,1): neighbor (1,1) has res = -1, so res[1][1] = res[0][1] + 1 = 1, push (1,1).",
+        "Remaining pops find no cell with res = -1. Popping (1,1) also finds all neighbors filled.",
+        "Return [[0,0,0],[0,1,0],[0,0,0]]."
+      ],
+      "complexity": {"time": "O(m * n), each cell enters the queue once", "space": "O(m * n) for the queue and result"},
+      "edgeCases": ["1 x 1 grid with a single 0", "single row or single column", "only one 0 in a large grid (distances up to m + n - 2)", "grid that is all 0s"],
+      "takeaway": "Nearest X for every cell: push all X cells into the queue first and run one multi-source BFS."
+    },
+    {
+      "folder": "04-next-permutation",
+      "id": 31, "title": "Next Permutation", "slug": "next-permutation", "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/next-permutation/",
+      "tags": ["Array", "Two Pointers"],
+      "potd": false,
+      "problem": "Rearrange the array in place into the next bigger arrangement in dictionary order. If it is already the biggest (fully descending), wrap around to the smallest (ascending). Only constant extra memory is allowed.",
+      "examples": [
+        {"input": "nums = [1,2,3]", "output": "[1,3,2]", "explanation": "The next arrangement after 1,2,3 in sorted order is 1,3,2."},
+        {"input": "nums = [3,2,1]", "output": "[1,2,3]", "explanation": "3,2,1 is the largest, so wrap to the smallest."},
+        {"input": "nums = [1,1,5]", "output": "[1,5,1]", "explanation": "The next arrangement of these digits is 1,5,1."}
+      ],
+      "intuition": "Think of the array like a number. To get the next bigger one we change the rightmost position we can. The tail that is descending is already at its maximum, so we look for the first index i from the right with nums[i] < nums[i+1]. Swap nums[i] with the smallest bigger value in the tail (the rightmost element greater than it), then make the tail as small as possible by reversing it, since it is still descending.",
+      "approach": [
+        "Start i at n - 2 and move left while nums[i] >= nums[i + 1]. This finds the pivot.",
+        "If i >= 0, start j at n - 1 and move left while nums[j] <= nums[i]. Swap nums[i] and nums[j].",
+        "Reverse the part from l = i + 1 to r = n - 1 with two pointers.",
+        "If no pivot exists (i = -1), this reverses the whole array, giving the smallest order."
+      ],
+      "dryRun": [
+        "nums = [1,2,3], n = 3, i = 1.",
+        "nums[1] = 2 < nums[2] = 3, so the loop stops at i = 1.",
+        "j = 2: nums[2] = 3 > nums[1] = 2, so stop. swap(1, 2) gives [1,3,2].",
+        "l = 2, r = 2, l < r is false, no reversal needed.",
+        "Result [1,3,2]."
+      ],
+      "complexity": {"time": "O(n)", "space": "O(1)"},
+      "edgeCases": ["single element stays the same", "all equal values stay the same", "fully descending array wraps to ascending", "duplicates like [1,5,1] -> [5,1,1] (use >= and <= so equal values are skipped)"],
+      "takeaway": "Next permutation = find pivot from the right, swap with the next bigger element in the tail, reverse the tail."
+    },
+    {
+      "folder": "05-wildcard-matching",
+      "id": 44, "title": "Wildcard Matching", "slug": "wildcard-matching", "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/wildcard-matching/",
+      "tags": ["String", "Dynamic Programming", "Greedy", "Recursion"],
+      "potd": false,
+      "problem": "Check whether pattern p matches the whole string s. In p, '?' matches exactly one character and '*' matches any sequence of characters, including an empty one.",
+      "examples": [
+        {"input": "s = \"aa\", p = \"a\"", "output": "false", "explanation": "\"a\" covers only one character, but s has two."},
+        {"input": "s = \"aa\", p = \"*\"", "output": "true", "explanation": "'*' can match any sequence, including \"aa\"."},
+        {"input": "s = \"cb\", p = \"?a\"", "output": "false", "explanation": "'?' matches 'c', but 'a' does not match 'b'."}
+      ],
+      "intuition": "Let dp[i][j] mean the first i characters of s match the first j characters of p. A normal letter or '?' must consume one character from both, so it depends on dp[i-1][j-1]. A '*' either matches nothing (drop the star: dp[i][j-1]) or swallows one more character of s while staying available (dp[i-1][j]). These two choices cover every length the star could match.",
+      "approach": [
+        "Let n = s.length(), m = p.length(). Create dp of size (n+1) x (m+1) and set dp[0][0] = true.",
+        "First row: an empty s matches p[0..j) only if all of those characters are '*', so dp[0][j] = dp[0][j-1] && p[j-1] == '*'.",
+        "For each i from 1 to n and j from 1 to m, let c = p[j-1].",
+        "If c == '*': dp[i][j] = dp[i][j-1] || dp[i-1][j].",
+        "Else if c == '?' or c == s[i-1]: dp[i][j] = dp[i-1][j-1]. Otherwise it stays false.",
+        "Return dp[n][m]."
+      ],
+      "dryRun": [
+        "s = \"aa\", p = \"a\". n = 2, m = 1.",
+        "dp[0][0] = true. dp[0][1]: p[0] = 'a' is not '*', so false.",
+        "i = 1, j = 1: c = 'a' equals s[0] = 'a', so dp[1][1] = dp[0][0] = true.",
+        "i = 2, j = 1: c = 'a' equals s[1] = 'a', so dp[2][1] = dp[1][0] = false (a non-empty s cannot match an empty pattern).",
+        "Return dp[2][1] = false."
+      ],
+      "complexity": {"time": "O(n * m)", "space": "O(n * m); can be cut to O(m) with a single row"},
+      "edgeCases": ["both strings empty: true", "empty s with pattern \"***\": true", "empty s with \"?\": false", "non-empty s with empty p: false", "many consecutive stars like \"a**c\"", "max length 2000 x 2000 (4 million booleans, fine)"],
+      "takeaway": "For '*' in matching DP, use two transitions: star matches empty (left) or star eats one more char (up)."
+    }
+  ]
+}
