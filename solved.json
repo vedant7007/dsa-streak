@@ -2617,6 +2617,70 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-12-21"
+    },
+    {
+      "slug": "minimum-deletions-for-at-most-k-distinct-characters",
+      "id": 3545,
+      "title": "Minimum Deletions for At Most K Distinct Characters",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Greedy",
+        "Sorting",
+        "Counting"
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "slug": "binary-tree-inorder-traversal",
+      "id": 94,
+      "title": "Binary Tree Inorder Traversal",
+      "difficulty": "Easy",
+      "tags": [
+        "Stack",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "slug": "01-matrix",
+      "id": 542,
+      "title": "01 Matrix",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Breadth-First Search",
+        "Matrix"
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "slug": "next-permutation",
+      "id": 31,
+      "title": "Next Permutation",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers"
+      ],
+      "date": "2026-12-22"
+    },
+    {
+      "slug": "wildcard-matching",
+      "id": 44,
+      "title": "Wildcard Matching",
+      "difficulty": "Hard",
+      "tags": [
+        "String",
+        "Dynamic Programming",
+        "Greedy",
+        "Recursion"
+      ],
+      "date": "2026-12-22"
     }
   ]
 }
