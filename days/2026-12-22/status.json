@@ -1,10 +1,46 @@
 {
   "date": "2026-12-22",
   "problems": {
-    "minimum-deletions-for-at-most-k-distinct-characters": {"folder": "01-minimum-deletions-for-at-most-k-distinct-characters", "verdict": null, "attempts": 0},
-    "binary-tree-inorder-traversal": {"folder": "02-binary-tree-inorder-traversal", "verdict": null, "attempts": 0},
-    "01-matrix": {"folder": "03-01-matrix", "verdict": null, "attempts": 0},
-    "next-permutation": {"folder": "04-next-permutation", "verdict": null, "attempts": 0},
-    "wildcard-matching": {"folder": "05-wildcard-matching", "verdict": null, "attempts": 0}
-  }
+    "minimum-deletions-for-at-most-k-distinct-characters": {
+      "folder": "01-minimum-deletions-for-at-most-k-distinct-characters",
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "22:02",
+      "runtime": "3 ms",
+      "memory": "43.39 MB"
+    },
+    "binary-tree-inorder-traversal": {
+      "folder": "02-binary-tree-inorder-traversal",
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "22:03",
+      "runtime": "0 ms",
+      "memory": "42.56 MB"
+    },
+    "01-matrix": {
+      "folder": "03-01-matrix",
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "22:03",
+      "runtime": "14 ms",
+      "memory": "48.92 MB"
+    },
+    "next-permutation": {
+      "folder": "04-next-permutation",
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "22:04",
+      "runtime": "1 ms",
+      "memory": "44.25 MB"
+    },
+    "wildcard-matching": {
+      "folder": "05-wildcard-matching",
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "22:04",
+      "runtime": "33 ms",
+      "memory": "46.90 MB"
+    }
+  },
+  "loginNeeded": false
 }
