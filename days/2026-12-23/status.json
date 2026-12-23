@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-23",
+  "problems": {
+    "total-appeal-of-a-string": {
+      "folder": "01-total-appeal-of-a-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "binary-tree-paths": {
+      "folder": "02-binary-tree-paths",
+      "verdict": null,
+      "attempts": 0
+    },
+    "evaluate-division": {
+      "folder": "03-evaluate-division",
+      "verdict": null,
+      "attempts": 0
+    },
+    "max-consecutive-ones-iii": {
+      "folder": "04-max-consecutive-ones-iii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-cost-to-hire-k-workers": {
+      "folder": "05-minimum-cost-to-hire-k-workers",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

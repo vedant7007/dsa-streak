@@ -2681,6 +2681,74 @@
         "Recursion"
       ],
       "date": "2026-12-22"
+    },
+    {
+      "slug": "total-appeal-of-a-string",
+      "id": 2262,
+      "title": "Total Appeal of A String",
+      "difficulty": "Hard",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-23"
+    },
+    {
+      "slug": "binary-tree-paths",
+      "id": 257,
+      "title": "Binary Tree Paths",
+      "difficulty": "Easy",
+      "tags": [
+        "String",
+        "Backtracking",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-23"
+    },
+    {
+      "slug": "evaluate-division",
+      "id": 399,
+      "title": "Evaluate Division",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "String",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Graph Theory",
+        "Shortest Path"
+      ],
+      "date": "2026-12-23"
+    },
+    {
+      "slug": "max-consecutive-ones-iii",
+      "id": 1004,
+      "title": "Max Consecutive Ones III",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sliding Window",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-23"
+    },
+    {
+      "slug": "minimum-cost-to-hire-k-workers",
+      "id": 857,
+      "title": "Minimum Cost to Hire K Workers",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-23"
     }
   ]
 }

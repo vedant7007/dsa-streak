@@ -1,0 +1,295 @@
+{
+  "date": "2026-12-23",
+  "problems": [
+    {
+      "folder": "01-total-appeal-of-a-string",
+      "id": 2262,
+      "title": "Total Appeal of A String",
+      "slug": "total-appeal-of-a-string",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/total-appeal-of-a-string/",
+      "tags": [
+        "Hash Table",
+        "String",
+        "Dynamic Programming"
+      ],
+      "potd": true,
+      "problem": "The appeal of a string is how many different letters it has. Given a string s, add up the appeal of every substring of s and return the total.",
+      "examples": [
+        {
+          "input": "s = \"abbca\"",
+          "output": "28",
+          "explanation": "Length 1 substrings add 5, length 2 add 7 (\"ab\"=2, \"bb\"=1, \"bc\"=2, \"ca\"=2), length 3 add 7, length 4 add 6, length 5 adds 3. Total 5 + 7 + 7 + 6 + 3 = 28."
+        },
+        {
+          "input": "s = \"code\"",
+          "output": "20",
+          "explanation": "All letters are different, so each substring's appeal is its length: 4 + 6 + 6 + 4 = 20."
+        }
+      ],
+      "intuition": "Look at all substrings that end at index i. Call the sum of their appeals cur. When we move from i-1 to i, every old substring gets extended by s[i], and one new substring (just s[i]) appears. s[i] only adds a new distinct letter to those substrings that do not already contain s[i], which are exactly the ones starting after the previous position of the same letter. If the letter was last seen at position p (1 based, 0 if never), there are (i + 1 - p) such substrings, so cur grows by i + 1 - last[c]. Adding cur for every i gives the total over all substrings.",
+      "approach": [
+        "Keep last[26], where last[c] is the 1 based position where letter c last appeared (0 means never).",
+        "cur is the total appeal of all substrings ending at the current index; ans is the running answer (both long).",
+        "For each i, let c = s.charAt(i) - 'a'. Add i + 1 - last[c] to cur, because that many substrings ending at i get a new distinct letter.",
+        "Set last[c] = i + 1 and add cur to ans.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "s = \"abbca\", last all 0, cur = 0, ans = 0",
+        "i=0 'a': cur += 1 - 0 = 1 -> cur = 1, last[a] = 1, ans = 1",
+        "i=1 'b': cur += 2 - 0 = 2 -> cur = 3, last[b] = 2, ans = 4",
+        "i=2 'b': cur += 3 - 2 = 1 -> cur = 4, last[b] = 3, ans = 8",
+        "i=3 'c': cur += 4 - 0 = 4 -> cur = 8, last[c] = 4, ans = 16",
+        "i=4 'a': cur += 5 - 1 = 4 -> cur = 12, last[a] = 5, ans = 28",
+        "return 28"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1) (array of 26)"
+      },
+      "edgeCases": [
+        "Single character: answer is 1.",
+        "All same letters like \"aaaa\": every substring has appeal 1, so answer is n(n+1)/2 = 10.",
+        "n = 10^5 gives answers around 10^11, so ans and cur must be long, not int."
+      ],
+      "takeaway": "For 'sum over all substrings', count each character's contribution using the distance to its previous occurrence instead of enumerating substrings."
+    },
+    {
+      "folder": "02-binary-tree-paths",
+      "id": 257,
+      "title": "Binary Tree Paths",
+      "slug": "binary-tree-paths",
+      "difficulty": "Easy",
+      "link": "https://leetcode.com/problems/binary-tree-paths/",
+      "tags": [
+        "String",
+        "Backtracking",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Given the root of a binary tree, return every path from the root down to a leaf, written like \"1->2->5\". Any order is fine.",
+      "examples": [
+        {
+          "input": "root = [1,2,3,null,5]",
+          "output": "[\"1->2->5\",\"1->3\"]",
+          "explanation": "Leaves are 5 and 3. The path to 5 goes 1, 2, 5 and the path to 3 goes 1, 3."
+        },
+        {
+          "input": "root = [1]",
+          "output": "[\"1\"]",
+          "explanation": "The root is itself a leaf, so the only path is \"1\"."
+        }
+      ],
+      "intuition": "A DFS from the root naturally walks every root-to-leaf path. If we carry the path built so far as a string, then when we hit a leaf the string is exactly one answer. Strings in Java are immutable, so each recursive call gets its own copy and we do not need to undo anything when we return.",
+      "approach": [
+        "Call dfs(root, \"\", res).",
+        "In dfs, if node is null, return.",
+        "Append node.val to path.",
+        "If node is a leaf (no left and no right child), add path to res and return.",
+        "Otherwise recurse into left and right with path + \"->\".",
+        "Return res."
+      ],
+      "dryRun": [
+        "dfs(1, \"\"): path = \"1\", not a leaf",
+        "  dfs(2, \"1->\"): path = \"1->2\", not a leaf",
+        "    dfs(null) returns (left of 2)",
+        "    dfs(5, \"1->2->\"): path = \"1->2->5\", leaf -> res = [\"1->2->5\"]",
+        "  dfs(3, \"1->\"): path = \"1->3\", leaf -> res = [\"1->2->5\", \"1->3\"]",
+        "return [\"1->2->5\", \"1->3\"]"
+      ],
+      "complexity": {
+        "time": "O(n * h) because of string copies (h = height), effectively O(n log n) to O(n^2)",
+        "space": "O(h) recursion stack plus the output"
+      },
+      "edgeCases": [
+        "Single node tree returns just its value.",
+        "Negative values print with a minus sign like \"-100->-5\", which string concatenation handles.",
+        "Skewed tree (like a linked list) gives one long path.",
+        "Nodes with duplicate values give identical path strings, both must be kept."
+      ],
+      "takeaway": "Root-to-leaf problems: DFS carrying the current path, record at leaves. Immutable strings give free backtracking."
+    },
+    {
+      "folder": "03-evaluate-division",
+      "id": 399,
+      "title": "Evaluate Division",
+      "slug": "evaluate-division",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/evaluate-division/",
+      "tags": [
+        "Array",
+        "String",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Union-Find",
+        "Graph Theory",
+        "Shortest Path"
+      ],
+      "potd": false,
+      "problem": "You are given equations like a / b = 2.0. For each query c / d, compute its value using the given equations, or return -1.0 if it cannot be figured out (including when a variable never appears).",
+      "examples": [
+        {
+          "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"]], values = [2.0,3.0], queries = [[\"a\",\"c\"],[\"b\",\"a\"],[\"a\",\"e\"],[\"a\",\"a\"],[\"x\",\"x\"]]",
+          "output": "[6.0, 0.5, -1.0, 1.0, -1.0]",
+          "explanation": "a/c = (a/b)(b/c) = 6, b/a = 1/2, e is unknown, a/a = 1, x is unknown so even x/x is -1."
+        },
+        {
+          "input": "equations = [[\"a\",\"b\"],[\"b\",\"c\"],[\"bc\",\"cd\"]], values = [1.5,2.5,5.0], queries = [[\"a\",\"c\"],[\"c\",\"b\"],[\"bc\",\"cd\"],[\"cd\",\"bc\"]]",
+          "output": "[3.75, 0.4, 5.0, 0.2]",
+          "explanation": "a/c = 1.5 * 2.5 = 3.75, c/b = 1/2.5 = 0.4, bc/cd = 5, cd/bc = 0.2."
+        },
+        {
+          "input": "equations = [[\"a\",\"b\"]], values = [0.5], queries = [[\"a\",\"b\"],[\"b\",\"a\"],[\"a\",\"c\"],[\"x\",\"y\"]]",
+          "output": "[0.5, 2.0, -1.0, -1.0]",
+          "explanation": "a/b = 0.5, b/a = 2, c, x and y are unknown."
+        }
+      ],
+      "intuition": "Treat each variable as a node and each equation a / b = v as two weighted edges: a -> b with weight v and b -> a with weight 1/v. Then c / d is the product of weights along any path from c to d, because the middle variables cancel out ((a/b)*(b/c) = a/c). If no path exists, the answer is unknown.",
+      "approach": [
+        "Build adj: a map from variable to a map of neighbor -> weight. Add a->b = v and b->a = 1/v for each equation.",
+        "For each query (c, d): if c or d is not in adj, answer -1.0.",
+        "Otherwise run dfs(c, d) with a fresh visited set vis.",
+        "dfs returns 1.0 when cur equals the target. Otherwise mark cur visited and try every unvisited neighbor; if a neighbor returns r != -1, return r times the edge weight.",
+        "If no neighbor works, return -1.0."
+      ],
+      "dryRun": [
+        "adj: a -> {b: 2.0}, b -> {a: 0.5, c: 3.0}, c -> {b: 0.333}",
+        "query (a, c): dfs(a, c), vis = {a}, neighbor b",
+        "  dfs(b, c), vis = {a, b}: neighbor a is visited, skip; neighbor c",
+        "    dfs(c, c) returns 1.0, so dfs(b, c) returns 1.0 * 3.0 = 3.0",
+        "  dfs(a, c) returns 3.0 * 2.0 = 6.0 -> res[0] = 6.0",
+        "query (b, a): dfs reaches a directly -> 1.0 * 0.5 = 0.5 -> res[1] = 0.5",
+        "query (a, e): e not in adj -> res[2] = -1.0",
+        "query (a, a): both exist, dfs(a, a) returns 1.0 immediately -> res[3] = 1.0",
+        "query (x, x): x not in adj -> res[4] = -1.0"
+      ],
+      "complexity": {
+        "time": "O(Q * (V + E)) where Q is the number of queries",
+        "space": "O(V + E) for the graph"
+      },
+      "edgeCases": [
+        "Query on an unknown variable, even x / x, must give -1.0 (check membership first).",
+        "Query with the same known variable on both sides gives 1.0.",
+        "Variables in different connected components give -1.0.",
+        "Long chains multiply values, so use double throughout."
+      ],
+      "takeaway": "Ratios and conversions between units become a weighted graph; answer = product of edge weights along a path (DFS/BFS or weighted union find)."
+    },
+    {
+      "folder": "04-max-consecutive-ones-iii",
+      "id": 1004,
+      "title": "Max Consecutive Ones III",
+      "slug": "max-consecutive-ones-iii",
+      "difficulty": "Medium",
+      "link": "https://leetcode.com/problems/max-consecutive-ones-iii/",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Sliding Window",
+        "Prefix Sum"
+      ],
+      "potd": false,
+      "problem": "Given an array of 0s and 1s and a number k, you may flip at most k zeros to ones. Return the length of the longest run of consecutive 1s you can get.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,0,0,0,1,1,1,1,0], k = 2",
+          "output": "6",
+          "explanation": "Flip the zeros at index 4 and 5 (or 5 and 10) to get six 1s in a row, for example indices 5 to 10."
+        },
+        {
+          "input": "nums = [0,0,1,1,0,0,1,1,1,0,1,1,0,0,0,1,1,1,1], k = 3",
+          "output": "10",
+          "explanation": "Flip the zeros at index 4, 5 and 9 to get ones from index 2 to 11, length 10."
+        }
+      ],
+      "intuition": "Rephrase it: find the longest subarray that contains at most k zeros, since we can flip all of them. A sliding window fits perfectly: grow the right end, and whenever the window has more than k zeros, shrink from the left until it is valid again. Both pointers only move forward, so it is linear.",
+      "approach": [
+        "l = 0, zeros = 0, ans = 0.",
+        "For each r, if nums[r] is 0, increase zeros.",
+        "While zeros > k, if nums[l] is 0 decrease zeros, then move l right.",
+        "Now the window l..r is valid; update ans with r - l + 1.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "k = 2. r = 0..2 are 1s: zeros = 0, ans = 3",
+        "r = 3 (0): zeros = 1, window 0..3, ans = 4",
+        "r = 4 (0): zeros = 2, window 0..4, ans = 5",
+        "r = 5 (0): zeros = 3 > 2, move l past indices 0, 1, 2 (all 1s) and index 3 (a 0): zeros = 2, l = 4, window 4..5 len 2",
+        "r = 6, 7, 8: window 4..8 len 5, ans stays 5",
+        "r = 9: window 4..9 len 6, ans = 6",
+        "r = 10 (0): zeros = 3, nums[4] = 0 so zeros = 2, l = 5, window 5..10 len 6, ans = 6",
+        "return 6"
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "k = 0: answer is just the longest run of 1s.",
+        "k >= number of zeros: answer is n.",
+        "Single element [0] with k = 0 gives 0.",
+        "All zeros with k = n gives n."
+      ],
+      "takeaway": "'Longest subarray with at most k bad elements' is a classic variable size sliding window with a counter."
+    },
+    {
+      "folder": "05-minimum-cost-to-hire-k-workers",
+      "id": 857,
+      "title": "Minimum Cost to Hire K Workers",
+      "slug": "minimum-cost-to-hire-k-workers",
+      "difficulty": "Hard",
+      "link": "https://leetcode.com/problems/minimum-cost-to-hire-k-workers/",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "potd": false,
+      "problem": "Each worker has a quality and a minimum wage. Hire exactly k workers so that everyone is paid in proportion to their quality and nobody is paid below their minimum wage. Return the smallest total cost.",
+      "examples": [
+        {
+          "input": "quality = [10,20,5], wage = [70,50,30], k = 2",
+          "output": "105.00000",
+          "explanation": "Hire workers 0 and 2. Pay rate per quality is 7 (forced by worker 0), so pay 70 and 35."
+        },
+        {
+          "input": "quality = [3,1,10,10,1], wage = [4,8,2,2,7], k = 3",
+          "output": "30.66667",
+          "explanation": "Hire workers 0, 2 and 3. Rate is 4/3, so pay 4, 13.333 and 13.333."
+        }
+      ],
+      "intuition": "In any group everyone is paid rate * quality, and the rate must be at least wage/quality of every member, so the rate is decided by the member with the largest ratio. Cost = (max ratio in group) * (sum of qualities). Sort workers by ratio. When worker i is the one setting the rate, any k-1 workers before i are allowed, and we want the smallest total quality. A max heap of qualities lets us keep the k smallest qualities seen so far.",
+      "approach": [
+        "Build w[i] = {wage[i] / quality[i], quality[i]} and sort by ratio ascending.",
+        "Use a max heap pq of qualities and a running sum.",
+        "For each worker in sorted order, push its quality and add it to sum.",
+        "If pq has more than k items, pop the largest quality and subtract it from sum.",
+        "When pq has exactly k items, the current worker's ratio is the largest so far, so cost = sum * ratio; update ans with the minimum.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "ratios: worker0 70/10 = 7, worker1 50/20 = 2.5, worker2 30/5 = 6",
+        "sorted w: (2.5, 20), (6, 5), (7, 10)",
+        "i=0: q = 20, pq = {20}, sum = 20, size 1 < k",
+        "i=1: q = 5, pq = {20, 5}, sum = 25, size 2 == k -> ans = 25 * 6 = 150",
+        "i=2: q = 10, pq = {20, 10, 5}, sum = 35, size 3 > k -> poll 20, sum = 15; ans = min(150, 15 * 7) = 105",
+        "return 105.0"
+      ],
+      "complexity": {
+        "time": "O(n log n) for sorting and heap operations",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "k = 1: just the cheapest single wage.",
+        "k = n: everyone is hired, rate is the overall max ratio.",
+        "Equal ratios for several workers: ties do not matter since the rate is the same.",
+        "sum of qualities is at most 10^4 * 10^4 = 10^8, which fits in an int."
+      ],
+      "takeaway": "When cost = (max of one attribute) * (sum of another), sort by the first attribute and keep the best k of the second with a heap."
+    }
+  ]
+}
