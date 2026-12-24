@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-24",
+  "problems": [
+    {
+      "folder": "01-bulb-switcher",
+      "id": 319,
+      "title": "Bulb Switcher",
+      "slug": "bulb-switcher",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Brainteaser"
+      ],
+      "potd": true,
+      "problem": "There are n bulbs, all off. In round i you toggle every i-th bulb (bulbs i, 2i, 3i, ...), for rounds 1 to n. Return how many bulbs are on at the end.",
+      "examples": [
+        {
+          "input": "n = 3",
+          "output": "1",
+          "explanation": "[off,off,off] -> round 1 [on,on,on] -> round 2 [on,off,on] -> round 3 [on,off,off]. One bulb is on."
+        },
+        {
+          "input": "n = 0",
+          "output": "0",
+          "explanation": "No bulbs at all."
+        },
+        {
+          "input": "n = 1",
+          "output": "1",
+          "explanation": "Round 1 turns the only bulb on."
+        }
+      ],
+      "intuition": "Bulb j gets toggled once for every divisor of j. Divisors come in pairs (d, j/d), so most numbers have an even count and end up off. Only perfect squares have an unpaired divisor (the square root), so they get toggled an odd number of times and stay on. The answer is the count of perfect squares in 1..n, which is floor(sqrt(n)).",
+      "approach": [
+        "Compute r = (int) Math.sqrt(n).",
+        "Fix any floating point error: while r*r > n, decrease r; while (r+1)*(r+1) <= n, increase r (use long to avoid overflow).",
+        "Return r."
+      ],
+      "dryRun": [
+        "n = 3.",
+        "r = (int) Math.sqrt(3) = 1.",
+        "Check r*r = 1 > 3? No, so no decrease.",
+        "Check (r+1)*(r+1) = 4 <= 3? No, so no increase.",
+        "Return r = 1. Only bulb 1 (a perfect square) is on."
+      ],
+      "complexity": {
+        "time": "O(1)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 0 returns 0.",
+        "n = 1 returns 1.",
+        "Exact squares like n = 100 return 10.",
+        "Large n = 10^9 returns 31622; the long casts keep (r+1)*(r+1) from overflowing."
+      ],
+      "takeaway": "When something is toggled once per divisor, think pairs of divisors: only perfect squares have an odd count.",
+      "link": "https://leetcode.com/problems/bulb-switcher/"
+    },
+    {
+      "folder": "02-remove-linked-list-elements",
+      "id": 203,
+      "title": "Remove Linked List Elements",
+      "slug": "remove-linked-list-elements",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "Given the head of a linked list and a value val, delete every node whose value equals val and return the new head.",
+      "examples": [
+        {
+          "input": "head = [1,2,6,3,4,5,6], val = 6",
+          "output": "[1,2,3,4,5]",
+          "explanation": "Both 6 nodes are removed."
+        },
+        {
+          "input": "head = [], val = 1",
+          "output": "[]",
+          "explanation": "Empty list stays empty."
+        },
+        {
+          "input": "head = [7,7,7,7], val = 7",
+          "output": "[]",
+          "explanation": "Every node matches, so the list becomes empty."
+        }
+      ],
+      "intuition": "Deleting a node means changing the next pointer of the node before it. The head has no node before it, so we add a dummy node d in front. Now every real node, head included, has a predecessor and one simple loop handles all cases.",
+      "approach": [
+        "Create dummy d with d.next = head, and set cur = d.",
+        "While cur.next is not null: if cur.next.val == val, skip it with cur.next = cur.next.next (do not move cur, the new next may also match).",
+        "Otherwise move cur = cur.next.",
+        "Return d.next."
+      ],
+      "dryRun": [
+        "head = [1,2,6,3,4,5,6], val = 6. d -> 1, cur = d.",
+        "cur.next = 1, not 6, cur = 1. cur.next = 2, not 6, cur = 2.",
+        "cur.next = 6, matches: cur.next = 3, cur stays at 2.",
+        "cur.next = 3, cur = 3. Then cur = 4, then cur = 5.",
+        "cur.next = 6, matches: cur.next = null. Loop ends.",
+        "Return d.next = [1,2,3,4,5]."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Empty list returns null.",
+        "All nodes match, returns empty list (dummy handles head removal).",
+        "Consecutive matches like [2,2,1,2,2] with val 2, handled because cur does not move after a deletion.",
+        "No match at all, list unchanged."
+      ],
+      "takeaway": "When the head itself might be deleted or changed, use a dummy node in front.",
+      "link": "https://leetcode.com/problems/remove-linked-list-elements/"
+    },
+    {
+      "folder": "03-minimum-number-of-days-to-make-m-bouquets",
+      "id": 1482,
+      "title": "Minimum Number of Days to Make m Bouquets",
+      "slug": "minimum-number-of-days-to-make-m-bouquets",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "Flower i blooms on day bloomDay[i]. A bouquet needs k adjacent bloomed flowers and each flower can be used once. Find the minimum day by which you can make m bouquets, or -1 if impossible.",
+      "examples": [
+        {
+          "input": "bloomDay = [1,10,3,10,2], m = 3, k = 1",
+          "output": "3",
+          "explanation": "By day 3 flowers 0, 2 and 4 have bloomed, giving 3 single-flower bouquets."
+        },
+        {
+          "input": "bloomDay = [1,10,3,10,2], m = 3, k = 2",
+          "output": "-1",
+          "explanation": "We need 6 flowers but only have 5."
+        },
+        {
+          "input": "bloomDay = [7,7,7,7,12,7,7], m = 2, k = 3",
+          "output": "12",
+          "explanation": "On day 7 only the first 4 are a usable run (one bouquet) because flower 4 blocks. On day 12 all bloom and two bouquets fit."
+        }
+      ],
+      "intuition": "If you can make m bouquets by some day, you can also make them on any later day. That monotonic yes/no answer means we can binary search on the day. For a fixed day, a greedy left-to-right scan counts how many bouquets we can form.",
+      "approach": [
+        "If m * k > n (use long), return -1.",
+        "Set l = smallest bloom day, r = largest bloom day.",
+        "Binary search: mid = l + (r - l) / 2. If can(mid) then r = mid, else l = mid + 1.",
+        "can(day): walk the array, cnt counts the current run of bloomed flowers; when cnt reaches k, add a bouquet b++ and reset cnt; a flower not bloomed resets cnt to 0. Return b >= m.",
+        "Return l."
+      ],
+      "dryRun": [
+        "bloomDay = [1,10,3,10,2], m = 3, k = 1. m*k = 3 <= 5. l = 1, r = 10.",
+        "mid = 5: bloomed are 1, 3, 2, so b = 3 >= 3, true. r = 5.",
+        "mid = 3: bloomed are 1, 3, 2, b = 3, true. r = 3.",
+        "mid = 2: bloomed are 1, 2, b = 2, false. l = 3.",
+        "l == r = 3, return 3."
+      ],
+      "complexity": {
+        "time": "O(n log(max bloomDay))",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "m * k can be up to 10^11, so the check uses long.",
+        "Single flower with m = k = 1 returns its bloom day.",
+        "All flowers bloom on the same day, answer is that day.",
+        "Bloom days up to 10^9: mid = l + (r - l) / 2 avoids overflow."
+      ],
+      "takeaway": "Minimize the answer when feasibility is monotonic: binary search on the answer plus a greedy check.",
+      "link": "https://leetcode.com/problems/minimum-number-of-days-to-make-m-bouquets/"
+    },
+    {
+      "folder": "04-combination-sum-iii",
+      "id": 216,
+      "title": "Combination Sum III",
+      "slug": "combination-sum-iii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Find all combinations of exactly k distinct numbers from 1 to 9 that add up to n. Each combination should appear once, in any order.",
+      "examples": [
+        {
+          "input": "k = 3, n = 7",
+          "output": "[[1,2,4]]",
+          "explanation": "1 + 2 + 4 = 7 is the only option."
+        },
+        {
+          "input": "k = 3, n = 9",
+          "output": "[[1,2,6],[1,3,5],[2,3,4]]",
+          "explanation": "These are the three ways to write 9 with 3 distinct digits."
+        },
+        {
+          "input": "k = 4, n = 1",
+          "output": "[]",
+          "explanation": "The smallest sum of 4 distinct digits is 1+2+3+4 = 10 > 1."
+        }
+      ],
+      "intuition": "Build combinations in increasing order so each set is generated exactly once. At each step choose the next number from s to 9, subtract it from the remaining n and recurse. Stop going further once i exceeds the remaining n, since bigger numbers only overshoot.",
+      "approach": [
+        "Call go(1, k, n, empty list).",
+        "In go(s, k, n, cur): if cur has k numbers, add a copy to res when n == 0, then return.",
+        "Otherwise loop i from s while i <= 9 and i <= n: add i, recurse go(i + 1, k, n - i, cur), then remove the last element (backtrack).",
+        "Return res."
+      ],
+      "dryRun": [
+        "k = 3, n = 7. go(1,3,7,[]).",
+        "i = 1: cur = [1], go(2,3,6). i = 2: cur = [1,2], go(3,3,4).",
+        "i = 3: cur = [1,2,3], go(4,3,1): size 3 but n = 1, not 0, return. Remove 3.",
+        "i = 4: cur = [1,2,4], go(5,3,0): size 3 and n = 0, add [1,2,4]. Remove 4. i = 5 > n = 4, stop.",
+        "Back in go(2,3,6): [1,3] gives go(4,3,3) where 4 > 3 so nothing; [1,4], [1,5], [1,6] also produce nothing.",
+        "Starting with 2: [2,3] -> go(4,3,2) nothing, others also nothing. Starting with 3 or more cannot fill 3 slots.",
+        "res = [[1,2,4]]."
+      ],
+      "complexity": {
+        "time": "O(C(9,k) * k), at most a few hundred combinations",
+        "space": "O(k) recursion depth plus output"
+      },
+      "edgeCases": [
+        "Impossible sums like k = 4, n = 1 return empty.",
+        "k = 9, n = 45 returns [1..9] only.",
+        "n = 60 is above the max 45, returns empty.",
+        "No duplicates since numbers are picked in increasing order."
+      ],
+      "takeaway": "For choose-k-from-a-range problems, recurse with a start index to avoid duplicates and prune when the remaining target is too small.",
+      "link": "https://leetcode.com/problems/combination-sum-iii/"
+    },
+    {
+      "folder": "05-number-of-submatrices-that-sum-to-target",
+      "id": 1074,
+      "title": "Number of Submatrices That Sum to Target",
+      "slug": "number-of-submatrices-that-sum-to-target",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Matrix",
+        "Prefix Sum"
+      ],
+      "potd": false,
+      "problem": "Given a matrix and a target, count how many non-empty rectangular submatrices have elements adding up to target.",
+      "examples": [
+        {
+          "input": "matrix = [[0,1,0],[1,1,1],[0,1,0]], target = 0",
+          "output": "4",
+          "explanation": "The four corner cells, each a 1x1 submatrix containing 0."
+        },
+        {
+          "input": "matrix = [[1,-1],[-1,1]], target = 0",
+          "output": "5",
+          "explanation": "Two 1x2, two 2x1 and the full 2x2 submatrix."
+        },
+        {
+          "input": "matrix = [[904]], target = 0",
+          "output": "0",
+          "explanation": "The only submatrix sums to 904."
+        }
+      ],
+      "intuition": "Fix a left column c1 and right column c2. Each row then collapses to one number: the sum of that row between c1 and c2. Counting rectangles between those columns becomes counting subarrays of this 1D array with sum target, which is the classic prefix sum plus hashmap trick (Subarray Sum Equals K).",
+      "approach": [
+        "Build row prefix sums pre[i][j + 1] = pre[i][j] + matrix[i][j], so a row segment c1..c2 is pre[i][c2 + 1] - pre[i][c1].",
+        "For every pair c1 <= c2: clear map, put (0, 1), sum = 0.",
+        "For each row i: sum += row segment value. Add map[sum - target] to ans (that many earlier prefixes make a block summing to target). Then increase map[sum].",
+        "Return ans."
+      ],
+      "dryRun": [
+        "matrix = [[0,1,0],[1,1,1],[0,1,0]], target = 0. pre rows: [0,0,1,1], [0,1,2,3], [0,0,1,1].",
+        "c1 = 0, c2 = 0: row values 0, 1, 0. map = {0:1}.",
+        "i = 0: sum = 0, ans += map[0] = 1, ans = 1, map = {0:2}.",
+        "i = 1: sum = 1, ans += map[1] = 0, map = {0:2, 1:1}.",
+        "i = 2: sum = 1, ans += map[1] = 1, ans = 2, map = {0:2, 1:2}.",
+        "Pairs (0,1), (0,2), (1,1), (1,2) give running sums that are all positive and never seen before, so sum - target is never in map and ans stays 2.",
+        "c1 = 2, c2 = 2: row values 0, 1, 0, same as the first pair, adds 2. ans = 4."
+      ],
+      "complexity": {
+        "time": "O(m^2 * n) where m is columns and n is rows",
+        "space": "O(n * m) for pre plus O(n) for map"
+      },
+      "edgeCases": [
+        "Single cell matrix, equal or not equal to target.",
+        "All zeros with target 0: every submatrix counts (2x2 gives 9).",
+        "Negative numbers and negative target, which is why a sliding window does not work.",
+        "100x100 matrix of 1000s: max sum 10^7 fits in int."
+      ],
+      "takeaway": "2D subarray-sum problems: fix two boundaries to collapse into 1D, then use prefix sum plus hashmap.",
+      "link": "https://leetcode.com/problems/number-of-submatrices-that-sum-to-target/"
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-24",
+  "problems": {
+    "bulb-switcher": {
+      "folder": "01-bulb-switcher",
+      "verdict": null,
+      "attempts": 0
+    },
+    "remove-linked-list-elements": {
+      "folder": "02-remove-linked-list-elements",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-number-of-days-to-make-m-bouquets": {
+      "folder": "03-minimum-number-of-days-to-make-m-bouquets",
+      "verdict": null,
+      "attempts": 0
+    },
+    "combination-sum-iii": {
+      "folder": "04-combination-sum-iii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "number-of-submatrices-that-sum-to-target": {
+      "folder": "05-number-of-submatrices-that-sum-to-target",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

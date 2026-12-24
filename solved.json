@@ -2749,6 +2749,63 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-12-23"
+    },
+    {
+      "slug": "bulb-switcher",
+      "id": 319,
+      "title": "Bulb Switcher",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Brainteaser"
+      ],
+      "date": "2026-12-24"
+    },
+    {
+      "slug": "remove-linked-list-elements",
+      "id": 203,
+      "title": "Remove Linked List Elements",
+      "difficulty": "Easy",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "date": "2026-12-24"
+    },
+    {
+      "slug": "minimum-number-of-days-to-make-m-bouquets",
+      "id": 1482,
+      "title": "Minimum Number of Days to Make m Bouquets",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search"
+      ],
+      "date": "2026-12-24"
+    },
+    {
+      "slug": "combination-sum-iii",
+      "id": 216,
+      "title": "Combination Sum III",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking"
+      ],
+      "date": "2026-12-24"
+    },
+    {
+      "slug": "number-of-submatrices-that-sum-to-target",
+      "id": 1074,
+      "title": "Number of Submatrices That Sum to Target",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Matrix",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-24"
     }
   ]
 }
