@@ -2806,6 +2806,71 @@
         "Prefix Sum"
       ],
       "date": "2026-12-24"
+    },
+    {
+      "slug": "bulb-switcher-ii",
+      "id": 672,
+      "title": "Bulb Switcher II",
+      "difficulty": "Medium",
+      "tags": [
+        "Math",
+        "Bit Manipulation",
+        "Depth-First Search",
+        "Breadth-First Search"
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "slug": "leaf-similar-trees",
+      "id": 872,
+      "title": "Leaf-Similar Trees",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "slug": "132-pattern",
+      "id": 456,
+      "title": "132 Pattern",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Stack",
+        "Monotonic Stack",
+        "Ordered Set"
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "slug": "furthest-building-you-can-reach",
+      "id": 1642,
+      "title": "Furthest Building You Can Reach",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-25"
+    },
+    {
+      "slug": "binary-tree-cameras",
+      "id": 968,
+      "title": "Binary Tree Cameras",
+      "difficulty": "Hard",
+      "tags": [
+        "Dynamic Programming",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree",
+        "DP on Trees"
+      ],
+      "date": "2026-12-25"
     }
   ]
 }

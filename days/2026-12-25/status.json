@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-25",
+  "problems": {
+    "bulb-switcher-ii": {
+      "folder": "01-bulb-switcher-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "leaf-similar-trees": {
+      "folder": "02-leaf-similar-trees",
+      "verdict": null,
+      "attempts": 0
+    },
+    "132-pattern": {
+      "folder": "03-132-pattern",
+      "verdict": null,
+      "attempts": 0
+    },
+    "furthest-building-you-can-reach": {
+      "folder": "04-furthest-building-you-can-reach",
+      "verdict": null,
+      "attempts": 0
+    },
+    "binary-tree-cameras": {
+      "folder": "05-binary-tree-cameras",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

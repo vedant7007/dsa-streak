@@ -1,0 +1,294 @@
+{
+  "date": "2026-12-25",
+  "problems": [
+    {
+      "folder": "01-bulb-switcher-ii",
+      "id": 672,
+      "title": "Bulb Switcher II",
+      "slug": "bulb-switcher-ii",
+      "difficulty": "Medium",
+      "potd": true,
+      "problem": "There are n bulbs, all on. Four buttons flip: all bulbs, even labels, odd labels, and labels 1, 4, 7, ... (3k+1). You must make exactly 'presses' presses in total. Count how many different on/off patterns are possible at the end.",
+      "examples": [
+        {
+          "input": "n = 1, presses = 1",
+          "output": "2",
+          "explanation": "Button 1 gives [off], button 2 gives [on] (it touches no bulb)."
+        },
+        {
+          "input": "n = 2, presses = 1",
+          "output": "3",
+          "explanation": "[off, off] by button 1, [on, off] by button 2, [off, on] by button 3."
+        },
+        {
+          "input": "n = 3, presses = 1",
+          "output": "4",
+          "explanation": "[off, off, off], [on, off, on], [off, on, off], [off, on, on] by buttons 1, 2, 3, 4."
+        }
+      ],
+      "intuition": "Pressing a button twice cancels out and the order of presses does not matter, so only which buttons were pressed an odd number of times matters: at most 2^4 = 16 subsets. Also button 1 = button 2 + button 3, so there are really only 8 distinct effects. Every bulb's state is decided by bulbs 1, 2 and 3 (bulb 4 behaves like bulb 1, bulb 5 like bulb 3, bulb 6 like bulb 2, and the pattern repeats every 6), so n bigger than 3 behaves exactly like n = 3. That leaves a tiny table of answers by n and presses.",
+      "approach": [
+        "If presses is 0, nothing changes: 1 pattern.",
+        "If n is 1, the single bulb can end on or off: 2.",
+        "If n is 2: 1 press gives 3 patterns, 2 or more presses give all 4.",
+        "For n >= 3: 1 press gives 4 patterns, 2 presses give 7 (every effect except 'button 4 alone', which needs an odd number of presses), 3 or more presses reach all 8.",
+        "Return the matching value directly."
+      ],
+      "dryRun": [
+        "Example 1: n = 1, presses = 1.",
+        "presses == 0? No.",
+        "n == 1? Yes, return 2.",
+        "Check: [off] and [on] are the 2 patterns, matches output 2."
+      ],
+      "complexity": {
+        "time": "O(1)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "presses = 0 always gives 1, even for n = 1000.",
+        "n = 1 with any positive presses gives 2.",
+        "n = 2, presses >= 2 gives 4 (all patterns of two bulbs).",
+        "Large n and presses (1000, 1000) gives 8, same as n = 3."
+      ],
+      "takeaway": "When operations are toggles that commute, only parity of each operation matters; shrink the state (first few bulbs) and brute force or tabulate small cases.",
+      "link": "https://leetcode.com/problems/bulb-switcher-ii/",
+      "tags": [
+        "Math",
+        "Bit Manipulation",
+        "Depth-First Search",
+        "Breadth-First Search"
+      ]
+    },
+    {
+      "folder": "02-leaf-similar-trees",
+      "id": 872,
+      "title": "Leaf-Similar Trees",
+      "slug": "leaf-similar-trees",
+      "difficulty": "Easy",
+      "potd": false,
+      "problem": "Read the leaves of a binary tree from left to right to get its leaf sequence. Return true if two trees have exactly the same leaf sequence.",
+      "examples": [
+        {
+          "input": "root1 = [3,5,1,6,2,9,8,null,null,7,4], root2 = [3,5,1,6,7,4,2,null,null,null,null,null,null,9,8]",
+          "output": "true",
+          "explanation": "Both trees have leaves 6, 7, 4, 9, 8 from left to right."
+        },
+        {
+          "input": "root1 = [1,2,3], root2 = [1,3,2]",
+          "output": "false",
+          "explanation": "Leaves are 2, 3 versus 3, 2: same values but different order."
+        }
+      ],
+      "intuition": "A plain DFS that visits left before right reaches the leaves in left to right order. So collect the leaves of each tree into a list and compare the two lists.",
+      "approach": [
+        "Make two lists a and b.",
+        "dfs(node, res): if node is null return; if it has no children, add node.val to res and return.",
+        "Otherwise recurse into node.left, then node.right.",
+        "Run dfs on root1 into a and on root2 into b.",
+        "Return a.equals(b)."
+      ],
+      "dryRun": [
+        "Example 1, tree 1: dfs goes 3 -> 5 -> 6 (leaf, a = [6]) -> 2 -> 7 (a = [6,7]) -> 4 (a = [6,7,4]) -> 1 -> 9 (a = [6,7,4,9]) -> 8 (a = [6,7,4,9,8]).",
+        "Tree 2: 3 -> 5 -> 6 (b = [6]) -> 7 (b = [6,7]) -> 4 (b = [6,7,4]) -> 1 -> 2 -> 9 (b = [6,7,4,9]) -> 8 (b = [6,7,4,9,8]).",
+        "a.equals(b) is true, return true."
+      ],
+      "complexity": {
+        "time": "O(n1 + n2)",
+        "space": "O(n1 + n2) for the lists and recursion"
+      },
+      "edgeCases": [
+        "Single node trees: the root itself is the leaf.",
+        "Same leaf values but different order returns false.",
+        "Different tree shapes with the same leaves return true.",
+        "Different number of leaves returns false via list equals."
+      ],
+      "takeaway": "Preorder/inorder DFS visits leaves left to right; to compare 'what the tree looks like from the bottom', collect leaves and compare sequences.",
+      "link": "https://leetcode.com/problems/leaf-similar-trees/",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ]
+    },
+    {
+      "folder": "03-132-pattern",
+      "id": 456,
+      "title": "132 Pattern",
+      "slug": "132-pattern",
+      "difficulty": "Medium",
+      "potd": false,
+      "problem": "Find whether there are indices i < j < k with nums[i] < nums[k] < nums[j], that is a small value, then a big one, then a middle one.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,4]",
+          "output": "false",
+          "explanation": "Strictly increasing, so no middle value comes after a bigger one."
+        },
+        {
+          "input": "nums = [3,1,4,2]",
+          "output": "true",
+          "explanation": "[1, 4, 2] is a 132 pattern."
+        },
+        {
+          "input": "nums = [-1,3,2,0]",
+          "output": "true",
+          "explanation": "[-1, 3, 2], [-1, 3, 0] and [-1, 2, 0] all work."
+        }
+      ],
+      "intuition": "Scan from the right. Keep a decreasing stack of candidates for the '3'. When a bigger value arrives, everything smaller than it that we pop is a valid '2' (it is to the right of a bigger '3'). Keep the largest such '2' in k. If any later (more left) value is smaller than k, it is the '1' and we are done.",
+      "approach": [
+        "k starts at Long.MIN_VALUE (no '2' found yet), st is an empty stack.",
+        "Go i from n-1 down to 0.",
+        "If nums[i] < k, we found the '1': return true.",
+        "While the stack top is smaller than nums[i], pop it into k (nums[i] is a '3' and the popped value is a '2').",
+        "Push nums[i].",
+        "If the loop ends, return false."
+      ],
+      "dryRun": [
+        "Example 1: nums = [1,2,3,4], k = MIN, st = [].",
+        "i = 3: 4 < k? no. Stack empty, push 4. st = [4].",
+        "i = 2: 3 < k? no. Top 4 is not < 3, push. st = [3,4].",
+        "i = 1: push 2. st = [2,3,4]. i = 0: push 1. st = [1,2,3,4].",
+        "k never changed, return false.",
+        "(Example 2 quickly: i=3 push 2; i=2 value 4 pops 2 so k = 2, push 4; i=1 value 1 < k = 2, return true.)"
+      ],
+      "complexity": {
+        "time": "O(n), each element pushed and popped once",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "Fewer than 3 elements returns false.",
+        "All equal values: strict comparisons keep it false.",
+        "Values near -1e9 and 1e9: k is a long so MIN works as 'none'.",
+        "Strictly increasing array of 200000 elements runs in linear time."
+      ],
+      "takeaway": "For 'find a < c < b with order i < j < k', scan from the right with a monotonic stack and track the best popped value as the middle element.",
+      "link": "https://leetcode.com/problems/132-pattern/",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Stack",
+        "Monotonic Stack",
+        "Ordered Set"
+      ]
+    },
+    {
+      "folder": "04-furthest-building-you-can-reach",
+      "id": 1642,
+      "title": "Furthest Building You Can Reach",
+      "slug": "furthest-building-you-can-reach",
+      "difficulty": "Medium",
+      "potd": false,
+      "problem": "Walk from building 0 to the right. Going down or level is free. Going up by d needs either d bricks or one ladder. With the given bricks and ladders, what is the furthest index you can reach?",
+      "examples": [
+        {
+          "input": "heights = [4,2,7,6,9,14,12], bricks = 5, ladders = 1",
+          "output": "4",
+          "explanation": "Bricks for 2->7 (5 bricks), ladder for 6->9, then 9->14 cannot be paid."
+        },
+        {
+          "input": "heights = [4,12,2,7,3,18,20,3,19], bricks = 10, ladders = 2",
+          "output": "7",
+          "explanation": "Ladders on the two biggest climbs (8 and 15), bricks for 5 and 2; the climb 3->19 cannot be paid."
+        },
+        {
+          "input": "heights = [14,3,19,3], bricks = 17, ladders = 0",
+          "output": "3",
+          "explanation": "Only one climb of 16, paid with bricks."
+        }
+      ],
+      "intuition": "Ladders are best spent on the biggest climbs. Keep the climbs so far in a min heap of size 'ladders': those are the ones covered by ladders. When the heap gets too big, the smallest climb in it should be paid with bricks instead. The moment bricks go negative, we cannot pass this step.",
+      "approach": [
+        "pq is a min heap of climbs currently using ladders.",
+        "For each i from 0 to n-2, d = heights[i+1] - heights[i]; skip if d <= 0.",
+        "Add d to pq.",
+        "If pq.size() > ladders, poll the smallest climb and pay it with bricks.",
+        "If bricks < 0, we are stuck at building i: return i.",
+        "If the loop finishes, return n - 1."
+      ],
+      "dryRun": [
+        "Example 1: bricks = 5, ladders = 1, pq = [].",
+        "i = 0: d = -2, skip. i = 1: d = 5, pq = [5], size 1 not > 1.",
+        "i = 2: d = -1, skip.",
+        "i = 3: d = 3, pq = [3,5], size 2 > 1, poll 3, bricks = 2.",
+        "i = 4: d = 5, pq = [5,5], poll 5, bricks = -3 < 0, return 4.",
+        "(The code ends up using bricks on the 3 climb and a ladder on a 5 climb, still reaching index 4.)"
+      ],
+      "complexity": {
+        "time": "O(n log L) where L = ladders",
+        "space": "O(L)"
+      },
+      "edgeCases": [
+        "Single building: answer 0.",
+        "No ladders and no bricks: stop at the first climb.",
+        "All equal heights: reach the end for free.",
+        "Huge climb with huge bricks (1e9): int is enough since bricks only decrease.",
+        "ladders >= number of climbs: always reach n - 1."
+      ],
+      "takeaway": "When a limited 'free pass' should cover the largest costs, keep the chosen ones in a min heap of fixed size and push the smallest out to the paid resource.",
+      "link": "https://leetcode.com/problems/furthest-building-you-can-reach/",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Heap (Priority Queue)"
+      ]
+    },
+    {
+      "folder": "05-binary-tree-cameras",
+      "id": 968,
+      "title": "Binary Tree Cameras",
+      "slug": "binary-tree-cameras",
+      "difficulty": "Hard",
+      "potd": false,
+      "problem": "A camera on a node watches the node, its parent and its children. Find the minimum number of cameras so every node in the tree is watched.",
+      "examples": [
+        {
+          "input": "root = [0,0,null,0,0]",
+          "output": "1",
+          "explanation": "One camera on the root's left child watches the root, itself and both of its children."
+        },
+        {
+          "input": "root = [0,0,null,0,null,0,null,null,0]",
+          "output": "2",
+          "explanation": "A chain of 5 nodes needs at least two cameras."
+        }
+      ],
+      "intuition": "Leaves should never hold a camera: putting it on their parent covers at least as much. So work bottom up (postorder) and place a camera only when a child is left unwatched. Each node reports one of three states: 0 = not watched yet, 1 = has a camera, 2 = watched without a camera. A null child counts as 2 so leaves report 0 and push the camera to their parent.",
+      "approach": [
+        "dfs(null) returns 2 (watched, no camera needed).",
+        "Get l = dfs(left), r = dfs(right).",
+        "If l == 0 or r == 0, a child needs cover: place a camera here, ans++, return 1.",
+        "Else if l == 1 or r == 1, a child camera watches this node: return 2.",
+        "Else both children are watched but cannot see this node: return 0.",
+        "After dfs(root), if the root returned 0, add one more camera at the root."
+      ],
+      "dryRun": [
+        "Example 1: root A, left child B, B has children C and D.",
+        "dfs(C): l = 2, r = 2, neither 0 nor 1, return 0. Same for D: return 0.",
+        "dfs(B): l = 0, so ans = 1, return 1.",
+        "dfs(A): l = 1 (B), r = 2 (null), return 2.",
+        "Root state is 2, not 0, so no extra camera. Return ans = 1."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(h) recursion depth"
+      },
+      "edgeCases": [
+        "Single node: dfs returns 0 at root, so one camera.",
+        "Root with one child: camera goes on the root.",
+        "Perfect tree of 7 nodes needs 2.",
+        "Long chain of 1000 nodes needs ceil(1000 / 3) = 334.",
+        "Root left unwatched is handled by the final check."
+      ],
+      "takeaway": "Greedy tree problems often go bottom up with a few node states; let leaves push the decision to their parents.",
+      "link": "https://leetcode.com/problems/binary-tree-cameras/",
+      "tags": [
+        "Dynamic Programming",
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree",
+        "DP on Trees"
+      ]
+    }
+  ]
+}
