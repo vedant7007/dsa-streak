@@ -3,30 +3,44 @@
   "problems": {
     "bulb-switcher-ii": {
       "folder": "01-bulb-switcher-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "0 ms",
+      "memory": "41.20 MB",
+      "submittedAt": "18:37"
     },
     "leaf-similar-trees": {
       "folder": "02-leaf-similar-trees",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "0 ms",
+      "memory": "42.44 MB",
+      "submittedAt": "18:38"
     },
     "132-pattern": {
       "folder": "03-132-pattern",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "15 ms",
+      "memory": "97.35 MB",
+      "submittedAt": "18:38"
     },
     "furthest-building-you-can-reach": {
       "folder": "04-furthest-building-you-can-reach",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "21 ms",
+      "memory": "73.02 MB",
+      "submittedAt": "18:39"
     },
     "binary-tree-cameras": {
       "folder": "05-binary-tree-cameras",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "runtime": "0 ms",
+      "memory": "44.13 MB",
+      "submittedAt": "18:39"
     }
   },
-  "loginNeeded": true,
-  "loginNotifiedHour": 18
+  "loginNeeded": false
 }
