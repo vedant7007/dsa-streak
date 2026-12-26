@@ -3,28 +3,44 @@
   "problems": {
     "toggle-light-bulbs": {
       "folder": "01-toggle-light-bulbs",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "3 ms",
+      "memory": "45.81 MB"
     },
     "contains-duplicate-ii": {
       "folder": "02-contains-duplicate-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "26 ms",
+      "memory": "107.79 MB"
     },
     "longest-palindromic-subsequence": {
       "folder": "03-longest-palindromic-subsequence",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "31 ms",
+      "memory": "63.66 MB"
     },
     "minimum-height-trees": {
       "folder": "04-minimum-height-trees",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "16 ms",
+      "memory": "63.86 MB"
     },
     "concatenated-words": {
       "folder": "05-concatenated-words",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:04",
+      "runtime": "56 ms",
+      "memory": "50.46 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
