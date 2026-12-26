@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-26",
+  "problems": [
+    {
+      "folder": "01-toggle-light-bulbs",
+      "id": 3842,
+      "title": "Toggle Light Bulbs",
+      "slug": "toggle-light-bulbs",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sorting",
+        "Simulation"
+      ],
+      "potd": true,
+      "problem": "There are 100 bulbs numbered 1 to 100, all off. Walk through the array bulbs and flip the bulb named by each value (off becomes on, on becomes off). Return the numbers of the bulbs that are on at the end, in increasing order.",
+      "examples": [
+        {
+          "input": "bulbs = [10,30,20,10]",
+          "output": "[20,30]",
+          "explanation": "10, 30 and 20 get switched on, then the second 10 switches bulb 10 off again. Only 20 and 30 stay on."
+        },
+        {
+          "input": "bulbs = [100,100]",
+          "output": "[]",
+          "explanation": "Bulb 100 is switched on and then off, so nothing is on."
+        }
+      ],
+      "intuition": "A bulb ends up on exactly when it was flipped an odd number of times. Since bulb numbers are only 1 to 100, a boolean array of size 101 can hold every bulb's state directly. Scanning that array from 1 to 100 gives the answer already sorted, so no sort call is needed.",
+      "approach": [
+        "Make boolean[] on of size 101, all false.",
+        "For each b in bulbs, set on[b] = !on[b].",
+        "Loop i from 1 to 100 and add i to res whenever on[i] is true.",
+        "Return res (it is sorted because i goes upward)."
+      ],
+      "dryRun": [
+        "bulbs = [10,30,20,10], on[] all false.",
+        "b = 10: on[10] = true.",
+        "b = 30: on[30] = true.",
+        "b = 20: on[20] = true.",
+        "b = 10: on[10] = false.",
+        "Scan i = 1..100: on[20] true, add 20; on[30] true, add 30.",
+        "res = [20, 30], matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(n + 100), so O(n)",
+        "space": "O(100) = O(1) extra"
+      },
+      "edgeCases": [
+        "Same bulb flipped an even number of times ends off, e.g. [100,100] gives [].",
+        "Odd repeats like [5,5,5] leave it on.",
+        "Single element [1] gives [1].",
+        "All 100 bulbs given in reverse order still come out sorted 1..100."
+      ],
+      "takeaway": "Small fixed value range means use an array as a direct-address table; toggling is parity, and scanning the index range gives sorted output for free.",
+      "link": "https://leetcode.com/problems/toggle-light-bulbs/"
+    },
+    {
+      "folder": "02-contains-duplicate-ii",
+      "id": 219,
+      "title": "Contains Duplicate II",
+      "slug": "contains-duplicate-ii",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window"
+      ],
+      "potd": false,
+      "problem": "Given an array nums and a number k, check whether some value appears twice at two indices i and j that are at most k apart.",
+      "examples": [
+        {
+          "input": "nums = [1,2,3,1], k = 3",
+          "output": "true",
+          "explanation": "The two 1s are at indices 0 and 3, distance 3 <= 3."
+        },
+        {
+          "input": "nums = [1,0,1,1], k = 1",
+          "output": "true",
+          "explanation": "The 1s at indices 2 and 3 are distance 1 apart."
+        },
+        {
+          "input": "nums = [1,2,3,1,2,3], k = 2",
+          "output": "false",
+          "explanation": "Every repeated value is exactly 3 apart, which is more than 2."
+        }
+      ],
+      "intuition": "For index i we only care about the previous k elements. Keep exactly those values in a HashSet (a sliding window). If nums[i] is already inside the window, we found a close duplicate. Before checking, drop the element that just fell out of the window.",
+      "approach": [
+        "Create an empty HashSet set.",
+        "For each i: if i > k, remove nums[i - k - 1] because it is now more than k away.",
+        "Try set.add(nums[i]); if it returns false the value is already in the window, return true.",
+        "If the loop ends, return false."
+      ],
+      "dryRun": [
+        "nums = [1,2,3,1], k = 3.",
+        "i = 0: i > k? no. add 1, set = {1}.",
+        "i = 1: add 2, set = {1,2}.",
+        "i = 2: add 3, set = {1,2,3}.",
+        "i = 3: i > k? 3 > 3 no, nothing removed. add 1 fails since 1 is in set, return true."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(min(n, k))"
+      },
+      "edgeCases": [
+        "k = 0: window holds nothing earlier, always false.",
+        "Single element: false.",
+        "Huge k bigger than n: behaves like plain duplicate check.",
+        "Negative and large values work since we use a HashSet of Integer."
+      ],
+      "takeaway": "\"Within distance k\" means a fixed-size sliding window; keep the window's contents in a set and evict the element leaving it.",
+      "link": "https://leetcode.com/problems/contains-duplicate-ii/"
+    },
+    {
+      "folder": "03-longest-palindromic-subsequence",
+      "id": 516,
+      "title": "Longest Palindromic Subsequence",
+      "slug": "longest-palindromic-subsequence",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "potd": false,
+      "problem": "Given a string s, find the length of the longest subsequence (characters picked in order, gaps allowed) that reads the same forwards and backwards.",
+      "examples": [
+        {
+          "input": "s = \"bbbab\"",
+          "output": "4",
+          "explanation": "\"bbbb\" is a palindromic subsequence of length 4."
+        },
+        {
+          "input": "s = \"cbbd\"",
+          "output": "2",
+          "explanation": "\"bb\" is the longest one."
+        }
+      ],
+      "intuition": "Look at the two ends of a substring s[i..j]. If they are equal, both can be the outer pair of the palindrome, so the answer is 2 plus the best inside s[i+1..j-1]. If they differ, at least one end is not used, so take the better of dropping the left end or dropping the right end. dp[i][j] stores the answer for s[i..j].",
+      "approach": [
+        "Let n = s.length() and dp = new int[n][n].",
+        "Loop i from n - 1 down to 0 (so dp[i+1][...] is ready), set dp[i][i] = 1.",
+        "For j from i + 1 to n - 1: if s[i] == s[j], dp[i][j] = dp[i+1][j-1] + 2; else dp[i][j] = max(dp[i+1][j], dp[i][j-1]).",
+        "Return dp[0][n-1]."
+      ],
+      "dryRun": [
+        "s = \"bbbab\", n = 5 (indices: b b b a b).",
+        "i = 4: dp[4][4] = 1.",
+        "i = 3 ('a'): dp[3][3] = 1; j = 4 'b' != 'a', dp[3][4] = max(1,1) = 1.",
+        "i = 2 ('b'): dp[2][2] = 1; j = 3 differ, dp[2][3] = 1; j = 4 equal, dp[2][4] = dp[3][3] + 2 = 3.",
+        "i = 1 ('b'): j = 2 equal, dp[1][2] = dp[2][1] + 2 = 0 + 2 = 2; j = 3 differ, dp[1][3] = max(dp[2][3], dp[1][2]) = 2; j = 4 equal, dp[1][4] = dp[2][3] + 2 = 3.",
+        "i = 0 ('b'): j = 1 equal, dp[0][1] = 2; j = 2 equal, dp[0][2] = dp[1][1] + 2 = 3; j = 3 differ, dp[0][3] = max(2,3) = 3; j = 4 equal, dp[0][4] = dp[1][3] + 2 = 4.",
+        "Return dp[0][4] = 4."
+      ],
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(n^2)"
+      },
+      "edgeCases": [
+        "Single character: 1.",
+        "All different characters like \"ab\": 1.",
+        "All same like \"aaaa\": n.",
+        "When j = i + 1 and chars match, dp[i+1][j-1] is dp[j][i] which is 0 (default), giving 2 correctly.",
+        "n = 1000 fits easily: 10^6 cells."
+      ],
+      "takeaway": "Interval DP on a string: decide based on the two ends of s[i..j], fill i from right to left so the inner interval is already known. Also equals LCS of s and reverse(s).",
+      "link": "https://leetcode.com/problems/longest-palindromic-subsequence/"
+    },
+    {
+      "folder": "04-minimum-height-trees",
+      "id": 310,
+      "title": "Minimum Height Trees",
+      "slug": "minimum-height-trees",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort"
+      ],
+      "potd": false,
+      "problem": "You get a tree with n nodes. If you hang it from some node as the root, it has a certain height. Return all nodes that give the smallest possible height.",
+      "examples": [
+        {
+          "input": "n = 4, edges = [[1,0],[1,2],[1,3]]",
+          "output": "[1]",
+          "explanation": "Rooting at 1 gives height 1; any other root gives height 2."
+        },
+        {
+          "input": "n = 6, edges = [[3,0],[3,1],[3,2],[3,4],[5,4]]",
+          "output": "[3,4]",
+          "explanation": "Both 3 and 4 give height 2, which is the minimum."
+        }
+      ],
+      "intuition": "The best roots are the middle of the longest path in the tree. Peel the tree like an onion: remove all current leaves (degree 1) at once, which shortens every longest path from both ends by one. Keep peeling layer by layer; when 1 or 2 nodes remain, they are the centers. There can never be more than 2 centers.",
+      "approach": [
+        "If n == 1, return [0].",
+        "Build adjacency list adj and degree array deg.",
+        "Put every node with deg == 1 into queue q.",
+        "left = n. While left > 2: sz = q.size(), left -= sz, pop sz nodes; for each neighbor nx, decrease deg[nx] and if it becomes 1, push nx.",
+        "The nodes left in q are the answer."
+      ],
+      "dryRun": [
+        "n = 4, edges = [[1,0],[1,2],[1,3]].",
+        "deg = [1,3,1,1], q = [0,2,3], left = 4.",
+        "left > 2: sz = 3, left = 1.",
+        "pop 0: nx = 1, deg[1] = 2.",
+        "pop 2: nx = 1, deg[1] = 1, push 1.",
+        "pop 3: nx = 1, deg[1] = 0, not pushed.",
+        "left = 1, loop stops. q = [1], so res = [1]."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "n = 1 with no edges: [0] (handled before building degrees, since node 0 has degree 0).",
+        "n = 2: both nodes are answers.",
+        "A long line of 20000 nodes: two middle nodes.",
+        "A star: only the center."
+      ],
+      "takeaway": "Tree center = repeatedly strip leaves (BFS topological trimming); at most 2 nodes survive and they minimize the height.",
+      "link": "https://leetcode.com/problems/minimum-height-trees/"
+    },
+    {
+      "folder": "05-concatenated-words",
+      "id": 472,
+      "title": "Concatenated Words",
+      "slug": "concatenated-words",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "String",
+        "Dynamic Programming",
+        "Depth-First Search",
+        "Trie",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Given a list of unique words, return every word that can be built by gluing together at least two shorter words from the same list (words can be reused).",
+      "examples": [
+        {
+          "input": "words = [\"cat\",\"cats\",\"catsdogcats\",\"dog\",\"dogcatsdog\",\"hippopotamuses\",\"rat\",\"ratcatdogcat\"]",
+          "output": "[\"catsdogcats\",\"dogcatsdog\",\"ratcatdogcat\"]",
+          "explanation": "\"catsdogcats\" = cats + dog + cats, \"dogcatsdog\" = dog + cats + dog, \"ratcatdogcat\" = rat + cat + dog + cat."
+        },
+        {
+          "input": "words = [\"cat\",\"dog\",\"catdog\"]",
+          "output": "[\"catdog\"]",
+          "explanation": "\"catdog\" = cat + dog."
+        }
+      ],
+      "intuition": "For each word this is Word Break: can the word be cut into pieces that are all in the dictionary? dp[i] says whether the first i characters can be cut. The only twist is the word itself is also in the set, so we must forbid using the whole word as one piece. When filling dp[n], start j from 1 instead of 0, which means the last piece is never the full word, so at least two pieces are used.",
+      "approach": [
+        "Put all words in a HashSet set.",
+        "For each word w with length n: dp = new boolean[n+1], dp[0] = true.",
+        "For i from 1 to n, try j from 0 (or from 1 when i == n) to i - 1: if dp[j] and w.substring(j, i) is in set, set dp[i] = true and break.",
+        "If dp[n] is true, add w to res.",
+        "Return res."
+      ],
+      "dryRun": [
+        "w = \"catsdogcats\", n = 11, dp[0] = true.",
+        "i = 3: j = 0, \"cat\" in set, dp[3] = true.",
+        "i = 4: j = 0, \"cats\" in set, dp[4] = true.",
+        "i = 5, 6: no split works, stay false.",
+        "i = 7: j = 0 \"catsdog\" no, j = 3 \"sdog\" no, j = 4 \"dog\" yes, dp[7] = true.",
+        "i = 10: j = 7 \"cat\" yes, dp[10] = true.",
+        "i = 11 (= n, j starts at 1): j = 3 \"sdogcats\" no, j = 4 \"dogcats\" no, j = 7 \"cats\" yes, dp[11] = true, add to res.",
+        "For w = \"cat\": i = 3 = n, j starts at 1, \"at\" and \"t\" not in set, dp[3] false, skipped.",
+        "Same check on every word gives [catsdogcats, dogcatsdog, ratcatdogcat]."
+      ],
+      "complexity": {
+        "time": "O(N * L^3) where L <= 30 is word length (L^2 splits, each substring and hash costs O(L))",
+        "space": "O(N * L) for the set plus O(L) for dp"
+      },
+      "edgeCases": [
+        "A single word can never be concatenated.",
+        "Reusing the same word, e.g. \"aa\" from \"a\" + \"a\".",
+        "Words whose pieces exist but do not cover the whole word, e.g. \"abc\" with \"ab\" only: not included.",
+        "Up to 10^4 words with total length 10^5 runs fast because L is tiny."
+      ],
+      "takeaway": "Concatenation checks are Word Break DP per word; to require 2+ pieces, just block the split that uses the whole word as one piece.",
+      "link": "https://leetcode.com/problems/concatenated-words/"
+    }
+  ]
+}

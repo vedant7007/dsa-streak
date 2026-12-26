@@ -2871,6 +2871,70 @@
         "DP on Trees"
       ],
       "date": "2026-12-25"
+    },
+    {
+      "slug": "toggle-light-bulbs",
+      "id": 3842,
+      "title": "Toggle Light Bulbs",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sorting",
+        "Simulation"
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "slug": "contains-duplicate-ii",
+      "id": 219,
+      "title": "Contains Duplicate II",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window"
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "slug": "longest-palindromic-subsequence",
+      "id": 516,
+      "title": "Longest Palindromic Subsequence",
+      "difficulty": "Medium",
+      "tags": [
+        "String",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "slug": "minimum-height-trees",
+      "id": 310,
+      "title": "Minimum Height Trees",
+      "difficulty": "Medium",
+      "tags": [
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Topological Sort"
+      ],
+      "date": "2026-12-26"
+    },
+    {
+      "slug": "concatenated-words",
+      "id": 472,
+      "title": "Concatenated Words",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "String",
+        "Dynamic Programming",
+        "Depth-First Search",
+        "Trie",
+        "Sorting"
+      ],
+      "date": "2026-12-26"
     }
   ]
 }

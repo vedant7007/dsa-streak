@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-26",
+  "problems": {
+    "toggle-light-bulbs": {
+      "folder": "01-toggle-light-bulbs",
+      "verdict": null,
+      "attempts": 0
+    },
+    "contains-duplicate-ii": {
+      "folder": "02-contains-duplicate-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "longest-palindromic-subsequence": {
+      "folder": "03-longest-palindromic-subsequence",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-height-trees": {
+      "folder": "04-minimum-height-trees",
+      "verdict": null,
+      "attempts": 0
+    },
+    "concatenated-words": {
+      "folder": "05-concatenated-words",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
