@@ -3,28 +3,44 @@
   "problems": {
     "traffic-signal-color": {
       "folder": "01-traffic-signal-color",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "2 ms",
+      "memory": "42.59 MB"
     },
     "squares-of-a-sorted-array": {
       "folder": "02-squares-of-a-sorted-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:02",
+      "runtime": "1 ms",
+      "memory": "46.73 MB"
     },
     "sort-list": {
       "folder": "03-sort-list",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:03",
+      "runtime": "9 ms",
+      "memory": "58.54 MB"
     },
     "single-number-ii": {
       "folder": "04-single-number-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:04",
+      "runtime": "3 ms",
+      "memory": "45.70 MB"
     },
     "sliding-puzzle": {
       "folder": "05-sliding-puzzle",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:04",
+      "runtime": "7 ms",
+      "memory": "44.46 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
