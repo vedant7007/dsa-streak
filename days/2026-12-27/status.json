@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-27",
+  "problems": {
+    "traffic-signal-color": {
+      "folder": "01-traffic-signal-color",
+      "verdict": null,
+      "attempts": 0
+    },
+    "squares-of-a-sorted-array": {
+      "folder": "02-squares-of-a-sorted-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sort-list": {
+      "folder": "03-sort-list",
+      "verdict": null,
+      "attempts": 0
+    },
+    "single-number-ii": {
+      "folder": "04-single-number-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sliding-puzzle": {
+      "folder": "05-sliding-puzzle",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

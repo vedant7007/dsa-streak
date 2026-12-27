@@ -2041,7 +2041,7 @@
         "Minimum Spanning Tree",
         "Prim's Algorithm",
         "Kruskal's Algorithm",
-        "Bor\u016fvka's Algorithm"
+        "Borůvka's Algorithm"
       ],
       "date": "2026-12-12"
     },
@@ -2935,6 +2935,73 @@
         "Sorting"
       ],
       "date": "2026-12-26"
+    },
+    {
+      "slug": "traffic-signal-color",
+      "id": 3894,
+      "title": "Traffic Signal Color",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "String",
+        "Simulation"
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "slug": "squares-of-a-sorted-array",
+      "id": 977,
+      "title": "Squares of a Sorted Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "slug": "sort-list",
+      "id": 148,
+      "title": "Sort List",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Two Pointers",
+        "Divide and Conquer",
+        "Sorting",
+        "Merge Sort"
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "slug": "single-number-ii",
+      "id": 137,
+      "title": "Single Number II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-27"
+    },
+    {
+      "slug": "sliding-puzzle",
+      "id": 773,
+      "title": "Sliding Puzzle",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking",
+        "Breadth-First Search",
+        "Memoization",
+        "Matrix",
+        "Heuristic Search",
+        "Bidirectional Search",
+        "A* Search"
+      ],
+      "date": "2026-12-27"
     }
   ]
 }

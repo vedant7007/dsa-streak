@@ -1,0 +1,292 @@
+{
+  "date": "2026-12-27",
+  "problems": [
+    {
+      "folder": "01-traffic-signal-color",
+      "id": 3894,
+      "title": "Traffic Signal Color",
+      "slug": "traffic-signal-color",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "String",
+        "Simulation"
+      ],
+      "potd": true,
+      "problem": "You get an integer timer, the seconds left on a traffic signal. If timer is 0 the signal is \"Green\", if it is exactly 30 it is \"Orange\", and if it is more than 30 and at most 90 it is \"Red\". For any other value return \"Invalid\".",
+      "examples": [
+        {
+          "input": "timer = 60",
+          "output": "\"Red\"",
+          "explanation": "60 is in the range 30 < timer <= 90, so the signal is Red."
+        },
+        {
+          "input": "timer = 5",
+          "output": "\"Invalid\"",
+          "explanation": "5 is not 0, not 30, and not in (30, 90], so it is Invalid."
+        }
+      ],
+      "intuition": "The rules are three non-overlapping conditions plus a fallback. Checking them one by one with early returns gives the answer directly; nothing needs to be stored or computed.",
+      "approach": [
+        "If timer == 0 return \"Green\".",
+        "If timer == 30 return \"Orange\".",
+        "If timer > 30 and timer <= 90 return \"Red\".",
+        "Otherwise return \"Invalid\"."
+      ],
+      "dryRun": [
+        "timer = 60.",
+        "timer == 0? No.",
+        "timer == 30? No.",
+        "timer > 30 && timer <= 90? 60 > 30 and 60 <= 90, yes.",
+        "Return \"Red\", matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(1)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "timer = 0 gives Green.",
+        "timer = 30 gives Orange (boundary is not Red).",
+        "timer = 31 and timer = 90 both give Red (inclusive upper bound).",
+        "timer = 29, 91 or 1000 give Invalid."
+      ],
+      "takeaway": "For rule-based simulation problems, write each condition exactly as stated and watch the strict vs inclusive boundaries.",
+      "link": "https://leetcode.com/problems/traffic-signal-color/"
+    },
+    {
+      "folder": "02-squares-of-a-sorted-array",
+      "id": 977,
+      "title": "Squares of a Sorted Array",
+      "slug": "squares-of-a-sorted-array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "You are given an array sorted in non-decreasing order, possibly with negative numbers. Return the squares of all elements, also sorted in non-decreasing order. The follow up asks for O(n) instead of squaring and sorting.",
+      "examples": [
+        {
+          "input": "nums = [-4,-1,0,3,10]",
+          "output": "[0,1,9,16,100]",
+          "explanation": "Squares are [16,1,0,9,100]; sorted they become [0,1,9,16,100]."
+        },
+        {
+          "input": "nums = [-7,-3,2,3,11]",
+          "output": "[4,9,9,49,121]",
+          "explanation": "Squares are [49,9,4,9,121]; sorted they become [4,9,9,49,121]."
+        }
+      ],
+      "intuition": "The largest square always comes from one of the two ends, because the biggest absolute value is either the most negative number (left end) or the biggest positive number (right end). So keep two pointers at the ends, take whichever has the bigger absolute value, and fill the result from the back.",
+      "approach": [
+        "Let n = nums.length and create res of size n.",
+        "Set l = 0 and r = n - 1.",
+        "For i from n - 1 down to 0: if |nums[l]| > |nums[r]|, put nums[l]^2 in res[i] and move l right; else put nums[r]^2 in res[i] and move r left.",
+        "Return res."
+      ],
+      "dryRun": [
+        "nums = [-4,-1,0,3,10], l = 0, r = 4.",
+        "i = 4: |-4| > |10|? No. res[4] = 100, r = 3.",
+        "i = 3: |-4| > |3|? Yes. res[3] = 16, l = 1.",
+        "i = 2: |-1| > |3|? No. res[2] = 9, r = 2.",
+        "i = 1: |-1| > |0|? Yes. res[1] = 1, l = 2.",
+        "i = 0: |0| > |0|? No. res[0] = 0, r = 1.",
+        "res = [0,1,9,16,100], matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for the output, O(1) extra"
+      },
+      "edgeCases": [
+        "Single element, positive or negative.",
+        "All negatives like [-3,-2,-1] give [1,4,9] (left pointer does all the work).",
+        "Duplicate absolute values like [-2,-2,2,2].",
+        "Max values -10^4 and 10^4: square is 10^8, fits in int."
+      ],
+      "takeaway": "When the extremes of a sorted array hold the answer, use two pointers from both ends and fill the result from the back.",
+      "link": "https://leetcode.com/problems/squares-of-a-sorted-array/"
+    },
+    {
+      "folder": "03-sort-list",
+      "id": 148,
+      "title": "Sort List",
+      "slug": "sort-list",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Two Pointers",
+        "Divide and Conquer",
+        "Sorting",
+        "Merge Sort"
+      ],
+      "potd": false,
+      "problem": "Given the head of a singly linked list, return the list sorted in ascending order. The list can have up to 5 * 10^4 nodes, so it should be done in O(n log n).",
+      "examples": [
+        {
+          "input": "head = [4,2,1,3]",
+          "output": "[1,2,3,4]",
+          "explanation": "The values sorted in ascending order."
+        },
+        {
+          "input": "head = [-1,5,3,4,0]",
+          "output": "[-1,0,3,4,5]",
+          "explanation": "Negative numbers come first after sorting."
+        },
+        {
+          "input": "head = []",
+          "output": "[]",
+          "explanation": "An empty list stays empty."
+        }
+      ],
+      "intuition": "Merge sort fits linked lists perfectly: finding the middle is easy with slow and fast pointers, cutting the list is just setting one next to null, and merging two sorted lists needs no extra array. Quick sort or heap ideas need random access, which a list does not have.",
+      "approach": [
+        "If head is null or has one node, return head.",
+        "Find the middle: slow = head, fast = head.next; move slow by 1 and fast by 2 while fast and fast.next are not null.",
+        "mid = slow.next, then cut with slow.next = null.",
+        "Recursively sort both halves.",
+        "Merge them with a dummy node: repeatedly attach the smaller of a.val and b.val to cur, then attach whatever is left.",
+        "Return dummy.next."
+      ],
+      "dryRun": [
+        "head = 4 -> 2 -> 1 -> 3. slow = 4, fast = 2.",
+        "fast.next = 1 is not null: slow = 2, fast = 3. fast.next is null, stop.",
+        "mid = 1, cut after 2: left = 4 -> 2, right = 1 -> 3.",
+        "sortList(4 -> 2): slow = 4, fast = 2, stop. mid = 2, split to [4] and [2], merge gives 2 -> 4.",
+        "sortList(1 -> 3): split to [1] and [3], merge gives 1 -> 3.",
+        "merge(a = 2 -> 4, b = 1 -> 3): 1 < 2 take b(1); 2 <= 3 take a(2); 4 > 3 take b(3); b is null so cur.next = a(4).",
+        "Result 1 -> 2 -> 3 -> 4, matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(n log n)",
+        "space": "O(log n) recursion stack"
+      },
+      "edgeCases": [
+        "Empty list returns null.",
+        "Single node returns itself.",
+        "Two nodes in reverse order.",
+        "Duplicates like [3,3,1,1,2,2] (a.val <= b.val keeps it stable).",
+        "50000 nodes in reverse order: recursion depth is only about log2(50000), about 16."
+      ],
+      "takeaway": "For sorting linked lists think merge sort: slow/fast to split, dummy node to merge.",
+      "link": "https://leetcode.com/problems/sort-list/"
+    },
+    {
+      "folder": "04-single-number-ii",
+      "id": 137,
+      "title": "Single Number II",
+      "slug": "single-number-ii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Bit Manipulation"
+      ],
+      "potd": false,
+      "problem": "Every number in the array appears exactly three times except one, which appears once. Find that one number in linear time and constant extra space.",
+      "examples": [
+        {
+          "input": "nums = [2,2,3,2]",
+          "output": "3",
+          "explanation": "2 appears three times, 3 appears once."
+        },
+        {
+          "input": "nums = [0,1,0,1,0,1,99]",
+          "output": "99",
+          "explanation": "0 and 1 appear three times each, 99 appears once."
+        }
+      ],
+      "intuition": "Look at one bit position at a time. Every number that appears three times adds either 0 or 3 to the count of 1s at that position. So the count modulo 3 is exactly the bit of the single number. Doing this for all 32 bits rebuilds the answer, and negative numbers work too because bit 31 is handled like any other bit.",
+      "approach": [
+        "Set ans = 0.",
+        "For each bit b from 0 to 31: count cnt = how many numbers have bit b set, using (x >> b) & 1.",
+        "If cnt % 3 != 0, set bit b in ans with ans |= 1 << b.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [2,2,3,2]. In binary 2 = 10, 3 = 11. ans = 0.",
+        "b = 0: bits are 0,0,1,0 so cnt = 1. 1 % 3 != 0, ans |= 1, ans = 1.",
+        "b = 1: bits are 1,1,1,1 so cnt = 4. 4 % 3 = 1, ans |= 2, ans = 3.",
+        "b = 2 to 31: cnt = 0, nothing changes.",
+        "Return 3, matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(32 * n) = O(n)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single element array returns that element.",
+        "Negative single like -3 (bit 31 gets set, so the int comes out negative).",
+        "Integer.MIN_VALUE and Integer.MAX_VALUE as the single or tripled values.",
+        "Single number 0 with others tripled."
+      ],
+      "takeaway": "When elements repeat k times, count each bit modulo k; whatever survives belongs to the odd one out.",
+      "link": "https://leetcode.com/problems/single-number-ii/"
+    },
+    {
+      "folder": "05-sliding-puzzle",
+      "id": 773,
+      "title": "Sliding Puzzle",
+      "slug": "sliding-puzzle",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking",
+        "Breadth-First Search",
+        "Memoization",
+        "Matrix",
+        "Heuristic Search",
+        "Bidirectional Search",
+        "A* Search"
+      ],
+      "potd": false,
+      "problem": "A 2 x 3 board has tiles 1 to 5 and an empty spot 0. A move swaps 0 with a tile next to it (up, down, left, right). Return the fewest moves to reach [[1,2,3],[4,5,0]], or -1 if it can never be reached.",
+      "examples": [
+        {
+          "input": "board = [[1,2,3],[4,0,5]]",
+          "output": "1",
+          "explanation": "Swap the 0 and the 5 in one move."
+        },
+        {
+          "input": "board = [[1,2,3],[5,4,0]]",
+          "output": "-1",
+          "explanation": "No number of moves can solve this board."
+        },
+        {
+          "input": "board = [[4,1,2],[5,0,3]]",
+          "output": "5",
+          "explanation": "One shortest path: [[4,1,2],[0,5,3]], [[0,1,2],[4,5,3]], [[1,0,2],[4,5,3]], [[1,2,0],[4,5,3]], [[1,2,3],[4,5,0]]."
+        }
+      ],
+      "intuition": "Each board arrangement is a node in a graph and each move is an edge of cost 1, so the shortest number of moves is a plain BFS. There are only 6! = 720 arrangements (and only 360 reachable from the goal), so BFS over all of them is cheap. Writing the board as a 6 character string makes it easy to store in a visited set, and a fixed neighbour table nb tells which indexes the 0 can swap with.",
+      "approach": [
+        "Flatten the board into a string start, target is \"123450\".",
+        "nb[i] lists indexes adjacent to index i in the 2 x 3 grid: {1,3},{0,2,4},{1,5},{0,4},{1,3,5},{2,4}.",
+        "BFS: push start into q and vis, steps = 0.",
+        "Process one level at a time: for each cur, if cur equals target return steps.",
+        "Otherwise find z = index of '0', and for each j in nb[z] swap c[z] and c[j] to make nxt; add nxt to q if vis.add(nxt) is true.",
+        "After each level steps++. If the queue empties, return -1."
+      ],
+      "dryRun": [
+        "board = [[1,2,3],[4,0,5]], start = \"123405\", steps = 0.",
+        "Level 0: cur = \"123405\" is not target. z = 4, nb[4] = {1,3,5}.",
+        "j = 1: nxt = \"103425\", new, add. j = 3: nxt = \"123045\", add. j = 5: nxt = \"123450\", add.",
+        "steps = 1.",
+        "Level 1: \"103425\" and \"123045\" are not target (their neighbours get queued), then cur = \"123450\" equals target.",
+        "Return steps = 1, matches the expected output."
+      ],
+      "complexity": {
+        "time": "O(6! * 6) = O(1) for the fixed board size",
+        "space": "O(6!) for the queue and visited set"
+      },
+      "edgeCases": [
+        "Already solved board returns 0.",
+        "Unsolvable boards (wrong parity, like swapping two tiles) return -1 after BFS runs out.",
+        "Hardest solvable board takes 21 moves.",
+        "Board given as int[][], so build the string row by row."
+      ],
+      "takeaway": "Minimum moves on a small puzzle = BFS over states; encode the state as a string and precompute neighbours.",
+      "link": "https://leetcode.com/problems/sliding-puzzle/"
+    }
+  ]
+}
