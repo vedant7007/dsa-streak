@@ -3,28 +3,44 @@
   "problems": {
     "minimum-lights-to-illuminate-a-road": {
       "folder": "01-minimum-lights-to-illuminate-a-road",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:25",
+      "runtime": "10 ms",
+      "memory": "191.31 MB"
     },
     "sum-of-left-leaves": {
       "folder": "02-sum-of-left-leaves",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:26",
+      "runtime": "0 ms",
+      "memory": "42.85 MB"
     },
     "maximum-subarray": {
       "folder": "03-maximum-subarray",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:26",
+      "runtime": "1 ms",
+      "memory": "77.08 MB"
     },
     "cheapest-flights-within-k-stops": {
       "folder": "04-cheapest-flights-within-k-stops",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:27",
+      "runtime": "6 ms",
+      "memory": "46.25 MB"
     },
     "course-schedule-iii": {
       "folder": "05-course-schedule-iii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:28",
+      "runtime": "50 ms",
+      "memory": "57.26 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
