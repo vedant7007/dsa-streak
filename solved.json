@@ -3002,6 +3002,70 @@
         "A* Search"
       ],
       "date": "2026-12-27"
+    },
+    {
+      "slug": "minimum-lights-to-illuminate-a-road",
+      "id": 3964,
+      "title": "Minimum Lights to Illuminate a Road",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Prefix Sum"
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "sum-of-left-leaves",
+      "id": 404,
+      "title": "Sum of Left Leaves",
+      "difficulty": "Easy",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "maximum-subarray",
+      "id": 53,
+      "title": "Maximum Subarray",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Divide and Conquer",
+        "Dynamic Programming"
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "cheapest-flights-within-k-stops",
+      "id": 787,
+      "title": "Cheapest Flights Within K Stops",
+      "difficulty": "Medium",
+      "tags": [
+        "Dynamic Programming",
+        "Depth-First Search",
+        "Breadth-First Search",
+        "Graph Theory",
+        "Heap (Priority Queue)",
+        "Shortest Path"
+      ],
+      "date": "2026-12-28"
+    },
+    {
+      "slug": "course-schedule-iii",
+      "id": 630,
+      "title": "Course Schedule III",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Greedy",
+        "Sorting",
+        "Heap (Priority Queue)"
+      ],
+      "date": "2026-12-28"
     }
   ]
 }

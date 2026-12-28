@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-28",
+  "problems": {
+    "minimum-lights-to-illuminate-a-road": {
+      "folder": "01-minimum-lights-to-illuminate-a-road",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sum-of-left-leaves": {
+      "folder": "02-sum-of-left-leaves",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximum-subarray": {
+      "folder": "03-maximum-subarray",
+      "verdict": null,
+      "attempts": 0
+    },
+    "cheapest-flights-within-k-stops": {
+      "folder": "04-cheapest-flights-within-k-stops",
+      "verdict": null,
+      "attempts": 0
+    },
+    "course-schedule-iii": {
+      "folder": "05-course-schedule-iii",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
