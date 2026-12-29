@@ -1,0 +1,286 @@
+{
+  "date": "2026-12-29",
+  "problems": [
+    {
+      "folder": "01-maximum-profit-from-valid-topological-order-in-dag",
+      "id": 3530,
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Bit Manipulation",
+        "Graph Theory",
+        "Topological Sort",
+        "Bitmask"
+      ],
+      "potd": true,
+      "problem": "You have a DAG with n nodes (n is at most 22) and each node has a score. You must list all nodes in some valid topological order (every edge u to v means u comes before v). The node at position p (1-based) earns score times p. Find the largest possible total.",
+      "examples": [
+        {
+          "input": "n = 2, edges = [[0,1]], score = [2,3]",
+          "output": "8",
+          "explanation": "Only order is [0,1]: 2*1 + 3*2 = 8."
+        },
+        {
+          "input": "n = 3, edges = [[0,1],[0,2]], score = [1,6,3]",
+          "output": "25",
+          "explanation": "Best order is [0,2,1]: 1*1 + 3*2 + 6*3 = 25."
+        }
+      ],
+      "intuition": "Greedy (always pick the smallest available score) is not safe, because a small node may unlock a big one. But n is only 22, so we can remember exactly which set of nodes is already placed. If mask nodes are placed, the next node goes to position popcount(mask)+1, no matter in which order the mask was built. So the best profit for a set depends only on the set itself, which is a classic bitmask DP.",
+      "approach": [
+        "Build pre[i] = bitmask of all direct parents of node i (edge u to i sets bit u).",
+        "dp[mask] = best profit after placing exactly the nodes in mask; start with dp[0] = 0 and everything else -1 (unreachable).",
+        "Go through masks in increasing order (adding a bit always makes the number bigger, so every mask is final before it is used).",
+        "For a reachable mask, pos = bitCount(mask) + 1. For every node i not in mask whose parents are all in mask ((pre[i] & mask) == pre[i]), update dp[mask | 1<<i] with dp[mask] + score[i] * pos.",
+        "Answer is dp[(1<<n) - 1]."
+      ],
+      "dryRun": [
+        "pre[0] = 0, pre[1] = 1 (binary 01, node 0 is a parent of node 1). dp = [0, -1, -1, -1].",
+        "mask = 0: pos = 1. i = 0 has no parents, so dp[1] = 0 + 2*1 = 2. i = 1 needs bit 0, not in mask, skip.",
+        "mask = 1: dp = 2, pos = 2. i = 0 already in mask. i = 1: pre[1] & 1 == 1 ok, so dp[3] = 2 + 3*2 = 8.",
+        "mask = 2: dp[2] = -1, unreachable, skip. mask = 3: full, nothing to add.",
+        "Return dp[3] = 8."
+      ],
+      "complexity": {
+        "time": "O(2^n * n), about 92 million simple steps for n = 22",
+        "space": "O(2^n) for the dp array"
+      },
+      "edgeCases": [
+        "n = 1: answer is just score[0].",
+        "No edges: any order works, DP ends up placing scores in ascending order.",
+        "A chain forces a single order; DP still handles it.",
+        "Max answer is 1e5 * (1+...+22) = 2.53e7, so int is enough."
+      ],
+      "takeaway": "When n is at most about 20 and only the set of used items matters (not their order), use dp over bitmasks; position = popcount(mask) + 1."
+    },
+    {
+      "folder": "02-backspace-string-compare",
+      "id": 844,
+      "title": "Backspace String Compare",
+      "slug": "backspace-string-compare",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String",
+        "Stack",
+        "Simulation"
+      ],
+      "potd": false,
+      "problem": "Two strings are typed into an editor where '#' means backspace. Return true if both end up as the same text. Backspace on empty text does nothing.",
+      "examples": [
+        {
+          "input": "s = \"ab#c\", t = \"ad#c\"",
+          "output": "true",
+          "explanation": "Both become \"ac\"."
+        },
+        {
+          "input": "s = \"ab##\", t = \"c#d#\"",
+          "output": "true",
+          "explanation": "Both become \"\"."
+        },
+        {
+          "input": "s = \"a#c\", t = \"b\"",
+          "output": "false",
+          "explanation": "s becomes \"c\" while t becomes \"b\"."
+        }
+      ],
+      "intuition": "A '#' only affects characters to its left, so reading from the right end we always know how many characters still need to be deleted. Walk both strings backwards, skip the deleted characters, and compare the next surviving character of each. This gives the O(1) space follow up instead of building two stacks.",
+      "approach": [
+        "Pointers i and j start at the last index of s and t; a and b count pending backspaces.",
+        "For s: while i >= 0, if s[i] is '#' do a++ and i--; else if a > 0 do a-- and i-- (this char is erased); else stop, s[i] survives.",
+        "Do the same for t with j and b.",
+        "If both have a surviving char, they must be equal. If only one has a char left, return false.",
+        "Move i-- and j-- and repeat until both run out; return true."
+      ],
+      "dryRun": [
+        "i = 3, j = 3, a = 0, b = 0. s[3] = 'c' survives, t[3] = 'c' survives, equal. i = 2, j = 2.",
+        "s: s[2] = '#' so a = 1, i = 1. s[1] = 'b' with a = 1, erase: a = 0, i = 0. s[0] = 'a' survives.",
+        "t: t[2] = '#' so b = 1, j = 1. t[1] = 'd' erased: b = 0, j = 0. t[0] = 'a' survives.",
+        "'a' == 'a', then i = -1, j = -1, loop ends, return true."
+      ],
+      "complexity": {
+        "time": "O(n + m)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "More '#' than letters, like \"#\" or \"a##\": text stays empty.",
+        "One string empties first while the other still has a letter: false.",
+        "Strings with no '#': plain equality check."
+      ],
+      "takeaway": "When later characters modify earlier ones (backspace, delete), scan from the right with a skip counter instead of using a stack."
+    },
+    {
+      "folder": "03-fruit-into-baskets",
+      "id": 904,
+      "title": "Fruit Into Baskets",
+      "slug": "fruit-into-baskets",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window"
+      ],
+      "potd": false,
+      "problem": "Given an array of fruit types, find the longest contiguous subarray that contains at most 2 distinct values. Its length is the number of fruits you can pick.",
+      "examples": [
+        {
+          "input": "fruits = [1,2,1]",
+          "output": "3",
+          "explanation": "We can pick from all 3 trees."
+        },
+        {
+          "input": "fruits = [0,1,2,2]",
+          "output": "3",
+          "explanation": "We can pick from trees [1,2,2]. Starting at the first tree only gives [0,1]."
+        },
+        {
+          "input": "fruits = [1,2,3,2,2]",
+          "output": "4",
+          "explanation": "We can pick from trees [2,3,2,2]. Starting at the first tree only gives [1,2]."
+        }
+      ],
+      "intuition": "If a window has at most 2 types, every smaller window inside it also does. So we can grow the right end, and whenever a third type sneaks in, shrink the left end until we are back to 2 types. Each index enters and leaves the window once.",
+      "approach": [
+        "cnt[x] = how many fruits of type x are in the window (types are below n, so a plain array works); types = number of x with cnt[x] > 0.",
+        "For each r: add fruits[r]; if its count was 0 before, types++.",
+        "While types > 2: remove fruits[l], if its count becomes 0 then types--, and l++.",
+        "Update ans = max(ans, r - l + 1).",
+        "Return ans."
+      ],
+      "dryRun": [
+        "n = 3, l = 0, types = 0, ans = 0.",
+        "r = 0: cnt[1] = 1, types = 1, ans = 1.",
+        "r = 1: cnt[2] = 1, types = 2, ans = 2.",
+        "r = 2: cnt[1] = 2, types still 2, window [0..2], ans = 3.",
+        "Return 3."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for cnt (could be a HashMap of size 3)"
+      },
+      "edgeCases": [
+        "Single tree: answer 1.",
+        "All the same type: answer n.",
+        "Two alternating types for the whole array: answer n."
+      ],
+      "takeaway": "Longest subarray with at most K distinct values: sliding window with a count map and a distinct counter."
+    },
+    {
+      "folder": "04-permutations-ii",
+      "id": 47,
+      "title": "Permutations II",
+      "slug": "permutations-ii",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Return all unique permutations of an array that may contain duplicate numbers, in any order.",
+      "examples": [
+        {
+          "input": "nums = [1,1,2]",
+          "output": "[[1,1,2],[1,2,1],[2,1,1]]",
+          "explanation": "The two 1s are identical, so only 3 distinct orders exist."
+        },
+        {
+          "input": "nums = [1,2,3]",
+          "output": "[[1,2,3],[1,3,2],[2,1,3],[2,3,1],[3,1,2],[3,2,1]]",
+          "explanation": "All values are distinct, so all 3! = 6 orders."
+        }
+      ],
+      "intuition": "Normal permutation backtracking makes duplicates because two equal values can swap places. After sorting, equal values sit next to each other. We force equal values to be used in left to right order: a copy nums[i] may only be picked if the copy before it (nums[i-1]) is already used in the current path. Then each distinct arrangement is built exactly once.",
+      "approach": [
+        "Sort nums.",
+        "dfs keeps cur (the path) and used[] (which indices are in the path).",
+        "If cur has n numbers, add a copy to res.",
+        "Loop i over all indices: skip if used[i]; skip if i > 0, nums[i] == nums[i-1] and !used[i-1].",
+        "Otherwise mark used, add nums[i], recurse, then undo both."
+      ],
+      "dryRun": [
+        "Sorted nums = [1,1,2]. Top level i = 0: cur = [1].",
+        "Level 2: i = 1 allowed because used[0] is true, cur = [1,1], then i = 2 gives [1,1,2], added.",
+        "Back at level 2: i = 2 gives cur = [1,2]; then i = 1 is allowed (used[0] true), giving [1,2,1], added.",
+        "Top level i = 1: nums[1] == nums[0] and used[0] is false, so skip (it would repeat the i = 0 branch).",
+        "Top level i = 2: cur = [2], then [2,1] and [2,1,1] (the second 1 only after the first). res = [[1,1,2],[1,2,1],[2,1,1]]."
+      ],
+      "complexity": {
+        "time": "O(n * n!) in the worst case (all distinct)",
+        "space": "O(n) recursion and path, plus the output"
+      },
+      "edgeCases": [
+        "Single element: one permutation.",
+        "All equal like [2,2,2,2]: exactly one permutation.",
+        "Negative numbers: sorting still groups equal values.",
+        "n = 8 all distinct: 40320 results."
+      ],
+      "takeaway": "Duplicates in backtracking: sort first, then skip nums[i] when nums[i] == nums[i-1] and the earlier copy is not used."
+    },
+    {
+      "folder": "05-shortest-subarray-with-sum-at-least-k",
+      "id": 862,
+      "title": "Shortest Subarray with Sum at Least K",
+      "slug": "shortest-subarray-with-sum-at-least-k",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Queue",
+        "Sliding Window",
+        "Heap (Priority Queue)",
+        "Prefix Sum",
+        "Monotonic Queue"
+      ],
+      "potd": false,
+      "problem": "Given an array that can contain negative numbers and an integer k, return the length of the shortest non-empty contiguous subarray with sum at least k, or -1 if none exists.",
+      "examples": [
+        {
+          "input": "nums = [1], k = 1",
+          "output": "1",
+          "explanation": "The single element already reaches 1."
+        },
+        {
+          "input": "nums = [1,2], k = 4",
+          "output": "-1",
+          "explanation": "The whole array sums to 3, less than 4."
+        },
+        {
+          "input": "nums = [2,-1,2], k = 3",
+          "output": "3",
+          "explanation": "Only the whole array sums to 3."
+        }
+      ],
+      "intuition": "With negatives a normal sliding window breaks. Use prefix sums: subarray (j, i] has sum pre[i] - pre[j]. Keep a deque of start indices with increasing prefix values. If pre[i] - pre[front] >= k, front is done (any later i would only be longer), so record and pop it. If a new pre[i] is <= pre[back], back is useless: i is a later start with a smaller prefix, which is better in every way.",
+      "approach": [
+        "Build pre of length n+1 with long values.",
+        "Use an int array dq as a deque with head h and tail t.",
+        "For i from 0 to n: while deque not empty and pre[i] - pre[dq[h]] >= k, ans = min(ans, i - dq[h]) and h++.",
+        "While deque not empty and pre[dq[t-1]] >= pre[i], t-- (pop back).",
+        "Push i at the back.",
+        "Return ans if it changed from n+1, else -1."
+      ],
+      "dryRun": [
+        "Example 1: nums = [1], k = 1, pre = [0,1], ans = 2.",
+        "i = 0: deque empty, push 0, dq = [0].",
+        "i = 1: pre[1] - pre[0] = 1 >= 1, ans = min(2, 1 - 0) = 1, h++ so deque empty. Push 1.",
+        "Return 1.",
+        "Bonus (Example 3, pre = [0,2,1,3]): at i = 2, pre[1] = 2 >= 1 pops index 1; at i = 3, 3 - pre[0] = 3 >= 3 gives ans = 3."
+      ],
+      "complexity": {
+        "time": "O(n), every index is pushed and popped at most once",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "All negative or total too small: -1.",
+        "Single element equal to k: 1.",
+        "Large sums: prefix uses long (1e5 * 1e5 = 1e10 fits only in long).",
+        "A negative dip right before a big value: popping the back keeps the best start."
+      ],
+      "takeaway": "Shortest subarray with sum >= k and negatives allowed: prefix sums plus an increasing monotonic deque of start indices."
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-29",
+  "problems": {
+    "maximum-profit-from-valid-topological-order-in-dag": {
+      "folder": "01-maximum-profit-from-valid-topological-order-in-dag",
+      "verdict": null,
+      "attempts": 0
+    },
+    "backspace-string-compare": {
+      "folder": "02-backspace-string-compare",
+      "verdict": null,
+      "attempts": 0
+    },
+    "fruit-into-baskets": {
+      "folder": "03-fruit-into-baskets",
+      "verdict": null,
+      "attempts": 0
+    },
+    "permutations-ii": {
+      "folder": "04-permutations-ii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "shortest-subarray-with-sum-at-least-k": {
+      "folder": "05-shortest-subarray-with-sum-at-least-k",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

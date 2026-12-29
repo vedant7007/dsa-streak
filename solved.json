@@ -3066,6 +3066,74 @@
         "Heap (Priority Queue)"
       ],
       "date": "2026-12-28"
+    },
+    {
+      "slug": "maximum-profit-from-valid-topological-order-in-dag",
+      "id": 3530,
+      "title": "Maximum Profit from Valid Topological Order in DAG",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Bit Manipulation",
+        "Graph Theory",
+        "Topological Sort",
+        "Bitmask"
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "slug": "backspace-string-compare",
+      "id": 844,
+      "title": "Backspace String Compare",
+      "difficulty": "Easy",
+      "tags": [
+        "Two Pointers",
+        "String",
+        "Stack",
+        "Simulation"
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "slug": "fruit-into-baskets",
+      "id": 904,
+      "title": "Fruit Into Baskets",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Sliding Window"
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "slug": "permutations-ii",
+      "id": 47,
+      "title": "Permutations II",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Backtracking",
+        "Sorting"
+      ],
+      "date": "2026-12-29"
+    },
+    {
+      "slug": "shortest-subarray-with-sum-at-least-k",
+      "id": 862,
+      "title": "Shortest Subarray with Sum at Least K",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Binary Search",
+        "Queue",
+        "Sliding Window",
+        "Heap (Priority Queue)",
+        "Prefix Sum",
+        "Monotonic Queue"
+      ],
+      "date": "2026-12-29"
     }
   ]
 }
