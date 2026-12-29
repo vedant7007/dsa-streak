@@ -3,28 +3,44 @@
   "problems": {
     "maximum-profit-from-valid-topological-order-in-dag": {
       "folder": "01-maximum-profit-from-valid-topological-order-in-dag",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:38",
+      "runtime": "424 ms",
+      "memory": "153.09 MB"
     },
     "backspace-string-compare": {
       "folder": "02-backspace-string-compare",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:38",
+      "runtime": "1 ms",
+      "memory": "42.50 MB"
     },
     "fruit-into-baskets": {
       "folder": "03-fruit-into-baskets",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:39",
+      "runtime": "6 ms",
+      "memory": "61.44 MB"
     },
     "permutations-ii": {
       "folder": "04-permutations-ii",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:40",
+      "runtime": "3 ms",
+      "memory": "45.92 MB"
     },
     "shortest-subarray-with-sum-at-least-k": {
       "folder": "05-shortest-subarray-with-sum-at-least-k",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "18:40",
+      "runtime": "8 ms",
+      "memory": "59.16 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
