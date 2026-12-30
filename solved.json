@@ -2041,7 +2041,7 @@
         "Minimum Spanning Tree",
         "Prim's Algorithm",
         "Kruskal's Algorithm",
-        "Borůvka's Algorithm"
+        "Bor\u016fvka's Algorithm"
       ],
       "date": "2026-12-12"
     },
@@ -3134,6 +3134,69 @@
         "Monotonic Queue"
       ],
       "date": "2026-12-29"
+    },
+    {
+      "slug": "kth-distinct-string-in-an-array",
+      "id": 2053,
+      "title": "Kth Distinct String in an Array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Counting"
+      ],
+      "date": "2026-12-30"
+    },
+    {
+      "slug": "sqrtx",
+      "id": 69,
+      "title": "Sqrt(x)",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "Binary Search"
+      ],
+      "date": "2026-12-30"
+    },
+    {
+      "slug": "search-suggestions-system",
+      "id": 1268,
+      "title": "Search Suggestions System",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "String",
+        "Binary Search",
+        "Trie",
+        "Sorting"
+      ],
+      "date": "2026-12-30"
+    },
+    {
+      "slug": "is-graph-bipartite",
+      "id": 785,
+      "title": "Is Graph Bipartite?",
+      "difficulty": "Medium",
+      "tags": [
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "date": "2026-12-30"
+    },
+    {
+      "slug": "dungeon-game",
+      "id": 174,
+      "title": "Dungeon Game",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "date": "2026-12-30"
     }
   ]
 }

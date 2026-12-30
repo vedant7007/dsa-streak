@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-30",
+  "problems": {
+    "kth-distinct-string-in-an-array": {
+      "folder": "01-kth-distinct-string-in-an-array",
+      "verdict": null,
+      "attempts": 0
+    },
+    "sqrtx": {
+      "folder": "02-sqrtx",
+      "verdict": null,
+      "attempts": 0
+    },
+    "search-suggestions-system": {
+      "folder": "03-search-suggestions-system",
+      "verdict": null,
+      "attempts": 0
+    },
+    "is-graph-bipartite": {
+      "folder": "04-is-graph-bipartite",
+      "verdict": null,
+      "attempts": 0
+    },
+    "dungeon-game": {
+      "folder": "05-dungeon-game",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

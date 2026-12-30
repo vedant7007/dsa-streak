@@ -1,0 +1,271 @@
+{
+  "date": "2026-12-30",
+  "problems": [
+    {
+      "folder": "01-kth-distinct-string-in-an-array",
+      "id": 2053,
+      "title": "Kth Distinct String in an Array",
+      "slug": "kth-distinct-string-in-an-array",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "String",
+        "Counting"
+      ],
+      "potd": true,
+      "problem": "A string is distinct if it appears exactly once in the array. Going left to right, return the k-th distinct string you meet. If there are fewer than k distinct strings, return an empty string.",
+      "examples": [
+        {
+          "input": "arr = [\"d\",\"b\",\"c\",\"b\",\"c\",\"a\"], k = 2",
+          "output": "\"a\"",
+          "explanation": "Only \"d\" and \"a\" appear once. \"d\" is the 1st distinct one and \"a\" is the 2nd, so the answer is \"a\"."
+        },
+        {
+          "input": "arr = [\"aaa\",\"aa\",\"a\"], k = 1",
+          "output": "\"aaa\"",
+          "explanation": "Every string is distinct, so the 1st one, \"aaa\", is the answer."
+        },
+        {
+          "input": "arr = [\"a\",\"b\",\"a\"], k = 3",
+          "output": "\"\"",
+          "explanation": "Only \"b\" is distinct. There is no 3rd distinct string, so return \"\"."
+        }
+      ],
+      "intuition": "Whether a string is distinct depends on the whole array, so we cannot decide during a single left-to-right scan. First count every string with a HashMap. Then scan again in the original order: each string with count 1 is the next distinct one, and we just count down k until it hits 0.",
+      "approach": [
+        "Build map: string to how many times it appears.",
+        "Loop over arr again in order.",
+        "If map.get(s) == 1, decrease k. If k becomes 0, return s.",
+        "If the loop ends, there were fewer than k distinct strings, so return \"\"."
+      ],
+      "dryRun": [
+        "First pass: map = {d:1, b:2, c:2, a:1}.",
+        "s = \"d\": count 1, k goes 2 -> 1, not 0 yet.",
+        "s = \"b\", \"c\", \"b\", \"c\": counts are 2, skipped.",
+        "s = \"a\": count 1, k goes 1 -> 0, return \"a\"."
+      ],
+      "complexity": {
+        "time": "O(n * L) where L <= 5 is the string length, basically O(n)",
+        "space": "O(n) for the map"
+      },
+      "edgeCases": [
+        "All strings repeated: no count 1, returns \"\".",
+        "k equals the number of distinct strings: returns the last distinct one.",
+        "Single element array with k = 1: returns that element."
+      ],
+      "takeaway": "When a property depends on the whole array but the answer depends on order, do two passes: count first, then scan in order.",
+      "link": "https://leetcode.com/problems/kth-distinct-string-in-an-array/"
+    },
+    {
+      "folder": "02-sqrtx",
+      "id": 69,
+      "title": "Sqrt(x)",
+      "slug": "sqrtx",
+      "difficulty": "Easy",
+      "tags": [
+        "Math",
+        "Binary Search"
+      ],
+      "potd": false,
+      "problem": "Given a non-negative integer x, return the floor of its square root, without using pow or any built-in sqrt.",
+      "examples": [
+        {
+          "input": "x = 4",
+          "output": "2",
+          "explanation": "The square root of 4 is exactly 2."
+        },
+        {
+          "input": "x = 8",
+          "output": "2",
+          "explanation": "The square root of 8 is 2.828..., rounded down to 2."
+        }
+      ],
+      "intuition": "The answer is the largest mid with mid * mid <= x. As mid grows, mid * mid only grows, so the condition is true for a prefix of numbers and false after it. That monotonic shape is exactly what binary search finds. For x >= 2 the answer is at most x / 2, which keeps the range small.",
+      "approach": [
+        "If x < 2 return x (0 -> 0, 1 -> 1).",
+        "Search l = 1 to r = x / 2, ans = 1.",
+        "mid = l + (r - l) / 2. Compare (long) mid * mid with x so the square does not overflow int.",
+        "If mid * mid <= x, mid is a valid answer: save ans = mid and try bigger with l = mid + 1.",
+        "Otherwise r = mid - 1.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "x = 4: l = 1, r = 2, ans = 1.",
+        "mid = 1: 1 <= 4, ans = 1, l = 2.",
+        "mid = 2: 4 <= 4, ans = 2, l = 3.",
+        "l = 3 > r = 2, stop and return ans = 2."
+      ],
+      "complexity": {
+        "time": "O(log x)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "x = 0 and x = 1 handled directly.",
+        "x = 2147483647: mid * mid computed as long, answer 46340.",
+        "Perfect squares like 2147395600 = 46340^2 return exactly 46340."
+      ],
+      "takeaway": "\"Largest value that satisfies a monotonic condition\" means binary search on the answer, keeping the best valid mid.",
+      "link": "https://leetcode.com/problems/sqrtx/"
+    },
+    {
+      "folder": "03-search-suggestions-system",
+      "id": 1268,
+      "title": "Search Suggestions System",
+      "slug": "search-suggestions-system",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "String",
+        "Binary Search",
+        "Trie",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "As each character of searchWord is typed, suggest up to 3 products that start with the typed prefix, picking the lexicographically smallest ones. Return the list of suggestions after every character.",
+      "examples": [
+        {
+          "input": "products = [\"mobile\",\"mouse\",\"moneypot\",\"monitor\",\"mousepad\"], searchWord = \"mouse\"",
+          "output": "[[\"mobile\",\"moneypot\",\"monitor\"],[\"mobile\",\"moneypot\",\"monitor\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"],[\"mouse\",\"mousepad\"]]",
+          "explanation": "Sorted: mobile, moneypot, monitor, mouse, mousepad. For \"m\" and \"mo\" everything matches, show the first 3. From \"mou\" onward only mouse and mousepad match."
+        },
+        {
+          "input": "products = [\"havana\"], searchWord = \"havana\"",
+          "output": "[[\"havana\"],[\"havana\"],[\"havana\"],[\"havana\"],[\"havana\"],[\"havana\"]]",
+          "explanation": "\"havana\" matches every prefix of itself."
+        }
+      ],
+      "intuition": "After sorting, all words with a given prefix sit in one contiguous block. And when the prefix gets one character longer, the new block is inside the old block. So keep two pointers l and r around the current block and only shrink them from both ends. The first 3 words from l are the answer for that prefix.",
+      "approach": [
+        "Sort products.",
+        "Set l = 0 and r = n - 1.",
+        "For each position i with character c = searchWord.charAt(i): move l right while products[l] is too short or its i-th char is not c. Move r left the same way.",
+        "Add products[l], products[l+1], products[l+2] (only those with index <= r) to cur.",
+        "Add cur to res. Return res."
+      ],
+      "dryRun": [
+        "Sorted: [mobile, moneypot, monitor, mouse, mousepad], l = 0, r = 4.",
+        "i = 0, c = 'm': all start with m, l = 0, r = 4, cur = [mobile, moneypot, monitor].",
+        "i = 1, c = 'o': all have o at index 1, same cur.",
+        "i = 2, c = 'u': mobile has b, l = 1; moneypot has n, l = 2; monitor has n, l = 3; mouse has u, stop. mousepad has u, r stays 4. cur = [mouse, mousepad].",
+        "i = 3 's' and i = 4 'e': both mouse and mousepad still match, cur = [mouse, mousepad] each time."
+      ],
+      "complexity": {
+        "time": "O(S log n) for sorting where S is total characters, plus O(n + m) for the pointer moves",
+        "space": "O(1) extra besides the output (sorting aside)"
+      },
+      "edgeCases": [
+        "No product matches: l passes r, cur is empty and stays empty for later prefixes.",
+        "Product shorter than the prefix: the length check removes it.",
+        "A product that is a prefix of another (a, aa, aaa) sorts first and is dropped once the prefix gets longer."
+      ],
+      "takeaway": "Sorted strings with a common prefix form a contiguous range, and longer prefixes give nested ranges: two pointers that only shrink.",
+      "link": "https://leetcode.com/problems/search-suggestions-system/"
+    },
+    {
+      "folder": "04-is-graph-bipartite",
+      "id": 785,
+      "title": "Is Graph Bipartite?",
+      "slug": "is-graph-bipartite",
+      "difficulty": "Medium",
+      "tags": [
+        "Breadth-First Search",
+        "Depth-First Search",
+        "Union-Find",
+        "Graph Theory"
+      ],
+      "potd": false,
+      "problem": "Given an undirected graph as an adjacency list, decide if its nodes can be split into two groups so that every edge goes between the groups (no edge inside one group). The graph may be disconnected.",
+      "examples": [
+        {
+          "input": "graph = [[1,2,3],[0,2],[0,1,3],[0,2]]",
+          "output": "false",
+          "explanation": "Nodes 0, 1, 2 form a triangle. A triangle cannot be split into two groups with no edge inside a group."
+        },
+        {
+          "input": "graph = [[1,3],[0,2],[1,3],[0,2]]",
+          "output": "true",
+          "explanation": "Groups {0, 2} and {1, 3} work."
+        }
+      ],
+      "intuition": "Try to 2-color the graph. Once one node gets a color, every neighbor is forced to the opposite color, so BFS spreads the colors with no choice. If we ever find an edge whose two ends already have the same color, it is impossible. Since the graph can be disconnected, start a fresh BFS from every uncolored node.",
+      "approach": [
+        "color[] = 0 means uncolored, 1 and -1 are the two groups.",
+        "For each node i that is still 0: set color[i] = 1 and push it into q.",
+        "Pop u. For each neighbor v: if uncolored, set color[v] = -color[u] and push v.",
+        "If v already has the same color as u, return false.",
+        "If all components finish, return true."
+      ],
+      "dryRun": [
+        "i = 0: color[0] = 1, q = [0].",
+        "u = 0: v = 1, 2, 3 are uncolored, all get -1. q = [1, 2, 3].",
+        "u = 1: v = 0 has color 1 vs -1, fine. v = 2 has color -1, same as color[1] = -1.",
+        "Conflict found, return false."
+      ],
+      "complexity": {
+        "time": "O(V + E)",
+        "space": "O(V) for color and the queue"
+      },
+      "edgeCases": [
+        "Single node with no edges: true.",
+        "Many isolated nodes: each starts its own BFS, true.",
+        "Disconnected graph where only one component has an odd cycle: false, found because every component is visited."
+      ],
+      "takeaway": "Bipartite means 2-colorable means no odd cycle: BFS or DFS coloring, and restart from every uncolored node for disconnected graphs.",
+      "link": "https://leetcode.com/problems/is-graph-bipartite/"
+    },
+    {
+      "folder": "05-dungeon-game",
+      "id": 174,
+      "title": "Dungeon Game",
+      "slug": "dungeon-game",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Matrix"
+      ],
+      "potd": false,
+      "problem": "A knight starts at the top-left of a grid and moves only right or down to the bottom-right. Each cell adds or removes health. His health must stay at least 1 at every moment. Find the minimum starting health.",
+      "examples": [
+        {
+          "input": "dungeon = [[-2,-3,3],[-5,-10,1],[10,30,-5]]",
+          "output": "7",
+          "explanation": "Path RIGHT, RIGHT, DOWN, DOWN: 7 -> 5 -> 2 -> 5 -> 6 -> 1. Health never drops to 0."
+        },
+        {
+          "input": "dungeon = [[0]]",
+          "output": "1",
+          "explanation": "Health must be positive, so starting with 1 is enough."
+        }
+      ],
+      "intuition": "Going forward does not work: a path with high current health may still need more at the start, because what matters is the lowest point. Go backwards instead. dp[i][j] = minimum health needed when entering cell (i, j) to finish safely. From (i, j) you go to the cheaper of right or down, so you need min(dp[i+1][j], dp[i][j+1]) after this cell, which means that minus dungeon[i][j] before it. Health can never be below 1, so take max(1, ...).",
+      "approach": [
+        "Make dp of size (m+1) x (n+1). Fill the extra last row and column with Integer.MAX_VALUE so they are never chosen.",
+        "Set dp[m][n-1] = 1 and dp[m-1][n] = 1: after the princess cell you just need 1 health.",
+        "Loop i from m-1 down to 0 and j from n-1 down to 0.",
+        "need = min(dp[i+1][j], dp[i][j+1]) - dungeon[i][j].",
+        "dp[i][j] = max(1, need).",
+        "Return dp[0][0]."
+      ],
+      "dryRun": [
+        "Row i = 2: j = 2: min(1, 1) - (-5) = 6, dp = 6. j = 1: min(MAX, 6) - 30 = -24, dp = 1. j = 0: min(MAX, 1) - 10 = -9, dp = 1.",
+        "Row i = 1: j = 2: min(6, MAX) - 1 = 5. j = 1: min(1, 5) - (-10) = 11. j = 0: min(1, 11) - (-5) = 6.",
+        "Row i = 0: j = 2: min(5, MAX) - 3 = 2. j = 1: min(11, 2) - (-3) = 5. j = 0: min(6, 5) - (-2) = 7.",
+        "Return dp[0][0] = 7."
+      ],
+      "complexity": {
+        "time": "O(m * n)",
+        "space": "O(m * n) (can be reduced to one row)"
+      },
+      "edgeCases": [
+        "Single cell 0: answer 1.",
+        "Single cell -1000: answer 1001.",
+        "Big positive cells: max(1, ...) stops dp from going below 1, extra health cannot be borrowed for later.",
+        "200 x 200 grid of -1000: answer 399001, fits in int."
+      ],
+      "takeaway": "When the constraint is about the minimum along the path, run the DP backwards from the goal and store what you need on entry.",
+      "link": "https://leetcode.com/problems/dungeon-game/"
+    }
+  ]
+}
