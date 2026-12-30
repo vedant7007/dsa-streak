@@ -3,28 +3,44 @@
   "problems": {
     "kth-distinct-string-in-an-array": {
       "folder": "01-kth-distinct-string-in-an-array",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:31",
+      "runtime": "7 ms",
+      "memory": "45.79 MB"
     },
     "sqrtx": {
       "folder": "02-sqrtx",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:32",
+      "runtime": "2 ms",
+      "memory": "41.99 MB"
     },
     "search-suggestions-system": {
       "folder": "03-search-suggestions-system",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:33",
+      "runtime": "7 ms",
+      "memory": "49.47 MB"
     },
     "is-graph-bipartite": {
       "folder": "04-is-graph-bipartite",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:33",
+      "runtime": "2 ms",
+      "memory": "46.72 MB"
     },
     "dungeon-game": {
       "folder": "05-dungeon-game",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "17:34",
+      "runtime": "2 ms",
+      "memory": "44.85 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
