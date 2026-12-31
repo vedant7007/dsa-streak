@@ -1,0 +1,268 @@
+{
+  "date": "2026-12-31",
+  "problems": [
+    {
+      "folder": "01-find-center-of-star-graph",
+      "id": 1791,
+      "title": "Find Center of Star Graph",
+      "slug": "find-center-of-star-graph",
+      "difficulty": "Easy",
+      "tags": [
+        "Graph Theory"
+      ],
+      "potd": true,
+      "problem": "A star graph has one center node joined to every other node, and no other edges. Given its edge list, return the center node.",
+      "examples": [
+        {
+          "input": "edges = [[1,2],[2,3],[4,2]]",
+          "output": "2",
+          "explanation": "Node 2 is in every edge, so it is connected to all other nodes."
+        },
+        {
+          "input": "edges = [[1,2],[5,1],[1,3],[1,4]]",
+          "output": "1",
+          "explanation": "Node 1 appears in every edge, so it is the center."
+        }
+      ],
+      "intuition": "Every edge in a star touches the center. So the center must appear in both the first and the second edge, and no other node can be in both of them (two leaves are never joined). Comparing just two edges is enough, no adjacency list or degree count needed.",
+      "approach": [
+        "Take the first edge: a = edges[0][0], b = edges[0][1]. One of them is the center.",
+        "If a equals either end of the second edge, a is shared, so return a.",
+        "Otherwise b must be the shared node, so return b."
+      ],
+      "dryRun": [
+        "edges = [[1,2],[2,3],[4,2]]: a = 1, b = 2.",
+        "Second edge is [2,3]. Is a = 1 equal to 2 or 3? No.",
+        "So return b = 2. Answer 2."
+      ],
+      "complexity": {
+        "time": "O(1)",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 3 (only two edges): the shared node is still the center.",
+        "Center can be written first or second inside an edge, both are checked.",
+        "n = 100000: still only reads two edges."
+      ],
+      "takeaway": "When the structure is guaranteed (a star), use the guarantee: the answer is the node common to any two edges.",
+      "link": "https://leetcode.com/problems/find-center-of-star-graph/"
+    },
+    {
+      "folder": "02-hamming-distance",
+      "id": 461,
+      "title": "Hamming Distance",
+      "slug": "hamming-distance",
+      "difficulty": "Easy",
+      "tags": [
+        "Bit Manipulation"
+      ],
+      "potd": false,
+      "problem": "Count how many bit positions differ between two non-negative integers x and y.",
+      "examples": [
+        {
+          "input": "x = 1, y = 4",
+          "output": "2",
+          "explanation": "1 = 0001 and 4 = 0100 differ at two positions."
+        },
+        {
+          "input": "x = 3, y = 1",
+          "output": "1",
+          "explanation": "3 = 11 and 1 = 01 differ only in the second bit."
+        }
+      ],
+      "intuition": "x ^ y has a 1 exactly where x and y differ, so the answer is the number of set bits in x ^ y. The trick z &= z - 1 removes the lowest set bit each time, so the loop runs once per set bit instead of once per bit position.",
+      "approach": [
+        "z = x ^ y, cnt = 0.",
+        "While z != 0: do z &= z - 1 (clears the lowest 1 bit) and cnt++.",
+        "Return cnt."
+      ],
+      "dryRun": [
+        "x = 1, y = 4: z = 1 ^ 4 = 5 (binary 101), cnt = 0.",
+        "z = 5 & 4 = 4 (binary 100), cnt = 1.",
+        "z = 4 & 3 = 0, cnt = 2.",
+        "z is 0, stop. Return 2."
+      ],
+      "complexity": {
+        "time": "O(number of set bits), at most 31",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "x == y: z = 0, answer 0.",
+        "x = 0, y = 2^31 - 1: all 31 bits differ, answer 31.",
+        "Inputs are non-negative, so no sign bit issues."
+      ],
+      "takeaway": "XOR to find differences, then n & (n - 1) to count set bits (Brian Kernighan's trick).",
+      "link": "https://leetcode.com/problems/hamming-distance/"
+    },
+    {
+      "folder": "03-swap-nodes-in-pairs",
+      "id": 24,
+      "title": "Swap Nodes in Pairs",
+      "slug": "swap-nodes-in-pairs",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "Swap every two adjacent nodes of a linked list and return the new head. You must move the nodes themselves, not change their values.",
+      "examples": [
+        {
+          "input": "head = [1,2,3,4]",
+          "output": "[2,1,4,3]",
+          "explanation": "Pairs (1,2) and (3,4) are each swapped."
+        },
+        {
+          "input": "head = []",
+          "output": "[]",
+          "explanation": "Empty list stays empty."
+        },
+        {
+          "input": "head = [1]",
+          "output": "[1]",
+          "explanation": "A single node has no partner."
+        },
+        {
+          "input": "head = [1,2,3]",
+          "output": "[2,1,3]",
+          "explanation": "(1,2) is swapped, 3 is left alone."
+        }
+      ],
+      "intuition": "The problem repeats itself: swap the first two nodes, then the rest of the list is the same problem on a shorter list. Recursion handles the rest and hands back its new head, which becomes the next of the old first node.",
+      "approach": [
+        "Base case: if head is null or head.next is null, return head (nothing to swap).",
+        "nxt = head.next is the second node, it will be the new head.",
+        "head.next = swapPairs(nxt.next): the first node now points to the swapped remainder.",
+        "nxt.next = head: the second node points back to the first.",
+        "Return nxt."
+      ],
+      "dryRun": [
+        "swapPairs(1): head = 1, nxt = 2. Call swapPairs(3).",
+        "  swapPairs(3): head = 3, nxt = 4. Call swapPairs(null) which returns null.",
+        "  3.next = null, 4.next = 3, return 4 (list 4 -> 3).",
+        "Back in swapPairs(1): 1.next = 4, 2.next = 1, return 2.",
+        "Result: 2 -> 1 -> 4 -> 3."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) recursion stack (n <= 100)"
+      },
+      "edgeCases": [
+        "Empty list returns null.",
+        "Single node returned as is.",
+        "Odd length: last node stays at the end.",
+        "Duplicate values: nodes are moved, values never touched."
+      ],
+      "takeaway": "For pairwise or k-group list changes, fix the first group and let recursion (or a dummy node loop) handle the rest.",
+      "link": "https://leetcode.com/problems/swap-nodes-in-pairs/"
+    },
+    {
+      "folder": "04-3sum-closest",
+      "id": 16,
+      "title": "3Sum Closest",
+      "slug": "3sum-closest",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "potd": false,
+      "problem": "Pick three numbers at different indices whose sum is as close as possible to target, and return that sum.",
+      "examples": [
+        {
+          "input": "nums = [-1,2,1,-4], target = 1",
+          "output": "2",
+          "explanation": "-1 + 2 + 1 = 2 is the closest sum to 1."
+        },
+        {
+          "input": "nums = [0,0,0], target = 1",
+          "output": "0",
+          "explanation": "The only triple sums to 0."
+        }
+      ],
+      "intuition": "After sorting, fix nums[i] and search the rest with two pointers. If the sum is too small, only moving l right can make it bigger. If too large, only moving r left can make it smaller. Each move throws away pairs that cannot get closer, so we check O(n) pairs per i instead of O(n^2).",
+      "approach": [
+        "Sort nums. Start ans with the first three numbers.",
+        "For each i from 0 to n - 3: l = i + 1, r = n - 1.",
+        "sum = nums[i] + nums[l] + nums[r]. If |sum - target| < |ans - target|, ans = sum.",
+        "If sum == target return it right away (cannot do better).",
+        "If sum < target move l++, else move r--.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "Sorted nums = [-4,-1,1,2], target = 1, ans = -4 + -1 + 1 = -4.",
+        "i = 0 (-4): l = 1, r = 3, sum = -4 - 1 + 2 = -3. |-4| < |-5| so ans = -3. sum < 1, l = 2.",
+        "l = 2, r = 3: sum = -4 + 1 + 2 = -1. |-2| < |-4| so ans = -1. l = 3, loop ends.",
+        "i = 1 (-1): l = 2, r = 3, sum = -1 + 1 + 2 = 2. |1| < |-2| so ans = 2. sum > 1, r = 2, loop ends.",
+        "Return ans = 2."
+      ],
+      "complexity": {
+        "time": "O(n^2)",
+        "space": "O(1) extra (sorting in place)"
+      },
+      "edgeCases": [
+        "Exactly 3 numbers: ans is their sum.",
+        "All equal values like [0,0,0].",
+        "Target far below or above every sum: still returns the nearest one.",
+        "Exact match returns early."
+      ],
+      "takeaway": "Sort plus fix one plus two pointers turns k-sum style searches from O(n^3) into O(n^2).",
+      "link": "https://leetcode.com/problems/3sum-closest/"
+    },
+    {
+      "folder": "05-minimum-number-of-taps-to-open-to-water-a-garden",
+      "id": 1326,
+      "title": "Minimum Number of Taps to Open to Water a Garden",
+      "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "potd": false,
+      "problem": "A garden covers [0, n]. Tap i waters [i - ranges[i], i + ranges[i]]. Return the fewest taps needed to water the whole garden, or -1 if it is impossible.",
+      "examples": [
+        {
+          "input": "n = 5, ranges = [3,4,1,1,0,0]",
+          "output": "1",
+          "explanation": "Tap 1 covers [-3,5], which already includes all of [0,5]."
+        },
+        {
+          "input": "n = 3, ranges = [0,0,0,0]",
+          "output": "-1",
+          "explanation": "Every tap covers only its own point, so the gaps between points stay dry."
+        }
+      ],
+      "intuition": "Turn each tap into an interval clipped to [0, n] and store, for every left end, the farthest right end reachable: far[l]. Now it is exactly Jump Game II: from the current covered end, look at every start inside the covered part and remember the farthest reach. When we reach the end of the current coverage we must open one more tap, and greedily we take the one that reaches farthest. If nothing reaches past the current point, there is a gap.",
+      "approach": [
+        "far = new int[n + 1]. For each tap i: l = max(0, i - ranges[i]), r = min(n, i + ranges[i]), far[l] = max(far[l], r).",
+        "ans = 0, end = 0 (covered up to end), max = 0 (best reach seen so far).",
+        "For i from 0 to n - 1: max = max(max, far[i]).",
+        "If i == end we have used up current coverage: if max <= i there is a gap, return -1. Else ans++ and end = max.",
+        "Return ans."
+      ],
+      "dryRun": [
+        "n = 5, ranges = [3,4,1,1,0,0].",
+        "Build far: i=0 gives l=0,r=3 so far[0]=3. i=1 gives l=0,r=5 so far[0]=5. i=2 gives far[1]=3. i=3 gives far[2]=4. i=4 gives far[4]=4. i=5 gives far[5]=5.",
+        "far = [5,3,4,0,4,5]. ans = 0, end = 0, max = 0.",
+        "i = 0: max = 5. i == end, max > 0, so ans = 1, end = 5.",
+        "i = 1 to 4: max stays 5, i never equals end = 5.",
+        "Loop ends. Return ans = 1."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "All ranges 0 with n >= 1: returns -1 at i = 0.",
+        "A tap far from 0 with a huge range (ranges[n] = 100) covers everything alone.",
+        "Gap in the middle, like n = 4, ranges = [1,0,0,0,1]: max gets stuck at 1, returns -1.",
+        "Intervals are clipped to [0, n] so negative left ends do not break the array."
+      ],
+      "takeaway": "Minimum intervals to cover a line = store farthest reach per start, then do the Jump Game II greedy.",
+      "link": "https://leetcode.com/problems/minimum-number-of-taps-to-open-to-water-a-garden/"
+    }
+  ]
+}

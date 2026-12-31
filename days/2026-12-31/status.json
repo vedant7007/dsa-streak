@@ -1,0 +1,30 @@
+{
+  "date": "2026-12-31",
+  "problems": {
+    "find-center-of-star-graph": {
+      "folder": "01-find-center-of-star-graph",
+      "verdict": null,
+      "attempts": 0
+    },
+    "hamming-distance": {
+      "folder": "02-hamming-distance",
+      "verdict": null,
+      "attempts": 0
+    },
+    "swap-nodes-in-pairs": {
+      "folder": "03-swap-nodes-in-pairs",
+      "verdict": null,
+      "attempts": 0
+    },
+    "3sum-closest": {
+      "folder": "04-3sum-closest",
+      "verdict": null,
+      "attempts": 0
+    },
+    "minimum-number-of-taps-to-open-to-water-a-garden": {
+      "folder": "05-minimum-number-of-taps-to-open-to-water-a-garden",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

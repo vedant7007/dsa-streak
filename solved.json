@@ -3197,6 +3197,61 @@
         "Matrix"
       ],
       "date": "2026-12-30"
+    },
+    {
+      "slug": "find-center-of-star-graph",
+      "id": 1791,
+      "title": "Find Center of Star Graph",
+      "difficulty": "Easy",
+      "tags": [
+        "Graph Theory"
+      ],
+      "date": "2026-12-31"
+    },
+    {
+      "slug": "hamming-distance",
+      "id": 461,
+      "title": "Hamming Distance",
+      "difficulty": "Easy",
+      "tags": [
+        "Bit Manipulation"
+      ],
+      "date": "2026-12-31"
+    },
+    {
+      "slug": "swap-nodes-in-pairs",
+      "id": 24,
+      "title": "Swap Nodes in Pairs",
+      "difficulty": "Medium",
+      "tags": [
+        "Linked List",
+        "Recursion"
+      ],
+      "date": "2026-12-31"
+    },
+    {
+      "slug": "3sum-closest",
+      "id": 16,
+      "title": "3Sum Closest",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Two Pointers",
+        "Sorting"
+      ],
+      "date": "2026-12-31"
+    },
+    {
+      "slug": "minimum-number-of-taps-to-open-to-water-a-garden",
+      "id": 1326,
+      "title": "Minimum Number of Taps to Open to Water a Garden",
+      "difficulty": "Hard",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Greedy"
+      ],
+      "date": "2026-12-31"
     }
   ]
 }
