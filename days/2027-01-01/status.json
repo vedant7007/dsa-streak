@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-01",
+  "problems": {
+    "first-bad-version": {
+      "folder": "01-first-bad-version",
+      "verdict": null,
+      "attempts": 0
+    },
+    "next-greater-element-i": {
+      "folder": "02-next-greater-element-i",
+      "verdict": null,
+      "attempts": 0
+    },
+    "path-sum-iii": {
+      "folder": "03-path-sum-iii",
+      "verdict": null,
+      "attempts": 0
+    },
+    "maximum-gap": {
+      "folder": "04-maximum-gap",
+      "verdict": null,
+      "attempts": 0
+    },
+    "permutation-sequence": {
+      "folder": "05-permutation-sequence",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}

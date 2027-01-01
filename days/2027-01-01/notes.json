@@ -1,0 +1,273 @@
+{
+  "date": "2027-01-01",
+  "problems": [
+    {
+      "folder": "01-first-bad-version",
+      "id": 278,
+      "title": "First Bad Version",
+      "slug": "first-bad-version",
+      "difficulty": "Easy",
+      "tags": [
+        "Binary Search",
+        "Interactive"
+      ],
+      "potd": true,
+      "problem": "Versions 1 to n are released in order. Once one version is bad, every later version is bad too. Using the API isBadVersion(v), find the first bad version while making as few API calls as possible.",
+      "examples": [
+        {
+          "input": "n = 5, bad = 4",
+          "output": "4",
+          "explanation": "isBadVersion(3) is false, isBadVersion(5) is true, isBadVersion(4) is true, so 4 is the first bad version."
+        },
+        {
+          "input": "n = 1, bad = 1",
+          "output": "1",
+          "explanation": "There is only one version and it is bad."
+        }
+      ],
+      "intuition": "The answers to isBadVersion look like false, false, ..., false, true, true, ..., true. That is a sorted boolean array, so binary search finds the first true in about log2(n) calls instead of checking every version.",
+      "approach": [
+        "Keep a search range l = 1, r = n. The first bad version is always inside [l, r].",
+        "While l < r, take mid = l + (r - l) / 2 (this form avoids int overflow when n is close to 2^31 - 1).",
+        "If isBadVersion(mid) is true, mid could be the answer, so keep it: r = mid.",
+        "Otherwise the first bad is to the right of mid: l = mid + 1.",
+        "When l == r the range has one version left, return l."
+      ],
+      "dryRun": [
+        "n = 5, bad = 4. Start l = 1, r = 5.",
+        "mid = 1 + (5 - 1) / 2 = 3. isBadVersion(3) is false, so l = 4.",
+        "mid = 4 + (5 - 4) / 2 = 4. isBadVersion(4) is true, so r = 4.",
+        "Now l = r = 4, loop stops, return 4."
+      ],
+      "complexity": {
+        "time": "O(log n) API calls",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "n = 1: loop never runs, return 1.",
+        "bad = 1: r keeps shrinking down to 1.",
+        "n = 2^31 - 1: (l + r) / 2 would overflow, l + (r - l) / 2 does not."
+      ],
+      "takeaway": "When a condition flips from false to true exactly once, binary search for the first true with r = mid / l = mid + 1.",
+      "link": "https://leetcode.com/problems/first-bad-version/"
+    },
+    {
+      "folder": "02-next-greater-element-i",
+      "id": 496,
+      "title": "Next Greater Element I",
+      "slug": "next-greater-element-i",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "potd": false,
+      "problem": "nums1 is a subset of nums2 and all values are distinct. For every value in nums1, find where it sits in nums2 and return the first bigger value to its right in nums2, or -1 if there is none.",
+      "examples": [
+        {
+          "input": "nums1 = [4,1,2], nums2 = [1,3,4,2]",
+          "output": "[-1,3,-1]",
+          "explanation": "4 has nothing bigger after it, 1 is followed by 3, 2 is the last element so -1."
+        },
+        {
+          "input": "nums1 = [2,4], nums2 = [1,2,3,4]",
+          "output": "[3,-1]",
+          "explanation": "After 2 the first bigger value is 3. 4 is the last element so -1."
+        }
+      ],
+      "intuition": "Walk through nums2 once and keep a stack of values still waiting for a bigger value. The stack stays decreasing from bottom to top. When a new value x arrives, every smaller value on top has just found its next greater element, which is x. Storing these answers in a map lets each nums1 query be answered in O(1).",
+      "approach": [
+        "Create map (value to next greater) and an empty stack st.",
+        "For each x in nums2: while st is not empty and st.peek() < x, pop the top and put map[top] = x.",
+        "Push x onto st.",
+        "Values left in the stack never found a bigger value, so they are missing from the map.",
+        "For each nums1[i], ans[i] = map.getOrDefault(nums1[i], -1)."
+      ],
+      "dryRun": [
+        "nums2 = [1,3,4,2]. st = [], map = {}.",
+        "x = 1: stack empty, push. st = [1].",
+        "x = 3: 1 < 3, pop 1, map = {1:3}. Push 3, st = [3].",
+        "x = 4: 3 < 4, pop 3, map = {1:3, 3:4}. Push 4, st = [4].",
+        "x = 2: 4 < 2 is false, push. st = [4, 2].",
+        "Queries: 4 -> not in map, -1. 1 -> 3. 2 -> not in map, -1. ans = [-1,3,-1]."
+      ],
+      "complexity": {
+        "time": "O(n + m), every value is pushed and popped once",
+        "space": "O(m) for the map and stack"
+      },
+      "edgeCases": [
+        "Single element: no greater element, -1.",
+        "nums2 strictly decreasing: nothing ever pops, all answers -1.",
+        "nums2 strictly increasing: each value pops right away, answer is the next element."
+      ],
+      "takeaway": "Next greater / next smaller element = monotonic stack; pop when the new value beats the top.",
+      "link": "https://leetcode.com/problems/next-greater-element-i/"
+    },
+    {
+      "folder": "03-path-sum-iii",
+      "id": 437,
+      "title": "Path Sum III",
+      "slug": "path-sum-iii",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "potd": false,
+      "problem": "Count how many downward paths in a binary tree (parent to child direction, starting and ending at any nodes) have values adding up to targetSum.",
+      "examples": [
+        {
+          "input": "root = [10,5,-3,3,2,null,11,3,-2,null,1], targetSum = 8",
+          "output": "3",
+          "explanation": "The paths are 5 -> 3, 5 -> 2 -> 1 and -3 -> 11."
+        },
+        {
+          "input": "root = [5,4,8,11,null,13,4,7,2,null,null,5,1], targetSum = 22",
+          "output": "3",
+          "explanation": "The paths are 5 -> 4 -> 11 -> 2, 5 -> 8 -> 4 -> 5 and 4 -> 11 -> 7."
+        }
+      ],
+      "intuition": "This is 'subarray sum equals k' on every root-to-node path. If the prefix sum from the root to the current node is sum, then a path ending here sums to t exactly when some ancestor prefix equals sum - t. A hash map counts the prefix sums on the current root path. We remove a node's prefix when we go back up, so the map only holds ancestors.",
+      "approach": [
+        "map counts prefix sums on the current path; start with map[0] = 1 (the empty prefix, so paths starting at the root count).",
+        "dfs(node, sum, t): if node is null return. Add node.val to sum (use long, values go up to 1e9).",
+        "cnt += map[sum - t]: each such ancestor prefix gives one valid path ending at node.",
+        "Add sum to map, recurse into left and right.",
+        "Backtrack: decrease map[sum] so sibling subtrees do not see it."
+      ],
+      "dryRun": [
+        "t = 8, map = {0:1}, cnt = 0.",
+        "10: sum = 10, need 2, none. map {0,10}.",
+        "5: sum = 15, need 7, none. 3: sum = 18, need 10, found, cnt = 1 (path 5 -> 3).",
+        "3 (leaf): sum = 21, need 13, none. -2: sum = 16, need 8, none.",
+        "2: sum = 17, need 9, none. 1: sum = 18, need 10, found, cnt = 2 (path 5 -> 2 -> 1).",
+        "Back at root, left side removed from map. -3: sum = 7, need -1, none.",
+        "11: sum = 18, need 10, found, cnt = 3 (path -3 -> 11). Answer 3."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for the map and recursion stack"
+      },
+      "edgeCases": [
+        "Empty tree: dfs returns at once, answer 0.",
+        "All zeros with t = 0: many overlapping paths, the map counts each one.",
+        "Large values (1e9) along a long path overflow int, so sum is a long."
+      ],
+      "takeaway": "Path sums along a tree path = prefix sum + hash map, with backtracking to remove the current node on the way up.",
+      "link": "https://leetcode.com/problems/path-sum-iii/"
+    },
+    {
+      "folder": "04-maximum-gap",
+      "id": 164,
+      "title": "Maximum Gap",
+      "slug": "maximum-gap",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Sorting",
+        "Bucket Sort",
+        "Radix Sort",
+        "Pigeonhole Principle"
+      ],
+      "potd": false,
+      "problem": "Return the largest difference between two neighbours in the sorted version of nums, without actually sorting: it must be linear time and linear space. Return 0 if there are fewer than 2 numbers.",
+      "examples": [
+        {
+          "input": "nums = [3,6,9,1]",
+          "output": "3",
+          "explanation": "Sorted it is [1,3,6,9]; gaps are 2, 3, 3, so the max is 3."
+        },
+        {
+          "input": "nums = [10]",
+          "output": "0",
+          "explanation": "Fewer than 2 elements, so 0."
+        }
+      ],
+      "intuition": "With n numbers between min and max there are n - 1 gaps, so the biggest gap is at least (max - min) / (n - 1). If we cut the range into buckets of width sz = (max - min) / (n - 1), two numbers in the same bucket differ by less than sz, so they can never form the maximum gap. The answer must be between the max of one non-empty bucket and the min of the next non-empty bucket. So we only need each bucket's lo and hi.",
+      "approach": [
+        "If n < 2 return 0. Find min and max; if they are equal return 0.",
+        "sz = max(1, (max - min) / (n - 1)), bucket count m = (max - min) / sz + 1.",
+        "For each x put it in bucket b = (x - min) / sz and update lo[b], hi[b]; used[b] marks non-empty buckets.",
+        "Walk buckets in order with prev = min. For each used bucket, ans = max(ans, lo[i] - prev), then prev = hi[i].",
+        "Return ans."
+      ],
+      "dryRun": [
+        "nums = [3,6,9,1], n = 4, min = 1, max = 9.",
+        "sz = max(1, 8 / 3) = 2, m = 8 / 2 + 1 = 5.",
+        "Buckets: 3 -> b1, 6 -> b2, 9 -> b4, 1 -> b0. b3 is empty.",
+        "prev = 1. i = 0: lo 1 - 1 = 0, prev = 1. i = 1: 3 - 1 = 2, prev = 3.",
+        "i = 2: 6 - 3 = 3, ans = 3, prev = 6. i = 3 skip. i = 4: 9 - 6 = 3.",
+        "ans = 3."
+      ],
+      "complexity": {
+        "time": "O(n)",
+        "space": "O(n) for the buckets"
+      },
+      "edgeCases": [
+        "One element: 0.",
+        "All equal: min == max, return 0 (avoids zero width).",
+        "Big range like [0, 1e9]: (max - min) fits in int, sz stays positive."
+      ],
+      "takeaway": "Need a sorted-order fact in linear time? Think buckets plus pigeonhole: the answer cannot be inside a bucket.",
+      "link": "https://leetcode.com/problems/maximum-gap/"
+    },
+    {
+      "folder": "05-permutation-sequence",
+      "id": 60,
+      "title": "Permutation Sequence",
+      "slug": "permutation-sequence",
+      "difficulty": "Hard",
+      "tags": [
+        "Math",
+        "Recursion"
+      ],
+      "potd": false,
+      "problem": "List all permutations of 1..n in sorted order and return the k-th one (1-based) as a string, without generating them all.",
+      "examples": [
+        {
+          "input": "n = 3, k = 3",
+          "output": "\"213\"",
+          "explanation": "The order is 123, 132, 213, 231, 312, 321; the 3rd is 213."
+        },
+        {
+          "input": "n = 4, k = 9",
+          "output": "\"2314\"",
+          "explanation": "Each first digit covers 3! = 6 permutations. k = 9 falls in the block starting with 2, and is the 3rd in that block, which is 2314."
+        },
+        {
+          "input": "n = 3, k = 1",
+          "output": "\"123\"",
+          "explanation": "The first permutation is the sorted one."
+        }
+      ],
+      "intuition": "Permutations are grouped by first digit, and each group has (n - 1)! members. So (k - 1) / (n - 1)! tells us which remaining digit comes first. Remove it and repeat with the remainder for the rest of the positions, like reading digits in a factorial number system.",
+      "approach": [
+        "Build factorials f[0..n] and the list nums = [1..n].",
+        "Make k zero-based: k--.",
+        "For i = n down to 1: idx = k / f[i - 1] picks the digit; append nums.remove(idx).",
+        "k %= f[i - 1] keeps the position inside the chosen block.",
+        "Return the built string."
+      ],
+      "dryRun": [
+        "n = 3, k = 3. f = [1,1,2,6], nums = [1,2,3], k = 2.",
+        "i = 3: idx = 2 / f[2] = 2 / 2 = 1, remove nums[1] = 2. sb = \"2\", nums = [1,3], k = 2 % 2 = 0.",
+        "i = 2: idx = 0 / 1 = 0, remove 1. sb = \"21\", nums = [3], k = 0.",
+        "i = 1: idx = 0, remove 3. sb = \"213\". Answer \"213\"."
+      ],
+      "complexity": {
+        "time": "O(n^2) because of list removals, n <= 9 so tiny",
+        "space": "O(n)"
+      },
+      "edgeCases": [
+        "n = 1: returns \"1\".",
+        "k = 1: always the sorted order.",
+        "k = n!: the fully reversed order, e.g. 987654321 for n = 9."
+      ],
+      "takeaway": "k-th permutation / k-th combination in order: divide by block sizes (factorials) instead of generating everything.",
+      "link": "https://leetcode.com/problems/permutation-sequence/"
+    }
+  ]
+}

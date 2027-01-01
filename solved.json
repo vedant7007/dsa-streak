@@ -3252,6 +3252,67 @@
         "Greedy"
       ],
       "date": "2026-12-31"
+    },
+    {
+      "slug": "first-bad-version",
+      "id": 278,
+      "title": "First Bad Version",
+      "difficulty": "Easy",
+      "tags": [
+        "Binary Search",
+        "Interactive"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "slug": "next-greater-element-i",
+      "id": 496,
+      "title": "Next Greater Element I",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Hash Table",
+        "Stack",
+        "Monotonic Stack"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "slug": "path-sum-iii",
+      "id": 437,
+      "title": "Path Sum III",
+      "difficulty": "Medium",
+      "tags": [
+        "Tree",
+        "Depth-First Search",
+        "Binary Tree"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "slug": "maximum-gap",
+      "id": 164,
+      "title": "Maximum Gap",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Sorting",
+        "Bucket Sort",
+        "Radix Sort",
+        "Pigeonhole Principle"
+      ],
+      "date": "2027-01-01"
+    },
+    {
+      "slug": "permutation-sequence",
+      "id": 60,
+      "title": "Permutation Sequence",
+      "difficulty": "Hard",
+      "tags": [
+        "Math",
+        "Recursion"
+      ],
+      "date": "2027-01-01"
     }
   ]
 }
