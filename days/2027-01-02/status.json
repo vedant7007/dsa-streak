@@ -3,28 +3,44 @@
   "problems": {
     "second-largest-digit-in-a-string": {
       "folder": "01-second-largest-digit-in-a-string",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "10:07",
+      "runtime": "2 ms",
+      "memory": "43.39 MB"
     },
     "pascals-triangle": {
       "folder": "02-pascals-triangle",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "10:08",
+      "runtime": "1 ms",
+      "memory": "43.34 MB"
     },
     "merge-triplets-to-form-target-triplet": {
       "folder": "03-merge-triplets-to-form-target-triplet",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "10:09",
+      "runtime": "5 ms",
+      "memory": "168.53 MB"
     },
     "target-sum": {
       "folder": "04-target-sum",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "10:09",
+      "runtime": "2 ms",
+      "memory": "42.41 MB"
     },
     "reconstruct-itinerary": {
       "folder": "05-reconstruct-itinerary",
-      "verdict": null,
-      "attempts": 0
+      "verdict": "Accepted",
+      "attempts": 1,
+      "submittedAt": "10:10",
+      "runtime": "6 ms",
+      "memory": "47.04 MB"
     }
-  }
+  },
+  "loginNeeded": false
 }
