@@ -2041,7 +2041,7 @@
         "Minimum Spanning Tree",
         "Prim's Algorithm",
         "Kruskal's Algorithm",
-        "Bor\u016fvka's Algorithm"
+        "Borůvka's Algorithm"
       ],
       "date": "2026-12-12"
     },
@@ -3313,6 +3313,64 @@
         "Recursion"
       ],
       "date": "2027-01-01"
+    },
+    {
+      "slug": "second-largest-digit-in-a-string",
+      "id": 1796,
+      "title": "Second Largest Digit in a String",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String"
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "slug": "pascals-triangle",
+      "id": 118,
+      "title": "Pascal's Triangle",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "slug": "merge-triplets-to-form-target-triplet",
+      "id": 1899,
+      "title": "Merge Triplets to Form Target Triplet",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "slug": "target-sum",
+      "id": 494,
+      "title": "Target Sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "date": "2027-01-02"
+    },
+    {
+      "slug": "reconstruct-itinerary",
+      "id": 332,
+      "title": "Reconstruct Itinerary",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Graph Theory",
+        "Heap (Priority Queue)",
+        "Eulerian Path"
+      ],
+      "date": "2027-01-02"
     }
   ]
 }

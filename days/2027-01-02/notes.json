@@ -1,0 +1,281 @@
+{
+  "date": "2027-01-02",
+  "problems": [
+    {
+      "folder": "01-second-largest-digit-in-a-string",
+      "id": 1796,
+      "title": "Second Largest Digit in a String",
+      "slug": "second-largest-digit-in-a-string",
+      "difficulty": "Easy",
+      "tags": [
+        "Hash Table",
+        "String"
+      ],
+      "potd": true,
+      "problem": "The string has lowercase letters and digits. Look only at the digits and return the second biggest distinct digit. If there are fewer than two different digits, return -1.",
+      "examples": [
+        {
+          "input": "s = \"dfa12321afd\"",
+          "output": "2",
+          "explanation": "The digits are 1, 2 and 3. The largest is 3, so the second largest is 2."
+        },
+        {
+          "input": "s = \"abc1111\"",
+          "output": "-1",
+          "explanation": "Only the digit 1 appears, so there is no second largest digit."
+        }
+      ],
+      "intuition": "We only need the top two distinct values, so there is no need to sort or store all digits. Keep a = largest seen so far and b = second largest. A new digit bigger than a pushes a down into b. A digit strictly between b and a becomes the new b. Equal digits are ignored, which keeps the two values distinct.",
+      "approach": [
+        "Set a = -1 and b = -1.",
+        "Loop over every char c of s and skip it if it is not a digit.",
+        "Let d = c - '0'.",
+        "If d > a: b = a, then a = d.",
+        "Else if d < a and d > b: b = d.",
+        "Return b (still -1 if a second distinct digit never showed up)."
+      ],
+      "dryRun": [
+        "s = \"dfa12321afd\", a = -1, b = -1.",
+        "'d', 'f', 'a' are letters, skipped.",
+        "'1': d = 1 > a, so b = -1, a = 1.",
+        "'2': d = 2 > a, so b = 1, a = 2.",
+        "'3': d = 3 > a, so b = 2, a = 3.",
+        "'2': d = 2 < a but not > b (2), nothing changes.",
+        "'1': d = 1 is not > b, nothing changes. Letters after are skipped.",
+        "Return b = 2."
+      ],
+      "complexity": {
+        "time": "O(n), one pass over the string",
+        "space": "O(1), just two ints"
+      },
+      "edgeCases": [
+        "No digits at all: return -1.",
+        "Only one distinct digit repeated (\"1111\"): return -1.",
+        "0 can be the answer, for example \"90\" gives 0.",
+        "Digits in increasing order: every new digit shifts a into b."
+      ],
+      "takeaway": "Top 2 (or top k small) values in one pass: keep running max and second max, update in the right order.",
+      "link": "https://leetcode.com/problems/second-largest-digit-in-a-string/"
+    },
+    {
+      "folder": "02-pascals-triangle",
+      "id": 118,
+      "title": "Pascal's Triangle",
+      "slug": "pascals-triangle",
+      "difficulty": "Easy",
+      "tags": [
+        "Array",
+        "Dynamic Programming"
+      ],
+      "potd": false,
+      "problem": "Build the first numRows rows of Pascal's triangle. Each row starts and ends with 1, and every middle value is the sum of the two values just above it.",
+      "examples": [
+        {
+          "input": "numRows = 5",
+          "output": "[[1],[1,1],[1,2,1],[1,3,3,1],[1,4,6,4,1]]",
+          "explanation": "Each inner number is the sum of the two numbers above it, for example 6 = 3 + 3."
+        },
+        {
+          "input": "numRows = 1",
+          "output": "[[1]]",
+          "explanation": "Only the top row."
+        }
+      ],
+      "intuition": "Row i only depends on row i - 1, so we can build rows one by one. This is a tiny DP where res[i][j] = res[i-1][j-1] + res[i-1][j], with 1 on both borders.",
+      "approach": [
+        "Create res as an empty list of rows.",
+        "For i from 0 to numRows - 1, create a new row.",
+        "For j from 0 to i: if j == 0 or j == i add 1, else add res[i-1][j-1] + res[i-1][j].",
+        "Add the row to res.",
+        "Return res."
+      ],
+      "dryRun": [
+        "numRows = 5, res = [].",
+        "i = 0: row = [1]. res = [[1]].",
+        "i = 1: j = 0 and j = 1 are borders, row = [1,1].",
+        "i = 2: j = 1 gives res[1][0] + res[1][1] = 1 + 1 = 2, row = [1,2,1].",
+        "i = 3: j = 1 gives 1 + 2 = 3, j = 2 gives 2 + 1 = 3, row = [1,3,3,1].",
+        "i = 4: j = 1,2,3 give 1+3 = 4, 3+3 = 6, 3+1 = 4, row = [1,4,6,4,1].",
+        "Return res with 5 rows."
+      ],
+      "complexity": {
+        "time": "O(numRows^2), one step per number in the triangle",
+        "space": "O(numRows^2) for the output, O(1) extra"
+      },
+      "edgeCases": [
+        "numRows = 1: just [[1]].",
+        "numRows = 2: [[1],[1,1]], no inner values yet.",
+        "numRows = 30: largest value is C(29,14) = 77558760, fits in int."
+      ],
+      "takeaway": "When each row is built from the previous row, it is a row-by-row DP; Pascal values are binomial coefficients C(i, j).",
+      "link": "https://leetcode.com/problems/pascals-triangle/"
+    },
+    {
+      "folder": "03-merge-triplets-to-form-target-triplet",
+      "id": 1899,
+      "title": "Merge Triplets to Form Target Triplet",
+      "slug": "merge-triplets-to-form-target-triplet",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Greedy"
+      ],
+      "potd": false,
+      "problem": "You can merge two triplets by taking the max in each position. Decide if some set of merges can produce exactly the target triplet [x, y, z].",
+      "examples": [
+        {
+          "input": "triplets = [[2,5,3],[1,8,4],[1,7,5]], target = [2,7,5]",
+          "output": "true",
+          "explanation": "Merge [2,5,3] with [1,7,5] to get [max(2,1), max(5,7), max(3,5)] = [2,7,5]."
+        },
+        {
+          "input": "triplets = [[3,4,5],[4,5,6]], target = [3,2,5]",
+          "output": "false",
+          "explanation": "No triplet has a 2 in the middle position, and max can never make a value smaller."
+        },
+        {
+          "input": "triplets = [[2,5,3],[2,3,4],[1,2,5],[5,2,3]], target = [5,5,5]",
+          "output": "true",
+          "explanation": "Merge [1,2,5] with [2,5,3] to get [2,5,5], then merge with [5,2,3] to get [5,5,5]."
+        }
+      ],
+      "intuition": "Max can only grow values. So any triplet with a value bigger than the target in some position is poison: using it would overshoot forever, skip it. All the other triplets are safe to merge together, because their max never exceeds the target. Merging all safe triplets gives the biggest reachable result, so we just need each target position to be hit exactly by at least one safe triplet.",
+      "approach": [
+        "Keep three flags x, y, z, all false.",
+        "For each triplet t: if t[0] > target[0] or t[1] > target[1] or t[2] > target[2], skip it.",
+        "Otherwise mark x if t[0] == target[0], y if t[1] == target[1], z if t[2] == target[2].",
+        "Return x && y && z."
+      ],
+      "dryRun": [
+        "target = [2,7,5], x = y = z = false.",
+        "t = [2,5,3]: all <= target. t[0] == 2 so x = true.",
+        "t = [1,8,4]: 8 > 7, skip.",
+        "t = [1,7,5]: all <= target. t[1] == 7 so y = true, t[2] == 5 so z = true.",
+        "x, y, z all true, return true."
+      ],
+      "complexity": {
+        "time": "O(n), one pass over the triplets",
+        "space": "O(1)"
+      },
+      "edgeCases": [
+        "Single triplet equal to target: true.",
+        "Every triplet overshoots somewhere: false.",
+        "Each position matched only by a triplet that overshoots another position (like [5,1,1],[1,5,1],[1,1,6] with target [5,5,5]): false."
+      ],
+      "takeaway": "With a max (or OR) merge, throw away anything that overshoots, then check the safe ones cover every target position.",
+      "link": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/"
+    },
+    {
+      "folder": "04-target-sum",
+      "id": 494,
+      "title": "Target Sum",
+      "slug": "target-sum",
+      "difficulty": "Medium",
+      "tags": [
+        "Array",
+        "Dynamic Programming",
+        "Backtracking"
+      ],
+      "potd": false,
+      "problem": "Put a + or - sign in front of every number. Count how many sign choices make the total equal to target.",
+      "examples": [
+        {
+          "input": "nums = [1,1,1,1,1], target = 3",
+          "output": "5",
+          "explanation": "Exactly one of the five 1s must be negative, and there are 5 ways to choose it."
+        },
+        {
+          "input": "nums = [1], target = 1",
+          "output": "1",
+          "explanation": "Only +1 works."
+        }
+      ],
+      "intuition": "Split the numbers into a plus group P and a minus group N. Then P - N = target and P + N = sum, so P = (sum + target) / 2. Now the question becomes: how many subsets have sum exactly P? That is the classic 0/1 knapsack counting DP. If sum + target is odd or |target| > sum, no split exists.",
+      "approach": [
+        "Compute sum of nums.",
+        "If |target| > sum or (sum + target) is odd, return 0.",
+        "Let p = (sum + target) / 2 and make dp of size p + 1 with dp[0] = 1 (empty subset).",
+        "For each x in nums, loop j from p down to x and do dp[j] += dp[j - x]. Going backwards makes sure each number is used once.",
+        "Return dp[p]."
+      ],
+      "dryRun": [
+        "nums = [1,1,1,1,1], target = 3, sum = 5, p = (5 + 3) / 2 = 4.",
+        "dp = [1,0,0,0,0].",
+        "x = 1 (first): dp = [1,1,0,0,0].",
+        "x = 1 (second): dp = [1,2,1,0,0].",
+        "x = 1 (third): dp = [1,3,3,1,0].",
+        "x = 1 (fourth): dp = [1,4,6,4,1].",
+        "x = 1 (fifth): dp = [1,5,10,10,5].",
+        "Return dp[4] = 5."
+      ],
+      "complexity": {
+        "time": "O(n * p) where p <= sum <= 1000",
+        "space": "O(p) for the 1D dp array"
+      },
+      "edgeCases": [
+        "Zeros: each 0 doubles the count since +0 and -0 are different expressions, and the dp handles this because dp[j] += dp[j - 0] doubles it.",
+        "Negative target: the formula still works, for example [1,2,3] with target -6 gives p = 0 and answer 1.",
+        "Impossible parity like [2,2] with target 1: return 0 right away.",
+        "|target| bigger than sum: return 0."
+      ],
+      "takeaway": "+/- sign problems turn into 'count subsets with sum P' using P = (sum + target) / 2; then it is 0/1 knapsack with a backwards loop.",
+      "link": "https://leetcode.com/problems/target-sum/"
+    },
+    {
+      "folder": "05-reconstruct-itinerary",
+      "id": 332,
+      "title": "Reconstruct Itinerary",
+      "slug": "reconstruct-itinerary",
+      "difficulty": "Hard",
+      "tags": [
+        "Depth-First Search",
+        "Graph Theory",
+        "Heap (Priority Queue)",
+        "Eulerian Path"
+      ],
+      "potd": false,
+      "problem": "Each ticket is a directed flight from one airport to another. Starting from JFK, use every ticket exactly once and return the route. If many routes work, return the one that is smallest in lexical order.",
+      "examples": [
+        {
+          "input": "tickets = [[\"MUC\",\"LHR\"],[\"JFK\",\"MUC\"],[\"SFO\",\"SJC\"],[\"LHR\",\"SFO\"]]",
+          "output": "[\"JFK\",\"MUC\",\"LHR\",\"SFO\",\"SJC\"]",
+          "explanation": "There is only one chain that uses all tickets."
+        },
+        {
+          "input": "tickets = [[\"JFK\",\"SFO\"],[\"JFK\",\"ATL\"],[\"SFO\",\"ATL\"],[\"ATL\",\"JFK\"],[\"ATL\",\"SFO\"]]",
+          "output": "[\"JFK\",\"ATL\",\"JFK\",\"SFO\",\"ATL\",\"SFO\"]",
+          "explanation": "[\"JFK\",\"SFO\",\"ATL\",\"JFK\",\"ATL\",\"SFO\"] also works but is larger in lexical order."
+        }
+      ],
+      "intuition": "Using every edge exactly once is an Eulerian path. Hierholzer's algorithm finds it: do DFS, always take the smallest remaining destination (a min heap per airport), remove the edge as you use it, and add an airport to the answer only after all its edges are used up (post-order). If the greedy choice hits a dead end early, that dead end gets added first and ends up at the very end of the route, which is exactly where it must be. Adding to the front of the list reverses the post-order into the real route.",
+      "approach": [
+        "Build adj: for every ticket, push the destination into a PriorityQueue for the source airport.",
+        "Call dfs(\"JFK\").",
+        "In dfs(u): while adj[u] has tickets left, poll the smallest destination v and call dfs(v).",
+        "After the loop, res.addFirst(u).",
+        "Return res."
+      ],
+      "dryRun": [
+        "adj: JFK -> [MUC], MUC -> [LHR], LHR -> [SFO], SFO -> [SJC].",
+        "dfs(JFK): poll MUC, dfs(MUC).",
+        "dfs(MUC): poll LHR, dfs(LHR). dfs(LHR): poll SFO, dfs(SFO). dfs(SFO): poll SJC, dfs(SJC).",
+        "dfs(SJC): pq is null, res.addFirst(SJC). res = [SJC].",
+        "Back in SFO: pq empty, res = [SFO,SJC]. Then LHR: res = [LHR,SFO,SJC].",
+        "Then MUC: res = [MUC,LHR,SFO,SJC]. Then JFK: res = [JFK,MUC,LHR,SFO,SJC].",
+        "Return res."
+      ],
+      "complexity": {
+        "time": "O(E log E), every ticket is pushed and polled from a heap once",
+        "space": "O(E) for the graph, heaps and recursion"
+      },
+      "edgeCases": [
+        "Single ticket JFK -> X: answer [JFK, X].",
+        "Greedy dead end: JFK -> KUL, JFK -> NRT, NRT -> JFK. KUL is smaller but is a dead end, post-order puts it last: [JFK,NRT,JFK,KUL].",
+        "Duplicate tickets between the same airports: the heap keeps both copies, each is used once.",
+        "Airport with no outgoing tickets: adj.get returns null, so the loop is skipped."
+      ],
+      "takeaway": "Use every edge once = Eulerian path = Hierholzer: DFS, delete edges as you go, add node in post-order, reverse at the end.",
+      "link": "https://leetcode.com/problems/reconstruct-itinerary/"
+    }
+  ]
+}

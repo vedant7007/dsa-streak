@@ -1,0 +1,30 @@
+{
+  "date": "2027-01-02",
+  "problems": {
+    "second-largest-digit-in-a-string": {
+      "folder": "01-second-largest-digit-in-a-string",
+      "verdict": null,
+      "attempts": 0
+    },
+    "pascals-triangle": {
+      "folder": "02-pascals-triangle",
+      "verdict": null,
+      "attempts": 0
+    },
+    "merge-triplets-to-form-target-triplet": {
+      "folder": "03-merge-triplets-to-form-target-triplet",
+      "verdict": null,
+      "attempts": 0
+    },
+    "target-sum": {
+      "folder": "04-target-sum",
+      "verdict": null,
+      "attempts": 0
+    },
+    "reconstruct-itinerary": {
+      "folder": "05-reconstruct-itinerary",
+      "verdict": null,
+      "attempts": 0
+    }
+  }
+}
